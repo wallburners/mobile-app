@@ -1,0 +1,1 @@
+export const ADD_BURNS = "ADD_BURNS";

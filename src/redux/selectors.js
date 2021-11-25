@@ -1,0 +1,1 @@
+export const getBurns = store => store.burnsList;
