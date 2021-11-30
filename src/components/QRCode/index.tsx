@@ -18,7 +18,7 @@ state ={
   render(){
     return(
     <SafeAreaView>
-      <ScrollView contentInsetAdjustmentBehavior="automatic">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" style={styles.sectionContainer }>
         <QRCodeScanner
           onRead={this.onRead}
         />
@@ -29,30 +29,14 @@ state ={
   }
 }
 
-
-
 const styles = StyleSheet.create({
   sectionContainer: {
-    justifyContent: 'center',
-    marginTop: 32,
-    paddingHorizontal: 135,
+    marginTop: 150,
+    width: 375,
   },
   sectionTitle: {
     fontSize: 24,
     fontWeight: '600',
-    color:'black'
+    color:'#FFFFFF'
   },
-  sectionDescription: {
-    marginTop: 8,
-    fontSize: 18,
-    fontWeight: '400',
-  },
-  highlight: {
-    fontWeight: '700',
-  },
-  btnReset: {
-    alignItems: 'center',
-    fontSize: 30,
-    color: 'green',
-  }
 });

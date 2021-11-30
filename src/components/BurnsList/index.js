@@ -9,15 +9,15 @@ import { getBurns } from '../../redux/selectors';
 const BurnsListScreen = () => {
     const dispatch = useDispatch();
     const burns = useSelector(getBurns);
-
+    
     useEffect(() => {
         fetchBurns(dispatch);
     }, []);
 
     return (
         <View style={styles.container}>
-            <Text style={{color:'red', fontSize:50}}>{burns.name}</Text>
-            <Text style={{color:'red', fontSize:25}}>{burns.description}</Text>
+            <Text style={styles.name}>{burns.name}</Text>
+            <Text style={styles.description}>{burns.description}</Text>
         </View>
     );
 };
@@ -27,12 +27,25 @@ const styles = StyleSheet.create({
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-      },
-    separator: {
-        height: 1,
-        backgroundColor: 'grey',
-    }
-
+    },
+    nameContainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'right',
+    },
+    descriptionContainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'right',
+    },
+    name:{
+        fontSize: 30,
+        color:'#FFFFFF'
+    },
+    description:{
+        fontSize: 20,
+        color:'#FFFFFF', 
+    },
 })
 
 export default BurnsListScreen

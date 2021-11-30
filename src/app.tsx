@@ -14,7 +14,7 @@ export default class app extends Component {
     return(
       <Provider store={store}>
         <NavigationContainer>
-          <Stack.Navigator initialRouteName="Home">
+          <Stack.Navigator initialRouteName="Home" screenOptions={{headerShown: false}}>
             <Stack.Screen name="Home" component={homeScreen} />
             <Stack.Screen name="QR" component={qrScreen} />
             <Stack.Screen name="Map" component={mapScreen} />
