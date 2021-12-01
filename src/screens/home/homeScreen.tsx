@@ -10,12 +10,14 @@ import {
 } from 'react-native';
 import BurnsListScreen from '../../components/BurnsList';
 import LogoWallburners from "../../components/LogoWallburners";
+import ButonMore from '../../components/ButonMore';
 
 function homeScreen({ navigation }) {
   return (
     <ScrollView style={styles.container}>
         <StatusBar barStyle = "light-content" />
         <LogoWallburners/>
+        <ButonMore/>
         <View style={styles.titleContainer}>
           <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
         </View>
