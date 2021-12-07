@@ -5,38 +5,40 @@ import {
   Text,
   TouchableOpacity,
   Modal,
-  Alert,
   View
 } from 'react-native';
+import { useTranslation } from '../../context/LanguageContext';
 
 
 function ButonMore(){
     const [modalVisible, setModalVisible] = useState(false);
+    const { manageBurn, downloadCertificate } = useTranslation();
+
     return(
     <SafeAreaView >
         <TouchableOpacity onPress={() => setModalVisible(!modalVisible)}>
             <Text style={styles.logo}>...</Text>
-            <View style={styles.centeredView}>
+        </TouchableOpacity>
+        <View style={styles.centeredView}>
             <Modal
                 animationType="slide"
                 transparent={true}
                 visible={modalVisible}
                 onRequestClose={() => {
-                Alert.alert("Modal has been closed.");
                 setModalVisible(!modalVisible);
                 }}
             >
             <View style={styles.centeredView}>
-            <View style={styles.modalView}>
-                <Text style={styles.modalText}>Hello World!</Text>
-                <TouchableOpacity onPress={() => setModalVisible(!modalVisible)}>
-                    <Text style={{fontSize:50, color:'#FFFFFF'}}>X</Text>
-                </TouchableOpacity>
+                <View style={styles.modalView}>
+                    <Text style={styles.modalText}>{manageBurn}</Text>
+                    <Text style={styles.modalText}>{downloadCertificate}</Text>
+                    <TouchableOpacity onPress={() => setModalVisible(!modalVisible)}>
+                        <Text style={styles.btnClose}>X</Text>
+                    </TouchableOpacity>
+                </View>
             </View>
-            </View>
-        </Modal>
-    </View>
-    </TouchableOpacity>
+            </Modal>
+        </View>
     </SafeAreaView>
     )
   }
@@ -57,13 +59,14 @@ const styles = StyleSheet.create({
         top:-20,
         right:-60,
         fontSize:50,
-        color:'#FFFFFF'
+        color:'#FFFFFF',
       },
     centeredView: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
         marginTop:725,
+
       },
       modalView: {
         margin: 20,
@@ -80,24 +83,19 @@ const styles = StyleSheet.create({
         shadowRadius: 4,
         elevation: 5
       },
-      button: {
-        borderRadius: 20,
-        padding: 10,
-        elevation: 2
-      },
-      buttonOpen: {
-        backgroundColor: "#F194FF",
-      },
-      buttonClose: {
-        backgroundColor: "#2196F3",
+      btnClose:{
+        fontSize:40,
+        color:'#FFFFFF',
       },
       textStyle: {
+        position: 'static',  
         color: "white",
         fontWeight: "bold",
         textAlign: "center"
       },
       modalText: {
         marginBottom: 15,
+        fontSize: 17,
         textAlign: "center",
         color:'#FFFFFF',
       }

@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         width: 125,
         height: 30.36,
-        left: 24,
+        left: 10,
         top: 60,
       },
 });

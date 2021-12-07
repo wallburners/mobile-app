@@ -4,6 +4,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  View,
 } from 'react-native';
 
 import QRCodeScanner from 'react-native-qrcode-scanner';
@@ -18,7 +19,7 @@ state ={
   render(){
     return(
     <SafeAreaView>
-      <ScrollView contentInsetAdjustmentBehavior="automatic" style={styles.sectionContainer }>
+      <ScrollView style={styles.sectionContainer }>
         <QRCodeScanner
           onRead={this.onRead}
         />
@@ -36,6 +37,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 24,
+    height: 400,
     fontWeight: '600',
     color:'#FFFFFF'
   },

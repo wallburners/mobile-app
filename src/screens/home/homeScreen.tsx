@@ -7,32 +7,34 @@ import {
   ScrollView,
   Image,
   StatusBar,
+  TouchableOpacity
 } from 'react-native';
 import BurnsListScreen from '../../components/BurnsList';
 import LogoWallburners from "../../components/LogoWallburners";
 import ButonMore from '../../components/ButonMore';
+import { useTranslation } from '../../context/LanguageContext';
 
 function homeScreen({ navigation }) {
+
+  const { exclusiveContent, artworkLocation } = useTranslation();
+
   return (
     <ScrollView style={styles.container}>
         <StatusBar barStyle = "light-content" />
         <LogoWallburners/>
         <ButonMore/>
-        <View style={styles.titleContainer}>
-          <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
-        </View>
-        <View style={styles.qrBtn}>
-          <Button
-            title='GO SCAN'
-            onPress={() =>navigation.navigate('QR')}
-          />
-        </View>
-        <View style={styles.mapBtn}> 
-          <Button
-            title='GO MAP'
-            onPress={() =>navigation.navigate('Map')}
-          />
-        </View>
+          <View style={styles.titleContainer}>
+            <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
+          </View>
+          <TouchableOpacity style={styles.burnSection} >
+            <Text style={styles.texteSection}>BURN</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.contenuSection}>
+            <Text style={styles.texteSection}>{exclusiveContent}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.emplacementSection}>
+            <Text style={styles.texteSection}>{artworkLocation}</Text>
+          </TouchableOpacity>
         <Image
           style={styles.img}
           source={require('../../img/PARIS-SUNDAY.png')}
@@ -47,11 +49,6 @@ function homeScreen({ navigation }) {
 const styles = StyleSheet.create({
 
   container:{
-    position: 'absolute',
-    width: 425,
-    height: 900,
-    left: 0,
-    top: 0,
     backgroundColor:'#121212',
   },
   titleContainer:{
@@ -69,20 +66,27 @@ const styles = StyleSheet.create({
     left: 0,
     top: 575,
   },
-  qrBtn:{
+  burnSection:{
     position: 'absolute',
     width: 150,
     height: 50,
-    left: 24,
-    top: 207,
+    left: 10,
+    top: 215,
+  },
+  contenuSection:{
+    position: 'absolute',
+    width: 175,
+    height: 50,
+    left: 70,
+    top: 215,
     fontSize: 50
   },
-  mapBtn:{
+  emplacementSection:{
     position: 'absolute',
-    width: 150,
+    width: 250,
     height: 50,
-    left: 150,
-    top: 207,
+    left: 250,
+    top: 215,
     fontSize: 50
   },
   title:{
@@ -106,10 +110,14 @@ const styles = StyleSheet.create({
   },
   img:{
     position: 'absolute',
-    width: 450,
+    width: 415,
     height: 281.75,
     left: 0,
     top: 255,
+  },
+  texteSection:{
+    color: '#FFFFFF',
+    fontSize: 18,
   },
 
 });
