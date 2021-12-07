@@ -10,24 +10,20 @@ import {
   TouchableOpacity
 } from 'react-native';
 import BurnsListScreen from '../../components/BurnsList';
-import LogoWallburners from "../../components/LogoWallburners";
-import ButonMore from '../../components/ButonMore';
 import { useTranslation } from '../../context/LanguageContext';
 
-function homeScreen({ navigation }) {
+function burnScreen({ navigation }) {
 
   const { exclusiveContent, artworkLocation } = useTranslation();
 
   return (
     <ScrollView style={styles.container}>
         <StatusBar barStyle = "light-content" />
-        <LogoWallburners/>
-        <ButonMore/>
           <View style={styles.titleContainer}>
             <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
           </View>
           <TouchableOpacity style={styles.burnSection} >
-            <Text style={styles.texteSection}>BURN</Text>
+            <Text style={styles.texteSectionScreen}>BURN</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.contenuSection}>
             <Text style={styles.texteSection}>{exclusiveContent}</Text>
@@ -53,10 +49,7 @@ const styles = StyleSheet.create({
   },
   titleContainer:{
     position: 'absolute',
-    width: 132,
-    height: 64,
-    left: 24,
-    top: 115,
+    top: 25,
     backgroundColor:'#121212',
   },
   burns:{
@@ -70,35 +63,36 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: 150,
     height: 50,
-    left: 10,
-    top: 215,
+    left: 24,
+    top: 125,
   },
   contenuSection:{
     position: 'absolute',
     width: 175,
     height: 50,
-    left: 70,
-    top: 215,
+    left: 75,
+    top: 125,
     fontSize: 50
   },
   emplacementSection:{
     position: 'absolute',
     width: 250,
     height: 50,
-    left: 250,
-    top: 215,
+    left: 215,
+    top: 125,
     fontSize: 50
   },
   title:{
     position: 'absolute',
-    width: 211,
-    height: 88,
+    width: 132,
+    height: 64,
     left: 24,
     top: 0,
     fontStyle: 'normal',
     fontWeight: 'normal',
-    fontSize: 30,
-    lineHeight: 44,
+    fontSize: 32,
+    lineHeight: 32,
+    fontFamily: 'Bebas neue',
     color:'#FFFFFF',
   },
   logo:{
@@ -113,13 +107,20 @@ const styles = StyleSheet.create({
     width: 415,
     height: 281.75,
     left: 0,
-    top: 255,
+    top: 175,
   },
   texteSection:{
     color: '#FFFFFF',
-    fontSize: 18,
+    fontSize: 22,
+    fontFamily: 'Bebas neue',
+  },
+  texteSectionScreen:{
+    color: '#FF8A00',
+    fontSize: 22,
+    fontFamily: 'Bebas neue',
+    textDecorationLine: 'underline',
   },
 
 });
 
-export default homeScreen;
+export default burnScreen;

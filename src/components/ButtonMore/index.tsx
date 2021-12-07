@@ -10,7 +10,7 @@ import {
 import { useTranslation } from '../../context/LanguageContext';
 
 
-function ButonMore(){
+function ButtonMore(){
     const [modalVisible, setModalVisible] = useState(false);
     const { manageBurn, downloadCertificate } = useTranslation();
 
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         width: 125,
         top:-20,
-        right:-60,
+        right:-100,
         fontSize:50,
         color:'#FFFFFF',
       },
@@ -101,4 +101,4 @@ const styles = StyleSheet.create({
       }
 });
 
-export default ButonMore;
+export default ButtonMore;

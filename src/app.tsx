@@ -2,10 +2,12 @@ import React, {Component} from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {Provider} from 'react-redux'
-import homeScreen from './screens/home/homeScreen';
-import qrScreen from './screens/qrScan/qrScreen';
+import burnScreen from './screens/burn/burnScreen';
+import qrScreen from './screens/qr/qrScreen';
 import store from './redux/store'
 import mapScreen from './screens/map/mapScreen';
+import LogoWallburners from "./components/LogoWallburners";
+import ButonMore from './components/ButtonMore';
 
 const Stack = createNativeStackNavigator();
 
@@ -14,9 +16,31 @@ export default class app extends Component {
     return(
       <Provider store={store}>
         <NavigationContainer>
-          <Stack.Navigator initialRouteName="Home" screenOptions={{headerShown: false}}>
-            <Stack.Screen name="Home" component={homeScreen} />
-            <Stack.Screen name="QR" component={qrScreen} />
+          <Stack.Navigator initialRouteName="Burn" screenOptions={{headerShown: true }}>
+            <Stack.Screen name="Burn" component={burnScreen}
+                    options={{
+                      headerTitle:' ',
+                      headerStyle: {
+                        backgroundColor: '#121212',
+                      },
+                      headerRight: () => (
+                        <ButonMore/>
+                      ),
+                      headerLeft: () => (
+                        <LogoWallburners/>
+                      ),}} />
+            <Stack.Screen name="QR" component={qrScreen}
+                    options={{
+                      headerTitle:' ',
+                      headerStyle: {
+                        backgroundColor: '#121212',
+                      },
+                      headerRight: () => (
+                        <ButonMore/>
+                      ),
+                      headerLeft: () => (
+                        <LogoWallburners/>
+                      ),}} />
             <Stack.Screen name="Map" component={mapScreen} />
           </Stack.Navigator>
         </NavigationContainer>

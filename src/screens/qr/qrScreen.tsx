@@ -6,14 +6,11 @@ import{
     StatusBar,
 } from 'react-native';
 import QRCode from "../../components/QRCode"
-import LogoWallburners from "../../components/LogoWallburners";
-import Compass from "../../components/Compass"
 
 function qrScreen() {
     return (
       <View style={styles.container}>
         <StatusBar barStyle = "light-content" />
-        <LogoWallburners/>
         <QRCode/>
       </View>
     );

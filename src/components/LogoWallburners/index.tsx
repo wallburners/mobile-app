@@ -7,7 +7,7 @@ import {
 
 function LogoWallburners(){
     return(
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView >
         <Image
           style={styles.logo}
           source={require('../../img/wb-white-03.png')}
@@ -30,8 +30,9 @@ const styles = StyleSheet.create({
         position: 'absolute',
         width: 125,
         height: 30.36,
-        left: 10,
-        top: 60,
+        left: 0,
+        top: -15,
+        backgroundColor:'#121212'
       },
 });
 
