@@ -22,13 +22,13 @@ function burnScreen({ navigation }) {
           <View style={styles.titleContainer}>
             <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
           </View>
-          <TouchableOpacity style={styles.burnSection} >
+          <TouchableOpacity style={styles.burnSection}>
             <Text style={styles.texteSectionScreen}>BURN</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.contenuSection}>
+          <TouchableOpacity style={styles.contenuSection} onPress={() => {navigation.navigate('ExclusiveContent')}} >
             <Text style={styles.texteSection}>{exclusiveContent}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.emplacementSection}>
+          <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('Map')}}>
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
         <Image
