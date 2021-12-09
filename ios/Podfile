@@ -20,6 +20,7 @@ target 'Wallburners' do
 
   pod 'RNSensors', :path => '../node_modules/react-native-sensors'
 
+
   target 'WallburnersTests' do
     inherit! :complete
     # Pods for testing

@@ -11,13 +11,15 @@ import {
 } from 'react-native';
 import { useTranslation } from '../../context/LanguageContext';
 
+
 function exclusiveContentScreen({ navigation }) {
 
   const { exclusiveContent, artworkLocation } = useTranslation();
 
   return (
-    <ScrollView style={styles.container}>
-        <StatusBar barStyle = "light-content" />
+    <ScrollView style={{backgroundColor: '#121212'}}>
+      <StatusBar barStyle = "light-content" />
+      <View style={styles.container}>
           <View style={styles.titleContainer}>
             <Text style={styles.title}>LOREM IPSUM DOLOR SIT FGBFHBDHBDGH</Text>
           </View>
@@ -30,6 +32,7 @@ function exclusiveContentScreen({ navigation }) {
           <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('Map')}}>
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
+          </View>
     </ScrollView>
   );
 }
@@ -37,6 +40,7 @@ function exclusiveContentScreen({ navigation }) {
 const styles = StyleSheet.create({
 
   container:{
+    flex: 1,
     backgroundColor:'#121212',
   },
   titleContainer:{

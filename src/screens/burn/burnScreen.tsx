@@ -17,8 +17,9 @@ function burnScreen({ navigation }) {
   const { exclusiveContent, artworkLocation } = useTranslation();
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={{backgroundColor: '#121212'}}>
         <StatusBar barStyle = "light-content" />
+        <View style={styles.container}>
           <View style={styles.titleContainer}>
             <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
           </View>
@@ -38,15 +39,18 @@ function burnScreen({ navigation }) {
         <View style={styles.burns}>
           <BurnsListScreen/>
         </View>
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
 
-  container:{
-    backgroundColor:'#121212',
-  },
+
+container:{
+  flex: 1,
+  backgroundColor:'#121212',
+},
   titleContainer:{
     position: 'absolute',
     top: 25,
@@ -54,10 +58,10 @@ const styles = StyleSheet.create({
   },
   burns:{
     position: 'absolute',
-    width: 300,
+    width: 400,
     height: 164,
     left: 0,
-    top: 575,
+    top: 500,
   },
   burnSection:{
     position: 'absolute',
@@ -95,13 +99,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Bebas neue',
     color:'#FFFFFF',
   },
-  logo:{
-    position: 'absolute',
-    width: 100,
-    height: 25.36,
-    left: 24,
-    top: 60,
-  },
+
   img:{
     position: 'absolute',
     width: 415,

@@ -10,7 +10,7 @@ function LogoWallburners(){
     <SafeAreaView >
         <Image
           style={styles.logo}
-          source={require('../../img/wb-white-03.png')}
+          source={require('../../img/wb-white-03x3.png')}
         />
     </SafeAreaView>
     )

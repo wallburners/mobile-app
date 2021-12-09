@@ -24,6 +24,7 @@ export default class app extends Component {
                       headerStyle: {
                         backgroundColor: '#121212',
                       },
+                      
                       headerRight: () => (
                         <ButonMore/>
                       ),
