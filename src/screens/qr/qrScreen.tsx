@@ -11,7 +11,9 @@ function qrScreen() {
     return (
       <View style={styles.container}>
         <StatusBar barStyle = "light-content" />
-        <QRCode/>
+        <View style={styles.test}>
+          <QRCode/>
+        </View>
       </View>
     );
 }
@@ -22,6 +24,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor:'#121212'
+  },
+  test:{
+    bottom: 250
   }
 });
 

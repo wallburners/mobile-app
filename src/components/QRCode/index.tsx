@@ -5,11 +5,23 @@ import {
   StyleSheet,
   Text,
   View,
+  Button,
+  Dimensions,
 } from 'react-native';
+import crypto from 'crypto'
 
 import QRCodeScanner from 'react-native-qrcode-scanner';
 
+function genKey(){
+const ecdh = crypto.createECDH('secp256k1');
+const pubKey = ecdh.generateKeys('hex');
+console.log(pubKey)
+}
+
+const WINDOW_WIDTH = Dimensions.get('window').width;
+
 export default class QRCode extends Component{
+
 state ={
     qr:""
   }
@@ -19,12 +31,13 @@ state ={
   render(){
     return(
     <SafeAreaView>
-      <ScrollView style={styles.sectionContainer }>
+      <View style={styles.sectionContainer}>
         <QRCodeScanner
           onRead={this.onRead}
         />
-      </ScrollView>
-      <Text style={styles.sectionTitle}>{this.state.qr}</Text>
+      </View>
+      <Text style={{color:'#FFFFFF'}}>{this.state.qr}</Text>
+      <Button title='GENERER CLES' onPress={ () => genKey() }/>
     </SafeAreaView>
     )
   }
@@ -32,12 +45,11 @@ state ={
 
 const styles = StyleSheet.create({
   sectionContainer: {
-    marginTop: 150,
-    width: 375,
+    height: WINDOW_WIDTH,
+    width: WINDOW_WIDTH,
   },
   sectionTitle: {
     fontSize: 24,
-    height: 400,
     fontWeight: '600',
     color:'#FFFFFF'
   },

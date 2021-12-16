@@ -3,17 +3,20 @@ import {
   View,
   Text,
   StyleSheet, 
-  Button,
   ScrollView,
   Image,
   StatusBar,
-  TouchableOpacity
+  TouchableOpacity,
+  Dimensions,
 } from 'react-native';
+import Lightbox from 'react-native-lightbox';
 import BurnsListScreen from '../../components/BurnsList';
 import { useTranslation } from '../../context/LanguageContext';
 
-function burnScreen({ navigation }) {
+const WINDOW_WIDTH = Dimensions.get('window').width;
 
+function burnScreen({ navigation }) {
+  
   const { exclusiveContent, artworkLocation } = useTranslation();
 
   return (
@@ -26,16 +29,18 @@ function burnScreen({ navigation }) {
           <TouchableOpacity style={styles.burnSection}>
             <Text style={styles.texteSectionScreen}>BURN</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.contenuSection} onPress={() => {navigation.navigate('ExclusiveContent')}} >
+          <TouchableOpacity style={styles.contenuSection} onPress={() => {navigation.navigate('ExclusiveContent')}}>
             <Text style={styles.texteSection}>{exclusiveContent}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('Map')}}>
+          <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('QR')}}>
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
+        <Lightbox>
         <Image
           style={styles.img}
           source={require('../../img/PARIS-SUNDAY.png')}
         />
+        </Lightbox>
         <View style={styles.burns}>
           <BurnsListScreen/>
         </View>
@@ -45,7 +50,6 @@ function burnScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-
 
 container:{
   flex: 1,
@@ -59,9 +63,9 @@ container:{
   burns:{
     position: 'absolute',
     width: 400,
-    height: 164,
+    height: 500,
     left: 0,
-    top: 500,
+    top: 300,
   },
   burnSection:{
     position: 'absolute',
@@ -99,11 +103,10 @@ container:{
     fontFamily: 'Bebas neue',
     color:'#FFFFFF',
   },
-
   img:{
     position: 'absolute',
-    width: 415,
-    height: 281.75,
+    width: WINDOW_WIDTH,
+    height: 250,
     left: 0,
     top: 175,
   },

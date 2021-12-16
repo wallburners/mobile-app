@@ -21,7 +21,7 @@ function exclusiveContentScreen({ navigation }) {
       <StatusBar barStyle = "light-content" />
       <View style={styles.container}>
           <View style={styles.titleContainer}>
-            <Text style={styles.title}>LOREM IPSUM DOLOR SIT FGBFHBDHBDGH</Text>
+            <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
           </View>
           <TouchableOpacity style={styles.burnSection} onPress={() => {navigation.navigate('Burn')}}>
             <Text style={styles.texteSection}>BURN</Text>
@@ -29,7 +29,7 @@ function exclusiveContentScreen({ navigation }) {
           <TouchableOpacity style={styles.contenuSection}>
             <Text style={styles.texteSectionScreen}>{exclusiveContent}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('Map')}}>
+          <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('QR')}}>
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
           </View>

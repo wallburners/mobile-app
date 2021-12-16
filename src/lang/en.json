@@ -3,5 +3,6 @@
     "exclusiveContent": "EXCLUSIVE CONTENT",
     "artworkLocation": "ARTWORK LOCATION",
     "manageBurn": "Manage my burn",
-    "downloadCertificate": "Download my certificate" 
+    "downloadCertificate": "Download my certificate",
+    "close": "Close"
 }
