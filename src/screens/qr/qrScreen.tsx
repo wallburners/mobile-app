@@ -7,12 +7,12 @@ import{
 } from 'react-native';
 import QRCode from "../../components/QRCode"
 
-function qrScreen() {
+function qrScreen({navigation}) {
     return (
       <View style={styles.container}>
         <StatusBar barStyle = "light-content" />
         <View style={styles.test}>
-          <QRCode/>
+          <QRCode navigation={navigation}/>
         </View>
       </View>
     );

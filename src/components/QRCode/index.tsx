@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useState} from 'react';
 import {
   SafeAreaView,
   ScrollView,
@@ -12,36 +12,29 @@ import crypto from 'crypto'
 
 import QRCodeScanner from 'react-native-qrcode-scanner';
 
-function genKey(){
-const ecdh = crypto.createECDH('secp256k1');
-const pubKey = ecdh.generateKeys('hex');
-console.log(pubKey)
-}
-
 const WINDOW_WIDTH = Dimensions.get('window').width;
 
-export default class QRCode extends Component{
 
-state ={
-    qr:""
+function QRCode({navigation}) {
+
+  const ecdh = crypto.createECDH('secp256k1');
+  const pubKeyGen = ecdh.generateKeys('hex');
+  const [pubKey, setPubkey] = useState(pubKeyGen);
+
+  const onRead = (e) => {
+    console.log(e)
+    navigation.navigate('ExclusiveContent', { pubKey : pubKey, QRdata : e })
   }
-  onRead = e => {
-    this.setState({ qr: e.data })
-  }
-  render(){
-    return(
+  return(
     <SafeAreaView>
       <View style={styles.sectionContainer}>
         <QRCodeScanner
-          onRead={this.onRead}
+          onRead={onRead}
         />
       </View>
-      <Text style={{color:'#FFFFFF'}}>{this.state.qr}</Text>
-      <Button title='GENERER CLES' onPress={ () => genKey() }/>
     </SafeAreaView>
     )
   }
-}
 
 const styles = StyleSheet.create({
   sectionContainer: {
@@ -54,3 +47,5 @@ const styles = StyleSheet.create({
     color:'#FFFFFF'
   },
 });
+
+export default QRCode;

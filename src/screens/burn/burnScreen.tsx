@@ -8,19 +8,23 @@ import {
   StatusBar,
   TouchableOpacity,
   Dimensions,
+  Platform,
 } from 'react-native';
 import Lightbox from 'react-native-lightbox';
 import BurnsListScreen from '../../components/BurnsList';
 import { useTranslation } from '../../context/LanguageContext';
+import { AirPlayButton } from 'react-native-airplay-btn';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
+const BASE_PADDING = 10;
+
 
 function burnScreen({ navigation }) {
   
   const { exclusiveContent, artworkLocation } = useTranslation();
 
   return (
-    <ScrollView style={{backgroundColor: '#121212'}}>
+    <View style={{backgroundColor: '#121212', flex:1}}>
         <StatusBar barStyle = "light-content" />
         <View style={styles.container}>
           <View style={styles.titleContainer}>
@@ -35,7 +39,13 @@ function burnScreen({ navigation }) {
           <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('QR')}}>
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
-        <Lightbox>
+        <Lightbox
+          springConfig={{tension: 15, friction: 7}}
+          renderHeader={close => (
+            <TouchableOpacity onPress={close}>
+              <Text style={styles.closeButton}>X</Text>
+            </TouchableOpacity>
+        )}>
         <Image
           style={styles.img}
           source={require('../../img/PARIS-SUNDAY.png')}
@@ -45,14 +55,13 @@ function burnScreen({ navigation }) {
           <BurnsListScreen/>
         </View>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
 
 container:{
-  flex: 1,
   backgroundColor:'#121212',
 },
   titleContainer:{
@@ -65,7 +74,7 @@ container:{
     width: 400,
     height: 500,
     left: 0,
-    top: 300,
+    top: 400,
   },
   burnSection:{
     position: 'absolute',
@@ -120,6 +129,16 @@ container:{
     fontSize: 22,
     fontFamily: 'Bebas neue',
     textDecorationLine: 'underline',
+  },
+  closeButton: {
+    top: 25,
+    color: 'white',
+    borderWidth: 1,
+    padding: 8,
+    textAlign: 'center',
+    margin: 10,
+    alignSelf: 'flex-start',
+    fontSize: 25
   },
 
 });

@@ -1,11 +1,13 @@
 import React from 'react'
-import {View, Text, Image, StyleSheet, TouchableOpacity} from 'react-native'
+import {View, Text, Image, StyleSheet, TouchableOpacity,Dimensions} from 'react-native'
 
+
+const WINDOW_WIDTH = Dimensions.get('window').width;
 
 const BurnListItem = ({item }) => {
     return(
-        <View style={styles.container}>
-            <Text style={styles.title}>{item.name}</Text>
+        <View style={styles.container}>      
+            <Text style={{color: 'red', width:WINDOW_WIDTH}}>{item.url}</Text>
         </View>
    );
 };
@@ -14,13 +16,16 @@ const styles = StyleSheet.create({
 
     container: {
         flexDirection: 'row',
-        backgroundColor: 'white',
+        backgroundColor:'#121212'
     },
 
-image: {
-    width: 100,
-    height: 100,
-},
+    img:{
+        position: 'absolute',
+        width: WINDOW_WIDTH,
+        height: 250,
+        left: 0,
+        top: 175,
+      },
 title: {
     fontSize: 30,
     fontWeight: 'bold',

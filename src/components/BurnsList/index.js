@@ -6,18 +6,32 @@ import { fetchBurns } from '../../API/ApiTest';
 import BurnListItem from './BurnListItem'
 import { getBurns } from '../../redux/selectors';
 
-const BurnsListScreen = () => {
+const BurnsListScreen = ({pubKey, QRdata}) => {
     const dispatch = useDispatch();
     const burns = useSelector(getBurns);
+
     
     useEffect(() => {
-        fetchBurns(dispatch);
+        fetchBurns(dispatch, pubKey, QRdata);
     }, []);
+
+    const _renderItem = ({item}) => {
+        if(item.type == 'video'){
+            return <BurnListItem item={item} />;
+        }
+        else{
+            return <BurnListItem item={item} />;
+        }
+};
 
     return (
         <View style={styles.container}>
-            <Text style={styles.name}>{burns.name}</Text>
-            <Text style={styles.description}>{burns.description}</Text>
+            <FlatList
+                showsHorizontalScrollIndicator={false}
+                vertical
+                data={burns}
+                renderItem={_renderItem}
+            />
         </View>
     );
 };
@@ -40,11 +54,12 @@ const styles = StyleSheet.create({
     },
     name:{
         fontSize: 30,
-        color:'#FFFFFF'
+        color:'#FFFFFF',
+        fontFamily: 'Bebas neue'
     },
     description:{
         fontSize: 20,
-        color:'#FFFFFF', 
+        color:'#FFFFFF',
     },
 })
 

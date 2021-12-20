@@ -10,14 +10,15 @@ import {
   TouchableOpacity
 } from 'react-native';
 import { useTranslation } from '../../context/LanguageContext';
+import BurnsListScreen from '../../components/BurnsList';
 
 
-function exclusiveContentScreen({ navigation }) {
-
+function exclusiveContentScreen({ route, navigation }) {
+  const {pubKey, QRdata} = route.params;
   const { exclusiveContent, artworkLocation } = useTranslation();
 
   return (
-    <ScrollView style={{backgroundColor: '#121212'}}>
+    <View style={{backgroundColor: '#121212', flex:1}}>
       <StatusBar barStyle = "light-content" />
       <View style={styles.container}>
           <View style={styles.titleContainer}>
@@ -33,7 +34,10 @@ function exclusiveContentScreen({ navigation }) {
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
           </View>
-    </ScrollView>
+          <View style={styles.burns}>
+          <BurnsListScreen pubKey={pubKey} QRdata={QRdata}/>
+        </View>
+    </View>
   );
 }
 

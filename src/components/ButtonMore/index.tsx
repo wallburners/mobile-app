@@ -5,20 +5,23 @@ import {
   Text,
   TouchableOpacity,
   View,
-  Button
+  Button,
 } from 'react-native';
 import Modal from "react-native-modal";
 import { useTranslation } from '../../context/LanguageContext';
+import { useNavigation } from '@react-navigation/native';
 
 
 function ButtonMore(){
     const [isModalVisible, setModalVisible] = useState(false);
-    const { manageBurn, downloadCertificate } = useTranslation();
+    const { manageBurn, downloadCertificate, scanAgain } = useTranslation();
+    const navigation = useNavigation();
+    
 
     const toggleModal = () => {
       setModalVisible(!isModalVisible);
     };
-
+    
     return(
     <SafeAreaView  >
         <TouchableOpacity onPress={toggleModal}>
@@ -31,6 +34,9 @@ function ButtonMore(){
         <View style={styles.content}>
           <Text style={styles.modalText}>{manageBurn}</Text>
           <Text style={styles.modalText}>{downloadCertificate}</Text>
+          <TouchableOpacity onPress={() => {navigation.navigate('QR')}}>
+            <Text style={styles.modalText}>{scanAgain}</Text>
+          </TouchableOpacity>
         </View>
       </Modal>
     </SafeAreaView>
@@ -61,7 +67,7 @@ const styles = StyleSheet.create({
       modalText: {
         fontSize: 20,
         marginBottom: 12,
-        color: '#FFFFFF'
+        color: '#FFFFFF',
       },
 });
 

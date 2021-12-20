@@ -12,12 +12,11 @@ import exclusiveContentScreen from './screens/exclusiveContent/exclusiveContentS
 
 const Stack = createNativeStackNavigator();
 
-export default class app extends Component {
-  render(){
+export default function app ({navigation}) {
     return(
       <Provider store={store}>
         <NavigationContainer>
-          <Stack.Navigator initialRouteName="Burn" screenOptions={{headerShown: true }}>
+          <Stack.Navigator initialRouteName="QR" screenOptions={{headerShown: true }}>
             <Stack.Screen name="Burn" component={burnScreen}
                     options={{
                       headerTitle:' ',
@@ -26,7 +25,7 @@ export default class app extends Component {
                       },
                       
                       headerRight: () => (
-                        <ButonMore/>
+                        <ButonMore navigation={navigation}/>
                       ),
                       headerLeft: () => (
                         <LogoWallburners/>
@@ -38,7 +37,7 @@ export default class app extends Component {
                         backgroundColor: '#121212',
                       },
                       headerRight: () => (
-                        <ButonMore/>
+                        <ButonMore navigation={navigation}/>
                       ),
                       headerLeft: () => (
                         <LogoWallburners/>
@@ -49,9 +48,6 @@ export default class app extends Component {
                       headerStyle: {
                         backgroundColor: '#121212',
                       },
-                      headerRight: () => (
-                        <ButonMore/>
-                      ),
                       headerLeft: () => (
                         <LogoWallburners/>
                       ),}} />
@@ -62,7 +58,7 @@ export default class app extends Component {
                         backgroundColor: '#121212',
                       },
                       headerRight: () => (
-                        <ButonMore/>
+                        <ButonMore navigation={navigation}/>
                       ),
                       headerLeft: () => (
                         <LogoWallburners/>
@@ -72,4 +68,3 @@ export default class app extends Component {
       </Provider>
     )
   }
-}
