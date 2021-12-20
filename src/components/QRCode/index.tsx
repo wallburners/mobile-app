@@ -22,8 +22,7 @@ function QRCode({navigation}) {
   const [pubKey, setPubkey] = useState(pubKeyGen);
 
   const onRead = (e) => {
-    console.log(e)
-    navigation.navigate('ExclusiveContent', { pubKey : pubKey, QRdata : e })
+    navigation.navigate('ExclusiveContent', {  pubKey : pubKey, QRdata : e })
   }
   return(
     <SafeAreaView>

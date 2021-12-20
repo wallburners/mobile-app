@@ -6,7 +6,7 @@ import { fetchBurns } from '../../API/ApiTest';
 import BurnListItem from './BurnListItem'
 import { getBurns } from '../../redux/selectors';
 
-const BurnsListScreen = ({pubKey, QRdata}) => {
+const BurnsListScreen = ({ pubKey, QRdata }) => {
     const dispatch = useDispatch();
     const burns = useSelector(getBurns);
 

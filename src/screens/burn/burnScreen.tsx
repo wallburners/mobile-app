@@ -19,8 +19,8 @@ const WINDOW_WIDTH = Dimensions.get('window').width;
 const BASE_PADDING = 10;
 
 
-function burnScreen({ navigation }) {
-  
+function burnScreen({ navigation, route }) {
+  const { pubKey, QRdata }  = route.params;  
   const { exclusiveContent, artworkLocation } = useTranslation();
 
   return (
@@ -33,7 +33,7 @@ function burnScreen({ navigation }) {
           <TouchableOpacity style={styles.burnSection}>
             <Text style={styles.texteSectionScreen}>BURN</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.contenuSection} onPress={() => {navigation.navigate('ExclusiveContent')}}>
+          <TouchableOpacity style={styles.contenuSection} onPress={() => {navigation.navigate('ExclusiveContent', {  pubKey : pubKey, QRdata : QRdata })}}>
             <Text style={styles.texteSection}>{exclusiveContent}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('QR')}}>

@@ -10,7 +10,7 @@ export const fetchBurns = async (dispatch, pubKey, QRdata) => {
     try {
         const response = await axios.get(ENDPOINT_BURNS);
         dispatch(fetchBurnsAction(response.data));
-        console.log(response)
+        console.log(QRdata)
 
     } catch(e) {
         console.log('error requete', e);

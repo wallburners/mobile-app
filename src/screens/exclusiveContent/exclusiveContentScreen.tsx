@@ -14,7 +14,7 @@ import BurnsListScreen from '../../components/BurnsList';
 
 
 function exclusiveContentScreen({ route, navigation }) {
-  const {pubKey, QRdata} = route.params;
+  const { pubKey, QRdata }  = route.params;
   const { exclusiveContent, artworkLocation } = useTranslation();
 
   return (
@@ -24,7 +24,7 @@ function exclusiveContentScreen({ route, navigation }) {
           <View style={styles.titleContainer}>
             <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
           </View>
-          <TouchableOpacity style={styles.burnSection} onPress={() => {navigation.navigate('Burn')}}>
+          <TouchableOpacity style={styles.burnSection} onPress={() => {navigation.navigate('Burn', {  pubKey : pubKey, QRdata : QRdata })}}>
             <Text style={styles.texteSection}>BURN</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.contenuSection}>
@@ -35,7 +35,7 @@ function exclusiveContentScreen({ route, navigation }) {
           </TouchableOpacity>
           </View>
           <View style={styles.burns}>
-          <BurnsListScreen pubKey={pubKey} QRdata={QRdata}/>
+          <BurnsListScreen QRdata={QRdata}/>
         </View>
     </View>
   );
