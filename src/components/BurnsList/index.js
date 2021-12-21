@@ -1,18 +1,20 @@
 import React, {useEffect} from 'react'
 import {View, Text, StyleSheet, FlatList} from 'react-native'
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchBurns } from '../../API/ApiTest';
+import { fetchBurns, burnHost } from '../../API/ApiTest';
 
 import BurnListItem from './BurnListItem'
+import BurnListItemImage from './BurnListItemImage'
 import { getBurns } from '../../redux/selectors';
 
-const BurnsListScreen = ({ pubKey, QRdata }) => {
+const BurnsListScreen = ({ pubKey, signednonce, burnId }) => {
     const dispatch = useDispatch();
     const burns = useSelector(getBurns);
 
     
     useEffect(() => {
-        fetchBurns(dispatch, pubKey, QRdata);
+        burnHost();
+        fetchBurns(dispatch, pubKey, signednonce, burnId);
     }, []);
 
     const _renderItem = ({item}) => {
@@ -20,7 +22,7 @@ const BurnsListScreen = ({ pubKey, QRdata }) => {
             return <BurnListItem item={item} />;
         }
         else{
-            return <BurnListItem item={item} />;
+            return <BurnListItemImage item={item} />;
         }
 };
 

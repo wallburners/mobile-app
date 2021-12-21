@@ -7,14 +7,15 @@ import {
   ScrollView,
   Image,
   StatusBar,
-  TouchableOpacity
+  TouchableOpacity,
 } from 'react-native';
+import Video from 'react-native-video';
 import { useTranslation } from '../../context/LanguageContext';
 import BurnsListScreen from '../../components/BurnsList';
 
 
 function exclusiveContentScreen({ route, navigation }) {
-  const { pubKey, QRdata }  = route.params;
+  const { pubKey, signednonce, burnId }  = route.params;
   const { exclusiveContent, artworkLocation } = useTranslation();
 
   return (
@@ -24,18 +25,18 @@ function exclusiveContentScreen({ route, navigation }) {
           <View style={styles.titleContainer}>
             <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
           </View>
-          <TouchableOpacity style={styles.burnSection} onPress={() => {navigation.navigate('Burn', {  pubKey : pubKey, QRdata : QRdata })}}>
+          <TouchableOpacity style={styles.burnSection} onPress={() => {navigation.navigate('Burn', {  pubKey : pubKey, signednonce : signednonce, burnId : burnId })}}>
             <Text style={styles.texteSection}>BURN</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.contenuSection}>
             <Text style={styles.texteSectionScreen}>{exclusiveContent}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('QR')}}>
+          <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('Map')}}>
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
           </View>
           <View style={styles.burns}>
-          <BurnsListScreen QRdata={QRdata}/>
+          <BurnsListScreen pubKey={pubKey} signednonce={signednonce} burnId={burnId}/>
         </View>
     </View>
   );
@@ -54,10 +55,7 @@ const styles = StyleSheet.create({
   },
   burns:{
     position: 'absolute',
-    width: 300,
-    height: 164,
-    left: 0,
-    top: 575,
+    top: 150,
   },
   burnSection:{
     position: 'absolute',

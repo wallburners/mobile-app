@@ -20,7 +20,7 @@ const BASE_PADDING = 10;
 
 
 function burnScreen({ navigation, route }) {
-  const { pubKey, QRdata }  = route.params;  
+  const { pubKey, signednonce, burnId }  = route.params;  
   const { exclusiveContent, artworkLocation } = useTranslation();
 
   return (
@@ -33,10 +33,10 @@ function burnScreen({ navigation, route }) {
           <TouchableOpacity style={styles.burnSection}>
             <Text style={styles.texteSectionScreen}>BURN</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.contenuSection} onPress={() => {navigation.navigate('ExclusiveContent', {  pubKey : pubKey, QRdata : QRdata })}}>
+          <TouchableOpacity style={styles.contenuSection} onPress={() => {navigation.navigate('ExclusiveContent', {  pubKey : pubKey, signednonce : signednonce, burnId : burnId })}}>
             <Text style={styles.texteSection}>{exclusiveContent}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('QR')}}>
+          <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('Map')}}>
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
         <Lightbox
@@ -48,11 +48,11 @@ function burnScreen({ navigation, route }) {
         )}>
         <Image
           style={styles.img}
-          source={require('../../img/PARIS-SUNDAY.png')}
+          source={{uri: "http://int.wallburners.art/exclusive/0x0000000000000000000000000000000000000000000000000000000200000054/0x0476645ad082b845abebeecb4ad653e4b7f35376401c0b3c9c537dee4824770e6f4cbab0f37176ff93d90dd4b5cfc53eb924e5a9c078f59d0175ccb2dbd181ae56/ladyk-v0-full.jpg"}}
         />
         </Lightbox>
         <View style={styles.burns}>
-          <BurnsListScreen/>
+          <BurnsListScreen pubKey={pubKey} signednonce={signednonce} burnId={burnId}/>
         </View>
       </View>
     </View>
