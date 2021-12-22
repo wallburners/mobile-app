@@ -13,7 +13,6 @@ const BurnsListScreen = ({ pubKey, signednonce, burnId }) => {
 
     
     useEffect(() => {
-        burnHost(pubKey, signednonce, burnId);
         fetchBurns(dispatch, pubKey, signednonce, burnId);
     }, []);
 

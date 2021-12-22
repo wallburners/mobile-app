@@ -22,12 +22,11 @@ function QRCode({navigation}) {
   const secret = ecdh.computeSecret(wbPubKey, 'hex');
   const [pubKey, setPubkey] = useState(pubKeyGen);
 
-  console.log(secret)
 
   const onRead = (e) => {
     const data = e.data.toString()
-    const signednonce = data.substring(0, 194)
-    const burnId = data.substring(195, 327)
+    const signednonce = data.substring(0, 327)
+    const burnId = data.substring(328, 397)
 
     navigation.navigate('ExclusiveContent', {  pubKey : pubKey, signednonce : signednonce, burnId : burnId })
   }
