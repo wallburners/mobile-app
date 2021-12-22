@@ -28,7 +28,7 @@ function burnScreen({ navigation, route }) {
         <StatusBar barStyle = "light-content" />
         <View style={styles.container}>
           <View style={styles.titleContainer}>
-            <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
+            <Text style={styles.title}>LADYK ON WALL</Text>
           </View>
           <TouchableOpacity style={styles.burnSection}>
             <Text style={styles.texteSectionScreen}>BURN</Text>
@@ -39,21 +39,6 @@ function burnScreen({ navigation, route }) {
           <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('Map')}}>
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
-        <Lightbox
-          springConfig={{tension: 15, friction: 7}}
-          renderHeader={close => (
-            <TouchableOpacity onPress={close}>
-              <Text style={styles.closeButton}>X</Text>
-            </TouchableOpacity>
-        )}>
-        <Image
-          style={styles.img}
-          source={require('../../img/PARIS-SUNDAY.png')}
-        />
-        </Lightbox>
-        <View style={styles.burns}>
-          <BurnsListScreen pubKey={pubKey} signednonce={signednonce} burnId={burnId}/>
-        </View>
       </View>
     </View>
   );

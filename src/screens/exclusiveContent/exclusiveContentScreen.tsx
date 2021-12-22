@@ -23,7 +23,7 @@ function exclusiveContentScreen({ route, navigation }) {
       <StatusBar barStyle = "light-content" />
       <View style={styles.container}>
           <View style={styles.titleContainer}>
-            <Text style={styles.title}>LOREM IPSUM DOLOR SIT</Text>
+            <Text style={styles.title}>LADYK ON WALL</Text>
           </View>
           <TouchableOpacity style={styles.burnSection} onPress={() => {navigation.navigate('Burn', {  pubKey : pubKey, signednonce : signednonce, burnId : burnId })}}>
             <Text style={styles.texteSection}>BURN</Text>
@@ -36,9 +36,9 @@ function exclusiveContentScreen({ route, navigation }) {
           </TouchableOpacity>
           </View>
           <View style={styles.burns}>
-          <BurnsListScreen pubKey={pubKey} signednonce={signednonce} burnId={burnId}/>
-        </View>
-    </View>
+            <BurnsListScreen pubKey={pubKey} signednonce={signednonce} burnId={burnId}/>
+          </View>
+      </View>
   );
 }
 
