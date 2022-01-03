@@ -33,7 +33,6 @@ function QRCode({navigation}) {
   const input = fs.createReadStream(fileName)
   const tmpFile = path.join(config, 'tmp');
   const output = fs.createWriteStream(tmpFile)
-
   const iv = "e6d0adacf4e54618d045ae1d26a7f3ef"
   const ivHexa = Buffer.from(iv, 'hex')
   const decipher = crypto.createDecipheriv('aes-256-cbc', secret, ivHexa)

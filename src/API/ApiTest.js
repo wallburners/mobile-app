@@ -25,4 +25,3 @@ export const fetchBurns = async (dispatch, pubKey, signednonce, burnId) => {
         console.log('error requete', e);
     }
 };
-

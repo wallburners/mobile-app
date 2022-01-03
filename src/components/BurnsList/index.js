@@ -16,7 +16,6 @@ const BurnsListScreen = ({ pubKey, signednonce, burnId }) => {
     }, []);
 
     const _renderItem = ({item}) => {
-        console.log('le iv ' + item.iv)
         if(item.type == 'video'){
             return <BurnListItem item={item} />;
         }

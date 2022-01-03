@@ -1,6 +1,7 @@
 import React from 'react'
 import {View, Text, Image, StyleSheet, TouchableOpacity,Dimensions} from 'react-native'
 import Lightbox from 'react-native-lightbox';
+import {WebView} from 'react-native-webview'
 
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
@@ -16,11 +17,9 @@ const BurnListItemImage = ({item}) => {
                 </TouchableOpacity>
                 )}>
             <Image 
-                //source={{ uri : item.url }}
-                source={require('../../img/PARIS-SUNDAY.png')}
+                source={{ uri : 'http://3.250.90.248/exclusive/0x0000000000000000000000000000000000000000000000000000000200000054/0x048b3b1f2d788b04570cc22f30432b4ffc8833f6c25c89f02de66f1e4aa2a9583ee2975ebefa770fe8649870b029b72ae7192fa8c380eac09aa413676510109ba9/ladyk-v0-full.jpg' }}
                 style={styles.img} />
             </Lightbox>
-            <Text style={styles.title}>{item.url}</Text>
         </View>
    );
 };

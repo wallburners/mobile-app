@@ -14,6 +14,7 @@ import Lightbox from 'react-native-lightbox';
 import BurnsListScreen from '../../components/BurnsList';
 import { useTranslation } from '../../context/LanguageContext';
 import { AirPlayButton } from 'react-native-airplay-btn';
+import { WebView } from 'react-native-webview';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
 const BASE_PADDING = 10;
