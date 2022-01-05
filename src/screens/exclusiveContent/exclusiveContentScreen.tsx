@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import Video from 'react-native-video';
 import { useTranslation } from '../../context/LanguageContext';
-import BurnsListScreen from '../../components/BurnsList';
+import ContentListScreen from '../../components/ContentList';
 
 
 function exclusiveContentScreen({ route, navigation }) {
@@ -36,7 +36,7 @@ function exclusiveContentScreen({ route, navigation }) {
           </TouchableOpacity>
           </View>
           <View style={styles.burns}>
-            <BurnsListScreen pubKey={pubKey} signednonce={signednonce} burnId={burnId}/>
+            <ContentListScreen pubKey={pubKey} signednonce={signednonce} burnId={burnId}/>
           </View>
       </View>
   );

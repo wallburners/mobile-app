@@ -15,6 +15,7 @@ export const burnHost = async (pubKey, signednonce,  burnId ) => {
 export const fetchBurns = async (dispatch, pubKey, signednonce, burnId) => {        
     try {
         await burnHost(pubKey, signednonce, burnId);
+        //getBurntransfer timeout 2s
         const ENDPOINT = "http://3.250.90.248/api/v2/burncontent/";
         const response = await axios.get(ENDPOINT + burnId + "/" + "0x" + pubKey );
         dispatch(fetchBurnsAction(response.data.exclusivecontents));

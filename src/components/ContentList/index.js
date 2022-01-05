@@ -2,12 +2,11 @@ import React, {useEffect} from 'react'
 import {View, Text, StyleSheet, FlatList} from 'react-native'
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchBurns, burnHost } from '../../API/ApiTest';
-
-import BurnListItem from './BurnListItem'
-import BurnListItemImage from './BurnListItemImage'
+import ContentListItem from './ContentListItem'
+import ContentListItemImage from './ContentListItemImage'
 import { getBurns } from '../../redux/selectors';
 
-const BurnsListScreen = ({ pubKey, signednonce, burnId }) => {
+const ContentListScreen = ({ pubKey, signednonce, burnId }) => {
     const dispatch = useDispatch();
     const burns = useSelector(getBurns);
     
@@ -17,12 +16,12 @@ const BurnsListScreen = ({ pubKey, signednonce, burnId }) => {
 
     const _renderItem = ({item}) => {
         if(item.type == 'video'){
-            return <BurnListItem item={item} />;
+            return <ContentListItem item={item} />;
         }
         else{
-            return <BurnListItemImage item={item} />;
+            return <ContentListItemImage item={item} />;
         }
-};
+    };
 
     return (
         <View style={styles.container}>
@@ -63,4 +62,4 @@ const styles = StyleSheet.create({
     },
 })
 
-export default BurnsListScreen
+export default ContentListScreen

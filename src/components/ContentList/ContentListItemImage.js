@@ -1,15 +1,16 @@
 import React from 'react'
 import {View, Text, Image, StyleSheet, TouchableOpacity,Dimensions} from 'react-native'
-import Lightbox from 'react-native-lightbox';
+import Lightbox from 'react-native-lightbox-v2';
 import {WebView} from 'react-native-webview'
 
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
 
-const BurnListItemImage = ({item}) => {
+const ContentListItemImage = ({item}) => {
     return(
         <View style={styles.container}>
             <Lightbox
+                doubleTapZoomToCenter={true}
                 springConfig={{tension: 15, friction: 7}}
                 renderHeader={close => (
                 <TouchableOpacity onPress={close}>
@@ -17,7 +18,7 @@ const BurnListItemImage = ({item}) => {
                 </TouchableOpacity>
                 )}>
             <Image 
-                source={{ uri : 'http://3.250.90.248/exclusive/0x0000000000000000000000000000000000000000000000000000000200000054/0x048b3b1f2d788b04570cc22f30432b4ffc8833f6c25c89f02de66f1e4aa2a9583ee2975ebefa770fe8649870b029b72ae7192fa8c380eac09aa413676510109ba9/ladyk-v0-full.jpg' }}
+                source={{ uri : 'http://int.wallburners.art/exclusive/0x0000000000000000000000000000000000000000000000000000000200000054/0x0476645ad082b845abebeecb4ad653e4b7f35376401c0b3c9c537dee4824770e6f4cbab0f37176ff93d90dd4b5cfc53eb924e5a9c078f59d0175ccb2dbd181ae56/ladyk-v0-full.jpg' }}
                 style={styles.img} />
             </Lightbox>
         </View>
@@ -56,4 +57,4 @@ const styles = StyleSheet.create({
       },
 })
 
-export default BurnListItemImage;
+export default ContentListItemImage;
