@@ -1,17 +1,22 @@
 import React, {useEffect} from 'react'
-import {View, Text, StyleSheet, FlatList} from 'react-native'
+import {
+        View,
+        Text,
+        StyleSheet,
+        FlatList,
+        } from 'react-native'
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchBurns, burnHost } from '../../API/ApiTest';
+import { fetchContents } from '../../API/ApiTest';
 import ContentListItem from './ContentListItem'
 import ContentListItemImage from './ContentListItemImage'
-import { getBurns } from '../../redux/selectors';
+import { getContents } from '../../redux/selectors';
 
 const ContentListScreen = ({ pubKey, signednonce, burnId }) => {
     const dispatch = useDispatch();
-    const burns = useSelector(getBurns);
+    const contents = useSelector(getContents);
     
     useEffect(() => {
-        fetchBurns(dispatch, pubKey, signednonce, burnId);
+        fetchContents(dispatch, pubKey, signednonce, burnId);
     }, []);
 
     const _renderItem = ({item}) => {
@@ -28,7 +33,7 @@ const ContentListScreen = ({ pubKey, signednonce, burnId }) => {
             <FlatList
                 showsHorizontalScrollIndicator={false}
                 vertical
-                data={burns}
+                data={contents}
                 renderItem={_renderItem}
             />
         </View>
@@ -62,4 +67,4 @@ const styles = StyleSheet.create({
     },
 })
 
-export default ContentListScreen
+export default ContentListScreen;

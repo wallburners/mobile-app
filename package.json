@@ -46,6 +46,7 @@
     "react-native-lightbox-v2": "^0.8.8",
     "react-native-localize": "^2.1.5",
     "react-native-modal": "^13.0.0",
+    "react-native-orientation-locker": "^1.4.0",
     "react-native-os": "^1.2.6",
     "react-native-pager-view": "^5.4.9",
     "react-native-permissions": "^3.1.0",

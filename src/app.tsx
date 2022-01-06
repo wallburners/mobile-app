@@ -10,7 +10,9 @@ import LogoWallburners from "./components/LogoWallburners";
 import ButonMore from './components/ButtonMore';
 import exclusiveContentScreen from './screens/exclusiveContent/exclusiveContentScreen';
 
+
 const Stack = createNativeStackNavigator();
+
 
 export default function app ({navigation}) {
     return(
@@ -52,7 +54,7 @@ export default function app ({navigation}) {
                         <LogoWallburners/>
                       ),}} />
             <Stack.Screen name="Map" component={mapScreen}
-            options={{
+                    options={{
                       headerTitle:' ',
                       headerStyle: {
                         backgroundColor: '#121212',

@@ -11,12 +11,9 @@ import {
   Platform,
 } from 'react-native';
 import { useTranslation } from '../../context/LanguageContext';
-import { AirPlayButton } from 'react-native-airplay-btn';
-import { WebView } from 'react-native-webview';
+import BurnsListScreen from '../../components/BurnsList';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
-const BASE_PADDING = 10;
-
 
 function burnScreen({ navigation, route }) {
   const { pubKey, signednonce, burnId }  = route.params;  
@@ -38,6 +35,9 @@ function burnScreen({ navigation, route }) {
           <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('Map')}}>
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
+          <View style={styles.burns}>
+            <BurnsListScreen/>
+          </View>
       </View>
     </View>
   );
