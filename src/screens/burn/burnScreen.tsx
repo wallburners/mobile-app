@@ -58,7 +58,7 @@ container:{
     width: 400,
     height: 500,
     left: 0,
-    top: 400,
+    top: 170,
   },
   burnSection:{
     position: 'absolute',

@@ -1,9 +1,11 @@
-import React, {useEffect} from 'react'
+import React, {useEffect, useState} from 'react'
 import {
         View,
         Text,
         StyleSheet,
         FlatList,
+        ActivityIndicator,
+        Dimensions
         } from 'react-native'
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchContents } from '../../API/ApiTest';
@@ -11,12 +13,18 @@ import ContentListItem from './ContentListItem'
 import ContentListItemImage from './ContentListItemImage'
 import { getContents } from '../../redux/selectors';
 
+
+const WINDOW_WIDTH = Dimensions.get('window').width;
+const WINDOW_HEIGHT = Dimensions.get('window').height;
+
 const ContentListScreen = ({ pubKey, signednonce, burnId }) => {
     const dispatch = useDispatch();
     const contents = useSelector(getContents);
+
+    const [loading, setLoading] = useState(true);
     
     useEffect(() => {
-        fetchContents(dispatch, pubKey, signednonce, burnId);
+        fetchContents(dispatch, pubKey, signednonce, burnId, () => setLoading(false));
     }, []);
 
     const _renderItem = ({item}) => {
@@ -29,6 +37,11 @@ const ContentListScreen = ({ pubKey, signednonce, burnId }) => {
     };
 
     return (
+        <View style={{flex:1}}>
+        { loading ? (
+            <ActivityIndicator style={styles.activityIndicator} size='large' color='#FFFFFF' />
+            ) : (
+
         <View style={styles.container}>
             <FlatList
                 showsHorizontalScrollIndicator={false}
@@ -36,6 +49,8 @@ const ContentListScreen = ({ pubKey, signednonce, burnId }) => {
                 data={contents}
                 renderItem={_renderItem}
             />
+        </View>
+            )}
         </View>
     );
 };
@@ -64,6 +79,10 @@ const styles = StyleSheet.create({
     description:{
         fontSize: 20,
         color:'#FFFFFF',
+    },
+    activityIndicator:{
+        marginLeft: WINDOW_WIDTH/2.2,
+        marginTop: WINDOW_HEIGHT/4,
     },
 })
 

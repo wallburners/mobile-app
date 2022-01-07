@@ -5,8 +5,6 @@ import android.content.Context;
 import com.facebook.react.PackageList;
 import com.facebook.react.ReactApplication;
 import com.reactnativecommunity.webview.RNCWebViewPackage;
-import com.brentvatne.react.ReactVideoPackage;
-import com.brentvatne.react.ReactVideoPackage;
 import com.sensors.RNSensorsPackage;
 import com.zoontek.rnpermissions.RNPermissionsPackage;
 import com.bitgo.randombytes.RandomBytesPackage;
