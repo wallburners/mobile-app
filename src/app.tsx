@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import React, {Component, useEffect} from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {Provider} from 'react-redux'
@@ -14,7 +14,10 @@ import exclusiveContentScreen from './screens/exclusiveContent/exclusiveContentS
 const Stack = createNativeStackNavigator();
 
 
+
 export default function app ({navigation}) {
+
+
     return(
       <Provider store={store}>
         <NavigationContainer>

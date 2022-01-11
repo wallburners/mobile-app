@@ -24,6 +24,7 @@ function QRCode({navigation}) {
   const wbPubKey = "04c857dd0beb276b4dd2f806b308eea5eff6b1090e992532efe39cc21954ddbac52677ac6b466f7cee163d453bf9fb95cf027910de7701e2dfcf27646a527c8dc9"
   const ecdh = crypto.createECDH('secp256k1');
   const pubKeyGen = ecdh.generateKeys('hex');
+  console.log(pubKeyGen)
   console.log('PRIVATE ' + ecdh.getPrivateKey('base64'))
   console.log('PUBLIC ' + ecdh.getPublicKey('base64'))
   const secret = ecdh.computeSecret(wbPubKey, 'hex');

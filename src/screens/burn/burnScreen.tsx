@@ -14,8 +14,11 @@ import { useTranslation } from '../../context/LanguageContext';
 import BurnsListScreen from '../../components/BurnsList';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
+const WINDOW_HEIGHT = Dimensions.get('window').height;
 
 function burnScreen({ navigation, route }) {
+ 
+
   const { pubKey, signednonce, burnId }  = route.params;  
   const { exclusiveContent, artworkLocation } = useTranslation();
 
@@ -55,7 +58,7 @@ container:{
   },
   burns:{
     position: 'absolute',
-    width: 400,
+    width: WINDOW_WIDTH,
     height: 500,
     left: 0,
     top: 170,
