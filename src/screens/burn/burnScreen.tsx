@@ -2,91 +2,102 @@ import React, {Component, useState, useEffect} from 'react';
 import {
   View,
   Text,
-  StyleSheet, 
+  StyleSheet,
   ScrollView,
   Image,
   StatusBar,
   TouchableOpacity,
   Dimensions,
   Platform,
+  SafeAreaView,
 } from 'react-native';
-import { useTranslation } from '../../context/LanguageContext';
+import {useTranslation} from '../../context/LanguageContext';
 import BurnsListScreen from '../../components/BurnsList';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 
-function burnScreen({ navigation, route }) {
- 
-
-  const { pubKey, signednonce, burnId }  = route.params;  
-  const { exclusiveContent, artworkLocation } = useTranslation();
+function burnScreen({navigation, route}) {
+  const {pubKey, signednonce, burnId} = route.params;
+  const {exclusiveContent, artworkLocation} = useTranslation();
 
   return (
-    <View style={{backgroundColor: '#121212', flex:1}}>
-        <StatusBar barStyle = "light-content" />
-        <View style={styles.container}>
-          <View style={styles.titleContainer}>
-            <Text style={styles.title}>LADYK ON WALL</Text>
-          </View>
-          <TouchableOpacity style={styles.burnSection}>
-            <Text style={styles.texteSectionScreen}>BURN</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.contenuSection} onPress={() => {navigation.navigate('ExclusiveContent', {  pubKey : pubKey, signednonce : signednonce, burnId : burnId })}}>
-            <Text style={styles.texteSection}>{exclusiveContent}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.emplacementSection} onPress={() => {navigation.navigate('Map')}}>
-            <Text style={styles.texteSection}>{artworkLocation}</Text>
-          </TouchableOpacity>
-          <View style={styles.burns}>
-            <BurnsListScreen/>
-          </View>
+    <View style={{backgroundColor: '#121212', flex: 1}}>
+      <StatusBar barStyle="light-content" />
+      <View style={styles.container}>
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>LADYK ON WALL</Text>
+        </View>
+        <TouchableOpacity style={styles.burnSection}>
+          <Text style={styles.texteSectionScreen}>BURN</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.contenuSection}
+          onPress={() => {
+            navigation.navigate('ExclusiveContent', {
+              pubKey: pubKey,
+              signednonce: signednonce,
+              burnId: burnId,
+            });
+          }}>
+          <Text style={styles.texteSection}>{exclusiveContent}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.emplacementSection}
+          onPress={() => {
+            navigation.navigate('Map');
+          }}>
+          <Text style={styles.texteSection}>{artworkLocation}</Text>
+        </TouchableOpacity>
+        <View style={styles.burns}>
+          <BurnsListScreen />
+        </View>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-
-container:{
-  backgroundColor:'#121212',
-},
-  titleContainer:{
+  container: {
+    backgroundColor: '#121212',
+    flex: 1,
+  },
+  titleContainer: {
     position: 'absolute',
     top: 25,
-    backgroundColor:'#121212',
+    backgroundColor: '#121212',
   },
-  burns:{
+  burns: {
     position: 'absolute',
     width: WINDOW_WIDTH,
     height: 500,
     left: 0,
     top: 170,
   },
-  burnSection:{
+  burnSection: {
     position: 'absolute',
     width: 150,
     height: 50,
     left: 24,
     top: 125,
   },
-  contenuSection:{
+  contenuSection: {
     position: 'absolute',
     width: 175,
     height: 50,
     left: 75,
     top: 125,
-    fontSize: 50
+    fontSize: 50,
   },
-  emplacementSection:{
+  emplacementSection: {
     position: 'absolute',
     width: 250,
     height: 50,
     left: 215,
     top: 125,
-    fontSize: 50
+    fontSize: 50,
   },
-  title:{
+  title: {
     position: 'absolute',
     width: 132,
     height: 64,
@@ -97,21 +108,21 @@ container:{
     fontSize: 32,
     lineHeight: 32,
     fontFamily: 'Bebas neue',
-    color:'#FFFFFF',
+    color: '#FFFFFF',
   },
-  img:{
+  img: {
     position: 'absolute',
     width: WINDOW_WIDTH,
     height: 250,
     left: 0,
     top: 175,
   },
-  texteSection:{
+  texteSection: {
     color: '#FFFFFF',
     fontSize: 22,
     fontFamily: 'Bebas neue',
   },
-  texteSectionScreen:{
+  texteSectionScreen: {
     color: '#FF8A00',
     fontSize: 22,
     fontFamily: 'Bebas neue',
@@ -125,9 +136,8 @@ container:{
     textAlign: 'center',
     margin: 10,
     alignSelf: 'flex-start',
-    fontSize: 25
+    fontSize: 25,
   },
-
 });
 
 export default burnScreen;

@@ -1,41 +1,47 @@
-import axios from 'axios'
-import { fetchContentsAction, fetchBurnsAction } from '../redux/action';
-import crypto from 'crypto'
+import axios from 'axios';
+import {fetchContentsAction, fetchBurnsAction} from '../redux/action';
+import crypto from 'crypto';
 
-export const burnHost = async (pubKey, signednonce,  burnId ) => {
-    try {
-
-        await axios.put("http://3.250.90.248/api/v2/burnhost/" + burnId ,{publickey: '0x' + pubKey, signednonce : signednonce});
-        console.log('BUNRHOST OK ')
-    } catch(e) {
-        console.log('error requete', e);
-    }
+export const burnHost = async (pubKey, signednonce, burnId) => {
+  try {
+    await axios.put('http://3.250.90.248/api/v2/burnhost/' + burnId, {
+      publickey: '0x' + pubKey,
+      signednonce: signednonce,
+    });
+    console.log('BUNRHOST OK ');
+  } catch (e) {
+    console.log('error requete', e);
+  }
 };
 
-export const fetchContents = async (dispatch, pubKey, signednonce, burnId, cb) => {        
-    try {
-        await burnHost(pubKey, signednonce, burnId);
-        //getBurntransfer timeout 2s
-        const ENDPOINT = "http://3.250.90.248/api/v2/burncontent/";
-        const response = await axios.get(ENDPOINT + burnId + "/" + "0x" + pubKey );
-        cb && cb()
-        dispatch(fetchContentsAction(response.data.exclusivecontents));
-        console.log('BURNCONTENT OK')
-        console.log(response)
-
-    } catch(e) {
-        console.log('error requete', e);
-    }
+export const fetchContents = async (
+  dispatch,
+  pubKey,
+  signednonce,
+  burnId,
+  cb,
+) => {
+  try {
+    await burnHost(pubKey, signednonce, burnId);
+    //getBurntransfer timeout 2s
+    const ENDPOINT = 'http://3.250.90.248/api/v2/burncontent/';
+    const response = await axios.get(ENDPOINT + burnId + '/' + '0x' + pubKey);
+    cb && cb();
+    dispatch(fetchContentsAction(response.data.exclusivecontents));
+    console.log('BURNCONTENT OK');
+    console.log(response);
+  } catch (e) {
+    console.log('error requete', e);
+  }
 };
 
-export const fetchBurns = async (dispatch, cb) => {      
-    try {
-        const response = await axios.get("http://3.250.90.248/api/v2/edition/3");
-        cb && cb()
-        dispatch(fetchBurnsAction(response.data));
-        console.log( response.data)
-
-    } catch(e) {
-        console.log('error requete', e);
-    }
+export const fetchBurns = async (dispatch, cb) => {
+  try {
+    const response = await axios.get('http://3.250.90.248/api/v2/edition/3');
+    cb && cb();
+    dispatch(fetchBurnsAction(response.data));
+    console.log(response.data);
+  } catch (e) {
+    console.log('error requete', e);
+  }
 };
