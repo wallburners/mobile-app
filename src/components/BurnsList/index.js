@@ -15,10 +15,10 @@ import WebView from 'react-native-webview';
 import {fetchBurns} from '../../API/ApiTest';
 import {getBurns} from '../../redux/selectors';
 import Lightbox from '../Lightbox';
-import Orientation, {
-  useOrientationChange,
-  useDeviceOrientationChange,
-  useLockListener,
+import {
+  OrientationLocker,
+  PORTRAIT,
+  LANDSCAPE,
 } from 'react-native-orientation-locker';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;

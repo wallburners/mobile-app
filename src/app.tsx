@@ -9,7 +9,7 @@ import mapScreen from './screens/map/mapScreen';
 import LogoWallburners from './components/LogoWallburners';
 import ButonMore from './components/ButtonMore';
 import exclusiveContentScreen from './screens/exclusiveContent/exclusiveContentScreen';
-import {
+import Orientation, {
   OrientationLocker,
   PORTRAIT,
   LANDSCAPE,
@@ -19,15 +19,12 @@ import {SafeAreaView} from 'react-native';
 const Stack = createNativeStackNavigator();
 
 export default function app({navigation}) {
+  useEffect(() => {
+    Orientation.lockToPortrait();
+  }, []);
+
   return (
     <SafeAreaView style={{flex: 1, backgroundColor: '#121212'}}>
-      <OrientationLocker
-        orientation={PORTRAIT}
-        onChange={orientation => console.log('onChange', orientation)}
-        onDeviceChange={orientation =>
-          console.log('onDeviceChange', orientation)
-        }
-      />
       <Provider store={store}>
         <NavigationContainer>
           <Stack.Navigator

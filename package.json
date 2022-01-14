@@ -42,6 +42,7 @@
     "react-native-crypto": "^2.2.0",
     "react-native-easy-grid": "^0.2.2",
     "react-native-gesture-handler": "^2.1.0",
+    "react-native-image-pan-zoom": "^2.1.12",
     "react-native-level-fs": "^3.0.1",
     "react-native-lightbox-v2": "^0.8.8",
     "react-native-localize": "^2.1.5",
