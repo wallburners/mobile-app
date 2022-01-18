@@ -1,85 +1,99 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect} from 'react';
 import {
-  Modal,
-  View,
-  Text,
   Image,
-  Dimensions,
+  Modal,
   StyleSheet,
+  Text,
   TouchableOpacity,
+  View,
   SafeAreaView,
 } from 'react-native';
-import Orientation, {
-  OrientationLocker,
-  PORTRAIT,
-  LANDSCAPE,
-} from 'react-native-orientation-locker';
-import {useOrientation} from './useOrientation';
 import ImageZoom from 'react-native-image-pan-zoom';
 
-const WINDOW_WIDTH = Dimensions.get('window').width;
-const WINDOW_HEIGHT = Dimensions.get('window').height;
+import {useDimension} from '../Dimensions';
 
 const Lightbox = ({url, onClose}) => {
+  const {dimension, orientation, unlockOrientation, lockToPortrait} =
+    useDimension();
+
   useEffect(() => {
-    Orientation.unlockAllOrientations();
+    console.log(dimension, orientation);
+  }, [dimension]);
+
+  useEffect(() => {
+    unlockOrientation();
   }, []);
-  const orientation = useOrientation();
+
+  const styles = StyleSheet.create({
+    imgPortrait: {
+      resizeMode: 'contain',
+      width: dimension.width / 2,
+      height: dimension.height * 2,
+      top: dimension.height / 1.8,
+    },
+    imgLandscape: {
+      resizeMode: 'contain',
+      width: dimension.width * 1.2,
+      height: dimension.height / 1.5,
+    },
+    closeButon: {
+      top: 30,
+      margin: 10,
+      padding: 8,
+      color: 'white',
+      alignSelf: 'flex-start',
+      fontSize: 25,
+      backgroundColor: 'red',
+    },
+  });
 
   return (
-    <Modal
-      visible
-      transparent
-      supportedOrientations={['portrait', 'landscape-right']}>
-      <View style={{flex: 1, backgroundColor: '#121212'}}>
-        <TouchableOpacity
-          onPress={() => {
-            onClose(true);
-            Orientation.lockToPortrait();
-          }}>
-          <Text style={styles.closeButon}>X</Text>
-        </TouchableOpacity>
-        <ImageZoom
-          cropWidth={WINDOW_WIDTH}
-          cropHeight={WINDOW_HEIGHT}
-          imageWidth={orientation == 'PORTRAIT' ? -200 : -100}
-          imageHeight={orientation == 'PORTRAIT' ? 800 : 500}>
-          <Image
-            source={{uri: url}}
-            style={
-              orientation == 'PORTRAIT'
-                ? styles.imgPortrait
-                : styles.imgLandscape
+    <SafeAreaView>
+      <Modal
+        visible
+        transparent
+        supportedOrientations={['portrait', 'landscape-right']}>
+        <View style={{flex: 1, backgroundColor: '#121212'}}>
+          <View>
+            <TouchableOpacity
+              style={{}}
+              onPress={() => {
+                onClose(true);
+                lockToPortrait();
+              }}>
+              <Text style={styles.closeButon}>X</Text>
+            </TouchableOpacity>
+          </View>
+          <ImageZoom
+            cropWidth={
+              orientation == 'PORTRAIT' ? dimension.width : dimension.width * 2
             }
-          />
-        </ImageZoom>
-      </View>
-    </Modal>
+            cropHeight={
+              orientation == 'PORTRAIT'
+                ? dimension.height * 3
+                : dimension.height / 1.6
+            }
+            imageWidth={
+              orientation == 'PORTRAIT' ? dimension.width : dimension.width
+            }
+            imageHeight={
+              orientation == 'PORTRAIT'
+                ? dimension.height * 4.3
+                : dimension.height
+            }>
+            <Image
+              source={{uri: url}}
+              style={
+                orientation == 'PORTRAIT'
+                  ? styles.imgPortrait
+                  : styles.imgLandscape
+              }
+            />
+          </ImageZoom>
+        </View>
+      </Modal>
+    </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  imgPortrait: {
-    width: WINDOW_WIDTH,
-    height: WINDOW_HEIGHT / 3.5,
-    top: WINDOW_HEIGHT / 5,
-  },
-  imgLandscape: {
-    resizeMode: 'stretch',
-    width: WINDOW_WIDTH / 1.1,
-    height: WINDOW_HEIGHT / 1.1,
-    top: 0,
-    left: 50,
-  },
-  closeButon: {
-    top: 25,
-    color: 'white',
-    padding: 8,
-    textAlign: 'center',
-    margin: 10,
-    alignSelf: 'flex-start',
-    fontSize: 25,
-  },
-});
 
 export default Lightbox;

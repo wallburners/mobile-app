@@ -1,20 +1,17 @@
-import React, {Component, useEffect} from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {Provider} from 'react-redux';
-import burnScreen from './screens/burn/burnScreen';
-import qrScreen from './screens/qr/qrScreen';
-import store from './redux/store';
-import mapScreen from './screens/map/mapScreen';
-import LogoWallburners from './components/LogoWallburners';
-import ButonMore from './components/ButtonMore';
-import exclusiveContentScreen from './screens/exclusiveContent/exclusiveContentScreen';
-import Orientation, {
-  OrientationLocker,
-  PORTRAIT,
-  LANDSCAPE,
-} from 'react-native-orientation-locker';
+import React, {Component, useEffect} from 'react';
 import {SafeAreaView} from 'react-native';
+import Orientation from 'react-native-orientation-locker';
+import {Provider} from 'react-redux';
+
+import ButonMore from './components/ButtonMore';
+import LogoWallburners from './components/LogoWallburners';
+import store from './redux/store';
+import burnScreen from './screens/burn/burnScreen';
+import exclusiveContentScreen from './screens/exclusiveContent/exclusiveContentScreen';
+import mapScreen from './screens/map/mapScreen';
+import qrScreen from './screens/qr/qrScreen';
 
 const Stack = createNativeStackNavigator();
 

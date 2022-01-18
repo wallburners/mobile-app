@@ -19,7 +19,7 @@ export const fetchContents = async (
   pubKey,
   signednonce,
   burnId,
-  cb,
+  cb = () => {},
 ) => {
   try {
     await burnHost(pubKey, signednonce, burnId);
@@ -35,7 +35,7 @@ export const fetchContents = async (
   }
 };
 
-export const fetchBurns = async (dispatch, cb) => {
+export const fetchBurns = async (dispatch, cb = () => {}) => {
   try {
     const response = await axios.get('http://3.250.90.248/api/v2/edition/3');
     cb && cb();

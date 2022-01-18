@@ -1,25 +1,19 @@
 import React, {useEffect, useState} from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  Image,
-  Dimensions,
   ActivityIndicator,
-  ScrollView,
+  Dimensions,
+  Image,
+  StyleSheet,
+  Text,
   TouchableOpacity,
+  View,
 } from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
-import WebView from 'react-native-webview';
+
 import {fetchBurns} from '../../API/ApiTest';
 import {getBurns} from '../../redux/selectors';
 import Lightbox from '../Lightbox';
-import {
-  OrientationLocker,
-  PORTRAIT,
-  LANDSCAPE,
-} from 'react-native-orientation-locker';
+import RenderHtml from 'react-native-render-html';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
 const WINDOW_HEIGHT = Dimensions.get('window').height;
@@ -33,6 +27,18 @@ const BurnsListScreen = () => {
   useEffect(() => {
     fetchBurns(dispatch, () => setLoading(false));
   }, []);
+
+  const tagsStyles = {
+    p: {
+      color: '#FFFFFF',
+      fontSize: 20,
+      fontFamily: 'Bebas neue',
+    },
+  };
+
+  const source = {
+    html: burns.description,
+  };
 
   return (
     <View style={{flex: 1, position: 'relative'}}>
@@ -66,7 +72,13 @@ const BurnsListScreen = () => {
             style={styles.logoGroup}
           />
           <Text style={styles.group}>Rare</Text>
-          <Text style={styles.description}>{burns.description}</Text>
+          <View style={styles.description}>
+            <RenderHtml
+              contentWidth={WINDOW_WIDTH}
+              source={source}
+              tagsStyles={tagsStyles}
+            />
+          </View>
         </View>
       )}
     </View>
@@ -119,7 +131,7 @@ const styles = StyleSheet.create({
     width: WINDOW_WIDTH / 1.5,
   },
   img: {
-    position: 'absolute',
+    resizeMode: 'contain',
     width: WINDOW_WIDTH,
     height: WINDOW_HEIGHT / 3.5,
   },
