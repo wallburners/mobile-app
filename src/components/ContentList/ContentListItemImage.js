@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#121212',
   },
   img: {
+    position: 'absolute',
     width: WINDOW_WIDTH,
     height: 250,
     left: 0,

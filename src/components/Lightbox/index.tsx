@@ -29,18 +29,29 @@ const Lightbox = ({url, onClose}) => {
       resizeMode: 'contain',
       width: dimension.width / 2,
       height: dimension.height * 2,
-      top: dimension.height / 1.8,
+      top: dimension.height * 1.1,
     },
     imgLandscape: {
       resizeMode: 'contain',
       width: dimension.width / 1.1,
       height: dimension.height / 1.5,
+      top: -120,
     },
-    closeButon: {
-      top: 30,
-      padding: 8,
+    closeButonPortrait: {
+      flex: 2,
+      top: 50,
+      left: 15,
       textAlign: 'center',
-      margin: 10,
+      color: 'white',
+      alignSelf: 'flex-start',
+      fontSize: 25,
+      backgroundColor: '#121212',
+    },
+    closeButonLandscape: {
+      flex: 2,
+      top: 20,
+      left: 25,
+      textAlign: 'center',
       color: 'white',
       alignSelf: 'flex-start',
       fontSize: 25,
@@ -49,19 +60,31 @@ const Lightbox = ({url, onClose}) => {
   });
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={{flex: 1}}>
       <Modal
         visible
         transparent
         supportedOrientations={['portrait', 'landscape-right']}>
         <View style={{flex: 1, backgroundColor: '#121212'}}>
-          <View>
+          <View style={{flex: 1}}>
             <TouchableOpacity
+              style={{
+                height: 100,
+                width: 75,
+                position: 'absolute',
+              }}
               onPress={() => {
                 onClose(true);
                 lockToPortrait();
               }}>
-              <Text style={styles.closeButon}>X</Text>
+              <Text
+                style={
+                  orientation == 'LANDSCAPE-LEFT'
+                    ? styles.closeButonLandscape
+                    : styles.closeButonPortrait
+                }>
+                X
+              </Text>
             </TouchableOpacity>
           </View>
           <ImageZoom
@@ -72,12 +95,12 @@ const Lightbox = ({url, onClose}) => {
             }
             cropHeight={
               orientation == 'LANDSCAPE-LEFT'
-                ? dimension.height / 1.6
-                : dimension.height * 3
+                ? dimension.height
+                : dimension.height * 2
             }
             imageWidth={
               orientation == 'LANDSCAPE-LEFT'
-                ? dimension.width * 2.83
+                ? dimension.width * 2.75
                 : dimension.width
             }
             imageHeight={
