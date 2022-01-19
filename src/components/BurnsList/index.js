@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     fontSize: 30,
     color: '#FFFFFF',
     top: WINDOW_HEIGHT / 3.3,
-    left: WINDOW_WIDTH / 3.7,
+    left: WINDOW_WIDTH / 6,
     fontFamily: 'Bebas neue',
   },
   group: {
@@ -112,14 +112,14 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: '#FF8A00',
     top: WINDOW_HEIGHT / 2.85,
-    left: WINDOW_WIDTH / 2.9,
+    left: WINDOW_WIDTH / 4.5,
   },
   logoGroup: {
     resizeMode: 'contain',
     position: 'absolute',
     width: WINDOW_WIDTH / 25,
     height: WINDOW_HEIGHT / 40,
-    left: WINDOW_WIDTH / 3.6,
+    left: WINDOW_WIDTH / 6,
     top: WINDOW_WIDTH / 1.33,
   },
   description: {
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: '#FFFFFF',
     top: WINDOW_HEIGHT / 2.6,
-    left: WINDOW_WIDTH / 3.7,
+    left: WINDOW_WIDTH / 6,
     width: WINDOW_WIDTH / 1.5,
   },
   img: {
@@ -138,8 +138,8 @@ const styles = StyleSheet.create({
   thumb: {
     borderRadius: 50,
     position: 'absolute',
-    width: WINDOW_WIDTH / 6.8,
-    height: WINDOW_HEIGHT / 14.8,
+    width: WINDOW_WIDTH / 13,
+    height: WINDOW_HEIGHT / 28,
     left: WINDOW_WIDTH / 15,
     top: WINDOW_WIDTH / 1.5,
   },

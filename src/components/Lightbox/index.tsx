@@ -33,17 +33,18 @@ const Lightbox = ({url, onClose}) => {
     },
     imgLandscape: {
       resizeMode: 'contain',
-      width: dimension.width * 1.2,
+      width: dimension.width / 1.1,
       height: dimension.height / 1.5,
     },
     closeButon: {
       top: 30,
-      margin: 10,
       padding: 8,
+      textAlign: 'center',
+      margin: 10,
       color: 'white',
       alignSelf: 'flex-start',
       fontSize: 25,
-      backgroundColor: 'red',
+      backgroundColor: '#121212',
     },
   });
 
@@ -56,7 +57,6 @@ const Lightbox = ({url, onClose}) => {
         <View style={{flex: 1, backgroundColor: '#121212'}}>
           <View>
             <TouchableOpacity
-              style={{}}
               onPress={() => {
                 onClose(true);
                 lockToPortrait();
@@ -66,27 +66,31 @@ const Lightbox = ({url, onClose}) => {
           </View>
           <ImageZoom
             cropWidth={
-              orientation == 'PORTRAIT' ? dimension.width : dimension.width * 2
+              orientation == 'LANDSCAPE-LEFT'
+                ? dimension.width * 4
+                : dimension.width
             }
             cropHeight={
-              orientation == 'PORTRAIT'
-                ? dimension.height * 3
-                : dimension.height / 1.6
+              orientation == 'LANDSCAPE-LEFT'
+                ? dimension.height / 1.6
+                : dimension.height * 3
             }
             imageWidth={
-              orientation == 'PORTRAIT' ? dimension.width : dimension.width
+              orientation == 'LANDSCAPE-LEFT'
+                ? dimension.width * 2.83
+                : dimension.width
             }
             imageHeight={
-              orientation == 'PORTRAIT'
-                ? dimension.height * 4.3
-                : dimension.height
+              orientation == 'LANDSCAPE-LEFT'
+                ? dimension.height
+                : dimension.height * 4.3
             }>
             <Image
               source={{uri: url}}
               style={
-                orientation == 'PORTRAIT'
-                  ? styles.imgPortrait
-                  : styles.imgLandscape
+                orientation == 'LANDSCAPE-LEFT'
+                  ? styles.imgLandscape
+                  : styles.imgPortrait
               }
             />
           </ImageZoom>
