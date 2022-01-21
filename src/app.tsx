@@ -4,7 +4,7 @@ import React, {Component, useEffect} from 'react';
 import {SafeAreaView} from 'react-native';
 import Orientation from 'react-native-orientation-locker';
 import {Provider} from 'react-redux';
-
+import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import ButonMore from './components/ButtonMore';
 import LogoWallburners from './components/LogoWallburners';
 import store from './redux/store';
@@ -14,6 +14,7 @@ import mapScreen from './screens/map/mapScreen';
 import qrScreen from './screens/qr/qrScreen';
 
 const Stack = createNativeStackNavigator();
+const Tab = createMaterialTopTabNavigator();
 
 export default function app({navigation}) {
   useEffect(() => {

@@ -7,9 +7,10 @@ import {
   Text,
   TouchableOpacity,
   View,
+  ImageBackground,
+  ScrollView,
 } from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
-
 import {fetchBurns} from '../../API/ApiTest';
 import {getBurns} from '../../redux/selectors';
 import Lightbox from '../Lightbox';
@@ -41,7 +42,7 @@ const BurnsListScreen = () => {
   };
 
   return (
-    <View style={{flex: 1, position: 'relative'}}>
+    <ScrollView style={{flex: 1, position: 'relative'}}>
       {showLightbox && (
         <Lightbox
           url={'http://3.250.90.248/img/edition/3.jpg'}
@@ -57,10 +58,15 @@ const BurnsListScreen = () => {
       ) : (
         <View style={styles.container}>
           <TouchableOpacity onPress={() => setShowLightbox(true)}>
-            <Image
+            <ImageBackground
               source={{uri: 'http://3.250.90.248/img/edition/3.jpg'}}
-              style={styles.img}
-            />
+              resizeMode="cover"
+              blurRadius={10}>
+              <Image
+                source={{uri: 'http://3.250.90.248/img/edition/3.jpg'}}
+                style={styles.img}
+              />
+            </ImageBackground>
           </TouchableOpacity>
           <Image
             source={{uri: 'http://3.250.90.248/img/edition/3-ladyk-arrow.jpg'}}
@@ -81,7 +87,7 @@ const BurnsListScreen = () => {
           </View>
         </View>
       )}
-    </View>
+    </ScrollView>
   );
 };
 

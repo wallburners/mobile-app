@@ -6,6 +6,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   Dimensions,
+  ImageBackground,
 } from 'react-native';
 import Lightbox from '../Lightbox';
 import {WebView} from 'react-native-webview';
@@ -25,10 +26,15 @@ const ContentListItemImage = ({item}) => {
         />
       )}
       <TouchableOpacity onPress={() => setShowLightbox(true)}>
-        <Image
+        <ImageBackground
           source={{uri: 'http://3.250.90.248/' + url}}
-          style={styles.img}
-        />
+          resizeMode="cover"
+          blurRadius={10}>
+          <Image
+            source={{uri: 'http://3.250.90.248/' + url}}
+            style={styles.img}
+          />
+        </ImageBackground>
       </TouchableOpacity>
     </View>
   );

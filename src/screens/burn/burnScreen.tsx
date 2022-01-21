@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   burns: {
     position: 'absolute',
     width: WINDOW_WIDTH,
-    height: 500,
+    height: 1000,
     left: 0,
     top: 170,
   },
