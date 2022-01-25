@@ -1,5 +1,9 @@
 import axios from 'axios';
-import {fetchContentsAction, fetchBurnsAction} from '../redux/action';
+import {
+  fetchContentsAction,
+  fetchBurnsAction,
+  fetchBurnsImageAction,
+} from '../redux/action';
 import crypto from 'crypto';
 
 export const burnHost = async (pubKey, signednonce, burnId) => {
@@ -41,6 +45,17 @@ export const fetchBurns = async (dispatch, cb) => {
     cb && cb();
     dispatch(fetchBurnsAction(response.data));
     console.log(response.data);
+  } catch (e) {
+    console.log('error requete', e);
+  }
+};
+
+export const fetchBurnsImage = async (dispatch, cb) => {
+  try {
+    const response = await axios.get('http://3.250.90.248/api/v2/edition/3');
+    cb && cb();
+    dispatch(fetchBurnsAction(response.data.editions));
+    console.log(response.data.editions);
   } catch (e) {
     console.log('error requete', e);
   }

@@ -26,6 +26,9 @@ target 'Wallburners' do
 
   pod 'react-native-webview', :path => '../node_modules/react-native-webview'
 
+  rn_maps_path = '../node_modules/react-native-maps'
+  pod 'react-native-google-maps', :path => rn_maps_path
+
 
   target 'WallburnersTests' do
     inherit! :complete

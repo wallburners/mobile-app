@@ -1,3 +1,4 @@
+import {Image} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import React, {Component, useEffect} from 'react';
@@ -33,12 +34,13 @@ export default function app({navigation}) {
               component={burnScreen}
               options={{
                 headerTitle: ' ',
+                headerBackTitleVisible: false,
+                headerTintColor: '#FFFFFF',
                 headerStyle: {
                   backgroundColor: '#121212',
                 },
-
                 headerRight: () => <ButonMore navigation={navigation} />,
-                headerLeft: () => <LogoWallburners />,
+                headerTitle: () => <LogoWallburners />,
               }}
             />
             <Stack.Screen
@@ -46,22 +48,13 @@ export default function app({navigation}) {
               component={exclusiveContentScreen}
               options={{
                 headerTitle: ' ',
+                headerBackTitleVisible: false,
+                headerTintColor: '#FFFFFF',
                 headerStyle: {
                   backgroundColor: '#121212',
                 },
                 headerRight: () => <ButonMore navigation={navigation} />,
-                headerLeft: () => <LogoWallburners />,
-              }}
-            />
-            <Stack.Screen
-              name="QR"
-              component={qrScreen}
-              options={{
-                headerTitle: ' ',
-                headerStyle: {
-                  backgroundColor: '#121212',
-                },
-                headerLeft: () => <LogoWallburners />,
+                headerTitle: () => <LogoWallburners />,
               }}
             />
             <Stack.Screen
@@ -69,11 +62,25 @@ export default function app({navigation}) {
               component={mapScreen}
               options={{
                 headerTitle: ' ',
+                headerBackTitleVisible: false,
+                headerTintColor: '#FFFFFF',
                 headerStyle: {
                   backgroundColor: '#121212',
                 },
                 headerRight: () => <ButonMore navigation={navigation} />,
-                headerLeft: () => <LogoWallburners />,
+                headerTitle: () => <LogoWallburners />,
+              }}
+            />
+            <Stack.Screen
+              name="QR"
+              component={qrScreen}
+              options={{
+                headerTitle: ' ',
+                headerBackTitleVisible: false,
+                headerStyle: {
+                  backgroundColor: '#121212',
+                },
+                headerTitle: () => <LogoWallburners />,
               }}
             />
           </Stack.Navigator>

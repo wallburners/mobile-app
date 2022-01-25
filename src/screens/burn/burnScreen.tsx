@@ -22,7 +22,7 @@ function burnScreen({navigation, route}) {
   const {exclusiveContent, artworkLocation} = useTranslation();
 
   return (
-    <View style={{backgroundColor: '#121212', flex: 1}}>
+    <ScrollView style={{backgroundColor: '#121212', flex: 1}}>
       <StatusBar barStyle="light-content" />
       <View style={styles.container}>
         <View style={styles.titleContainer}>
@@ -53,7 +53,7 @@ function burnScreen({navigation, route}) {
           <BurnsListScreen />
         </View>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
