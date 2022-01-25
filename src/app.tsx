@@ -13,6 +13,7 @@ import burnScreen from './screens/burn/burnScreen';
 import exclusiveContentScreen from './screens/exclusiveContent/exclusiveContentScreen';
 import mapScreen from './screens/map/mapScreen';
 import qrScreen from './screens/qr/qrScreen';
+import homeScreen from './screens/home/homeScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createMaterialTopTabNavigator();
@@ -27,8 +28,21 @@ export default function app({navigation}) {
       <Provider store={store}>
         <NavigationContainer>
           <Stack.Navigator
-            initialRouteName="QR"
+            initialRouteName="Home"
             screenOptions={{headerShown: true}}>
+            <Stack.Screen
+              name="Home"
+              component={homeScreen}
+              options={{
+                headerTitle: ' ',
+                headerBackTitleVisible: false,
+                headerTintColor: '#FFFFFF',
+                headerStyle: {
+                  backgroundColor: '#121212',
+                },
+                headerTitle: () => <LogoWallburners />,
+              }}
+            />
             <Stack.Screen
               name="Burn"
               component={burnScreen}

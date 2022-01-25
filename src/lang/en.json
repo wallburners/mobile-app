@@ -1,10 +1,10 @@
 {
-    "hello": "hello",
-    "close": "Close",
-    "exclusiveContent": "EXCLUSIVE CONTENT",
-    "artworkLocation": "ARTWORK LOCATION",
-    "manageBurn": "Manage my burn",
-    "downloadCertificate": "Download my certificate",
-    "scanAgain": "Scan another code"
-
+  "hello": "hello",
+  "close": "Close",
+  "exclusiveContent": "EXCLUSIVE CONTENT",
+  "artworkLocation": "ARTWORK LOCATION",
+  "manageBurn": "Manage my burn",
+  "downloadCertificate": "Download my certificate",
+  "scanAgain": "Scan another code",
+  "myBurns": "My burns"
 }

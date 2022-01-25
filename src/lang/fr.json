@@ -5,7 +5,6 @@
   "artworkLocation": "EMPLACEMENT DE L'OEUVRE",
   "manageBurn": "Gérer mon burn",
   "downloadCertificate": "Télécharger mon certificat",
-  "scanAgain": "Scanner un autre code"
-
-
+  "scanAgain": "Scanner un autre code",
+  "myBurns": "Mes burns"
 }

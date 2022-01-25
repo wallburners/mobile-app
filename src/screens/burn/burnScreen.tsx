@@ -45,7 +45,11 @@ function burnScreen({navigation, route}) {
         <TouchableOpacity
           style={styles.emplacementSection}
           onPress={() => {
-            navigation.navigate('Map');
+            navigation.navigate('Map', {
+              pubKey: pubKey,
+              signednonce: signednonce,
+              burnId: burnId,
+            });
           }}>
           <Text style={styles.texteSection}>{artworkLocation}</Text>
         </TouchableOpacity>
