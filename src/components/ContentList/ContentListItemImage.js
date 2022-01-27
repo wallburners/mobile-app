@@ -16,24 +16,18 @@ const WINDOW_HEIGHT = Dimensions.get('window').height;
 
 const ContentListItemImage = ({item}) => {
   const [showLightbox, setShowLightbox] = useState(false);
-  const url = item.url.substr(27, 270);
+
   return (
     <View style={styles.container}>
       {showLightbox && (
-        <Lightbox
-          url={'http://3.250.90.248/' + url}
-          onClose={() => setShowLightbox(false)}
-        />
+        <Lightbox url={item.url} onClose={() => setShowLightbox(false)} />
       )}
       <TouchableOpacity onPress={() => setShowLightbox(true)}>
         <ImageBackground
-          source={{uri: 'http://3.250.90.248/' + url}}
+          source={{uri: item.url}}
           resizeMode="cover"
           blurRadius={10}>
-          <Image
-            source={{uri: 'http://3.250.90.248/' + url}}
-            style={styles.img}
-          />
+          <Image source={{uri: item.url}} style={styles.img} />
         </ImageBackground>
       </TouchableOpacity>
     </View>

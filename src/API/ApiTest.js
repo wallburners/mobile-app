@@ -8,7 +8,7 @@ import crypto from 'crypto';
 
 export const burnHost = async (pubKey, signednonce, burnId) => {
   try {
-    await axios.put('http://3.250.90.248/api/v2/burnhost/' + burnId, {
+    await axios.put('https://int.wallburners.art/api/v2/burnhost/' + burnId, {
       publickey: '0x' + pubKey,
       signednonce: signednonce,
     });
@@ -28,7 +28,7 @@ export const fetchContents = async (
   try {
     await burnHost(pubKey, signednonce, burnId);
     //getBurntransfer timeout 2s
-    const ENDPOINT = 'http://3.250.90.248/api/v2/burncontent/';
+    const ENDPOINT = 'https://int.wallburners.art/api/v2/burncontent/';
     const response = await axios.get(ENDPOINT + burnId + '/' + '0x' + pubKey);
     cb && cb();
     dispatch(fetchContentsAction(response.data.exclusivecontents));
@@ -41,7 +41,9 @@ export const fetchContents = async (
 
 export const fetchBurns = async (dispatch, cb) => {
   try {
-    const response = await axios.get('http://3.250.90.248/api/v2/edition/3');
+    const response = await axios.get(
+      'https://int.wallburners.art/api/v2/edition/3',
+    );
     cb && cb();
     dispatch(fetchBurnsAction(response.data));
     console.log(response.data);
@@ -52,7 +54,9 @@ export const fetchBurns = async (dispatch, cb) => {
 
 export const fetchBurnsImage = async (dispatch, cb) => {
   try {
-    const response = await axios.get('http://3.250.90.248/api/v2/edition/3');
+    const response = await axios.get(
+      'https://int.wallburners.art/api/v2/edition/3',
+    );
     cb && cb();
     dispatch(fetchBurnsAction(response.data.editions));
     console.log(response.data.editions);

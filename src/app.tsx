@@ -91,6 +91,7 @@ export default function app({navigation}) {
               options={{
                 headerTitle: ' ',
                 headerBackTitleVisible: false,
+                headerTintColor: '#FFFFFF',
                 headerStyle: {
                   backgroundColor: '#121212',
                 },

@@ -47,7 +47,7 @@ const BurnsListScreen = () => {
     <View style={{flex: 1, position: 'relative'}}>
       {showLightbox && (
         <Lightbox
-          url={'http://3.250.90.248/img/edition/3.jpg'}
+          url={'https://int.wallburners.art/img/edition/3.jpg'}
           onClose={() => setShowLightbox(false)}
         />
       )}
@@ -61,17 +61,19 @@ const BurnsListScreen = () => {
         <View style={styles.container}>
           <TouchableOpacity onPress={() => setShowLightbox(true)}>
             <ImageBackground
-              source={{uri: 'http://3.250.90.248/img/edition/3.jpg'}}
+              source={{uri: 'https://int.wallburners.art/img/edition/3.jpg'}}
               resizeMode="cover"
               blurRadius={10}>
               <Image
-                source={{uri: 'http://3.250.90.248/img/edition/3.jpg'}}
+                source={{uri: 'https://int.wallburners.art/img/edition/3.jpg'}}
                 style={styles.img}
               />
             </ImageBackground>
           </TouchableOpacity>
           <Image
-            source={{uri: 'http://3.250.90.248/img/edition/3-ladyk-arrow.jpg'}}
+            source={{
+              uri: 'https://int.wallburners.art/img/edition/3-ladyk-arrow.jpg',
+            }}
             style={styles.thumb}
           />
           <Text style={styles.name}>{burns.name}</Text>
@@ -111,7 +113,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     fontSize: 30,
     color: '#FFFFFF',
-    top: WINDOW_HEIGHT / 3.3,
+    top: WINDOW_HEIGHT / 1.89,
     left: WINDOW_WIDTH / 5,
     fontFamily: 'Bebas neue',
   },
@@ -119,7 +121,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     fontSize: 20,
     color: '#FF8A00',
-    top: WINDOW_HEIGHT / 2.85,
+    top: WINDOW_HEIGHT / 1.75,
     left: WINDOW_WIDTH / 4,
   },
   logoGroup: {
@@ -128,20 +130,20 @@ const styles = StyleSheet.create({
     width: WINDOW_WIDTH / 25,
     height: WINDOW_HEIGHT / 40,
     left: WINDOW_WIDTH / 5,
-    top: WINDOW_WIDTH / 1.33,
+    top: WINDOW_WIDTH * 1.234,
   },
   description: {
     position: 'absolute',
     fontSize: 20,
     color: '#FFFFFF',
-    top: WINDOW_HEIGHT / 2.6,
+    top: WINDOW_HEIGHT / 1.7,
     left: WINDOW_WIDTH / 5,
     width: WINDOW_WIDTH / 1.5,
   },
   img: {
     resizeMode: 'contain',
     width: WINDOW_WIDTH,
-    height: WINDOW_HEIGHT / 3.5,
+    height: WINDOW_HEIGHT / 2,
   },
   thumb: {
     borderRadius: 50,
@@ -149,7 +151,7 @@ const styles = StyleSheet.create({
     width: WINDOW_WIDTH / 10,
     height: WINDOW_HEIGHT / 22,
     left: WINDOW_WIDTH / 15,
-    top: WINDOW_WIDTH / 1.5,
+    top: WINDOW_WIDTH * 1.15,
   },
   activityIndicator: {
     marginTop: WINDOW_HEIGHT / 4,

@@ -22,7 +22,7 @@ function burnScreen({navigation, route}) {
   const {exclusiveContent, artworkLocation} = useTranslation();
 
   return (
-    <ScrollView style={{backgroundColor: '#121212', flex: 1}}>
+    <View style={{backgroundColor: '#121212', flex: 1}}>
       <StatusBar barStyle="light-content" />
       <View style={styles.container}>
         <View style={styles.titleContainer}>
@@ -53,11 +53,11 @@ function burnScreen({navigation, route}) {
           }}>
           <Text style={styles.texteSection}>{artworkLocation}</Text>
         </TouchableOpacity>
-        <View style={styles.burns}>
+        <ScrollView style={styles.burns}>
           <BurnsListScreen />
-        </View>
+        </ScrollView>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
