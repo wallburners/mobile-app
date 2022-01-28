@@ -14,13 +14,5 @@ jobs:
     - run: pod install
       working-directory: ios
       name: Install pod dependencies
-    - name: Build iOS (debug)
-      run: "xcodebuild \
-        -workspace ios/Wallburners.xcworkspace \
-        -scheme Wallburners \
-        clean archive \
-        -sdk iphoneos \
-        -configuration Debug \
-        -UseModernBuildSystem=NO \
-        -archivePath $PWD/Wallburners \
-        CODE_SIGNING_ALLOWED=NO"
+    - name: React native build
+      run: "npx react-native ios"
