@@ -7,16 +7,22 @@ import {
   Image,
   TouchableOpacity,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useTranslation} from '../../context/LanguageContext';
+import MyBurns from '../../components/MyBurns';
 
 function homeScreen({navigation}) {
   const {myBurns} = useTranslation();
+
+  const value = AsyncStorage.getItem('@pubKey');
+  console.log('LA VALUE key ' + value);
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
       <View style={styles.subtitleContainer}>
         <Text style={styles.subtitle}>{myBurns}</Text>
+        <MyBurns />
       </View>
       <View style={styles.logoContainer}>
         <TouchableOpacity

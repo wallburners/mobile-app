@@ -72,7 +72,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#121212',
   },
   burns: {
-    position: 'absolute',
+    flex: 1,
+    position: 'relative',
     width: WINDOW_WIDTH,
     height: 1000,
     left: 0,

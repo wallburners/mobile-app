@@ -5,9 +5,19 @@ import {
   fetchBurnsImageAction,
 } from '../redux/action';
 import crypto from 'crypto';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const burnHost = async (pubKey, signednonce, burnId) => {
   try {
+    await AsyncStorage.setItem('@pubKey', pubKey);
+    await AsyncStorage.setItem('@signedNonce', signednonce);
+    await AsyncStorage.setItem('@burnId', burnId);
+    const value = await AsyncStorage.getItem('@pubKey');
+    console.log('LA VALUE key ' + value);
+    const value2 = await AsyncStorage.getItem('@signedNonce');
+    console.log('LA VALUE nonce  ' + value2);
+    const value3 = await AsyncStorage.getItem('@burnId');
+    console.log('LA VALUE id ' + value3);
     await axios.put('https://int.wallburners.art/api/v2/burnhost/' + burnId, {
       publickey: '0x' + pubKey,
       signednonce: signednonce,

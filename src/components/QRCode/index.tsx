@@ -90,6 +90,8 @@ function QRCode({navigation}) {
           cameraStyle={styles.camera}
           showMarker={true}
           markerStyle={{borderColor: '#FFFFFF'}}
+          reactivate={true}
+          reactivateTimeout={3500}
         />
       </View>
     </SafeAreaView>

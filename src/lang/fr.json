@@ -6,5 +6,6 @@
   "manageBurn": "Gérer mon burn",
   "downloadCertificate": "Télécharger mon certificat",
   "scanAgain": "Scanner un autre code",
-  "myBurns": "Mes burns"
+  "myBurns": "Mes burns",
+  "emptyMsg": "Aucun burn pour le moment"
 }

@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   View,
   Button,
+  Linking,
 } from 'react-native';
 import Modal from 'react-native-modal';
 import {useTranslation} from '../../context/LanguageContext';
@@ -30,7 +31,10 @@ function ButtonMore() {
         isVisible={isModalVisible}
         onBackdropPress={toggleModal}>
         <View style={styles.content}>
-          <TouchableOpacity onPress={() => {}}>
+          <TouchableOpacity
+            onPress={() => {
+              Linking.openURL('http://int.wallburners.art/me');
+            }}>
             <Text style={styles.modalText}>{manageBurn}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => {}}>
