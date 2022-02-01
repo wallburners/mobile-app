@@ -42,9 +42,6 @@ function QRCode({navigation}) {
     '04c857dd0beb276b4dd2f806b308eea5eff6b1090e992532efe39cc21954ddbac52677ac6b466f7cee163d453bf9fb95cf027910de7701e2dfcf27646a527c8dc9';
   const ecdh = crypto.createECDH('secp256k1');
   const pubKeyGen = ecdh.generateKeys('hex');
-  console.log(pubKeyGen);
-  console.log('PRIVATE ' + ecdh.getPrivateKey('base64'));
-  console.log('PUBLIC ' + ecdh.getPublicKey('base64'));
   const secret = ecdh.computeSecret(wbPubKey, 'hex');
   const [pubKey, setPubkey] = useState(pubKeyGen);
 
@@ -71,9 +68,10 @@ function QRCode({navigation}) {
 
   const onRead = e => {
     const data = e.data.toString();
-    const signednonce = data.substring(0, 327);
-    const burnId = data.substring(328, 397);
-    //split
+    console.log('DATA ' + data);
+    const dataSplit = data.split('-', 3);
+    const signednonce = dataSplit[0] + '-' + dataSplit[1];
+    const burnId = dataSplit[2];
 
     navigation.navigate('Burn', {
       pubKey: pubKey,

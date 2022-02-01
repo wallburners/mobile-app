@@ -12,10 +12,9 @@ const WINDOW_WIDTH = Dimensions.get('window').width;
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 
 const MyBurnsItem = ({item}) => {
-  const url = item.url.substr(27, 270);
   return (
     <View style={styles.container}>
-      <Image source={{uri: 'http://3.250.90.248/' + url}} style={styles.img} />
+      <Image source={{uri: item.editions[0].img}} style={styles.img} />
     </View>
   );
 };

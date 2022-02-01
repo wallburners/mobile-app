@@ -9,6 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const burnHost = async (pubKey, signednonce, burnId) => {
   try {
+    console.log('ALLO CHANGEMENT ' + signednonce);
     await AsyncStorage.setItem('@pubKey', pubKey);
     await AsyncStorage.setItem('@signedNonce', signednonce);
     await AsyncStorage.setItem('@burnId', burnId);
