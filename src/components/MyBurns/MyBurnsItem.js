@@ -11,10 +11,11 @@ import {
 const WINDOW_WIDTH = Dimensions.get('window').width;
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 
-const MyBurnsItem = ({item}) => {
+const MyBurnsItem = async ({item}) => {
+  const key = await AsyncStorage.getItem('@pubKey');
   return (
     <View style={styles.container}>
-      <Image source={{uri: item.editions[0].img}} style={styles.img} />
+      <Text>{key}</Text>
     </View>
   );
 };

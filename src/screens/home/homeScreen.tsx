@@ -14,8 +14,17 @@ import MyBurns from '../../components/MyBurns';
 function homeScreen({navigation}) {
   const {myBurns} = useTranslation();
 
-  const value = AsyncStorage.getItem('@pubKey');
-  console.log('LA VALUE key ' + value);
+  const value = async () => {
+    try {
+      const jsonValue = await AsyncStorage.getItem('@QRcontent');
+      return jsonValue != null ? JSON.parse(jsonValue) : [];
+    } catch (e) {
+      console.log(e);
+    }
+  };
+  //const value = AsyncStorage.getItem('@QRcontent');
+
+  console.log('QR CONTENT ' + JSON.stringify(value()));
 
   return (
     <View style={styles.container}>

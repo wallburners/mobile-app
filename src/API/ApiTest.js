@@ -9,20 +9,27 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const burnHost = async (pubKey, signednonce, burnId) => {
   try {
-    console.log('ALLO CHANGEMENT ' + signednonce);
-    await AsyncStorage.setItem('@pubKey', pubKey);
-    await AsyncStorage.setItem('@signedNonce', signednonce);
-    await AsyncStorage.setItem('@burnId', burnId);
-    const value = await AsyncStorage.getItem('@pubKey');
-    console.log('LA VALUE key ' + value);
-    const value2 = await AsyncStorage.getItem('@signedNonce');
-    console.log('LA VALUE nonce  ' + value2);
-    const value3 = await AsyncStorage.getItem('@burnId');
-    console.log('LA VALUE id ' + value3);
+    //await AsyncStorage.setItem('@pubKey', JSON.stringify(pubKey));
+    //await AsyncStorage.setItem('@signedNonce', JSON.stringify(signednonce));
+    //await AsyncStorage.setItem('@burnId', JSON.stringify(burnId));
+    //const burnIdString = JSON.stringify(burnId);
+    //
+    let AScontent = await AsyncStorage.getItem('@QRcontent');
+    const QRcontent = AScontent != null ? JSON.parse(AScontent) : [];
+    const newQR = {
+      burnId: JSON.stringify(burnId),
+      pubkey: JSON.stringify(pubKey),
+      signedNonce: JSON.stringify(signednonce),
+    };
+    QRcontent.push(newQR);
+    console.log('QR DEBUG ' + JSON.stringify(QRcontent));
+    //
+
     await axios.put('https://int.wallburners.art/api/v2/burnhost/' + burnId, {
       publickey: '0x' + pubKey,
       signednonce: signednonce,
     });
+    await AsyncStorage.setItem('@QRcontent', JSON.stringify(QRcontent));
     console.log('BUNRHOST OK ');
   } catch (e) {
     console.log('error requete', e);
