@@ -23,6 +23,7 @@ export const burnHost = async (pubKey, signednonce, burnId) => {
     };
     QRcontent.push(newQR);
     console.log('QR DEBUG ' + JSON.stringify(QRcontent));
+
     //
 
     await axios.put('https://int.wallburners.art/api/v2/burnhost/' + burnId, {

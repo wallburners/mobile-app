@@ -7,15 +7,15 @@ import {
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 
 const MyBurnsItem = async ({item}) => {
-  const key = await AsyncStorage.getItem('@pubKey');
   return (
     <View style={styles.container}>
-      <Text>{key}</Text>
+      <Text style={{color: 'white'}}>{item.burnId}</Text>
     </View>
   );
 };

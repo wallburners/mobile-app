@@ -7,24 +7,11 @@ import {
   Image,
   TouchableOpacity,
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useTranslation} from '../../context/LanguageContext';
 import MyBurns from '../../components/MyBurns';
 
 function homeScreen({navigation}) {
   const {myBurns} = useTranslation();
-
-  const value = async () => {
-    try {
-      const jsonValue = await AsyncStorage.getItem('@QRcontent');
-      return jsonValue != null ? JSON.parse(jsonValue) : [];
-    } catch (e) {
-      console.log(e);
-    }
-  };
-  //const value = AsyncStorage.getItem('@QRcontent');
-
-  console.log('QR CONTENT ' + JSON.stringify(value()));
 
   return (
     <View style={styles.container}>

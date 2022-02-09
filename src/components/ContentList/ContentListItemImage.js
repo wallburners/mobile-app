@@ -42,10 +42,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#121212',
   },
   img: {
-    position: 'absolute',
+    position: 'relative',
     width: WINDOW_WIDTH,
-    height: 250,
-    left: 0,
+    height: WINDOW_HEIGHT / 3.5,
   },
   title: {
     fontSize: 1,

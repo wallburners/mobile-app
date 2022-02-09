@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
   Dimensions,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useDimension} from '../Dimensions';
 import {useTranslation} from '../../context/LanguageContext';
 import {useDispatch, useSelector} from 'react-redux';
@@ -32,8 +33,25 @@ const MyBurns = () => {
     },
   });
 
+  console.log('E1 ');
+  const listQr = async () => {
+    try {
+      let AScontent = await AsyncStorage.getItem('@QRcontent');
+      const QRcontent = AScontent != null ? JSON.parse(AScontent) : [];
+      console.log('E2 ');
+      QRcontent.forEach(element => console.log(element));
+      return QRcontent;
+    } catch (e) {
+      console.log(e);
+    }
+  };
+  //const value = AsyncStorage.getItem('@QRcontent');
+
   const dispatch = useDispatch();
-  const burns = useSelector(getBurns);
+  const burns = listQr();
+
+  console.log('E3 ');
+  console.log('LISTE ' + JSON.stringify(listQr));
 
   const [loading, setLoading] = useState(true);
 

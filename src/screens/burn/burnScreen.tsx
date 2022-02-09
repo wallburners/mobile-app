@@ -22,42 +22,44 @@ function burnScreen({navigation, route}) {
   const {exclusiveContent, artworkLocation} = useTranslation();
 
   return (
-    <View style={{backgroundColor: '#121212', flex: 1}}>
-      <StatusBar barStyle="light-content" />
-      <View style={styles.container}>
-        <View style={styles.titleContainer}>
-          <Text style={styles.title}>LADYK ON WALL</Text>
+    <SafeAreaView style={{backgroundColor: '#121212', flex: 1}}>
+      <ScrollView>
+        <StatusBar barStyle="light-content" />
+        <View style={styles.container}>
+          <View style={styles.titleContainer}>
+            <Text style={styles.title}>LADYK ON WALL</Text>
+          </View>
+          <TouchableOpacity style={styles.burnSection}>
+            <Text style={styles.texteSectionScreen}>BURN</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.contenuSection}
+            onPress={() => {
+              navigation.navigate('ExclusiveContent', {
+                pubKey: pubKey,
+                signednonce: signednonce,
+                burnId: burnId,
+              });
+            }}>
+            <Text style={styles.texteSection}>{exclusiveContent}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.emplacementSection}
+            onPress={() => {
+              navigation.navigate('Map', {
+                pubKey: pubKey,
+                signednonce: signednonce,
+                burnId: burnId,
+              });
+            }}>
+            <Text style={styles.texteSection}>{artworkLocation}</Text>
+          </TouchableOpacity>
+          <View style={styles.burns}>
+            <BurnsListScreen />
+          </View>
         </View>
-        <TouchableOpacity style={styles.burnSection}>
-          <Text style={styles.texteSectionScreen}>BURN</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.contenuSection}
-          onPress={() => {
-            navigation.navigate('ExclusiveContent', {
-              pubKey: pubKey,
-              signednonce: signednonce,
-              burnId: burnId,
-            });
-          }}>
-          <Text style={styles.texteSection}>{exclusiveContent}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.emplacementSection}
-          onPress={() => {
-            navigation.navigate('Map', {
-              pubKey: pubKey,
-              signednonce: signednonce,
-              burnId: burnId,
-            });
-          }}>
-          <Text style={styles.texteSection}>{artworkLocation}</Text>
-        </TouchableOpacity>
-        <ScrollView style={styles.burns}>
-          <BurnsListScreen />
-        </ScrollView>
-      </View>
-    </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
@@ -75,7 +77,7 @@ const styles = StyleSheet.create({
     flex: 1,
     position: 'relative',
     width: WINDOW_WIDTH,
-    height: 1000,
+    height: 1250,
     left: 0,
     top: 170,
   },
