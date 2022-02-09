@@ -1,63 +1,40 @@
 import React, {useEffect, useState} from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  ActivityIndicator,
-  Dimensions,
-} from 'react-native';
+import {FlatList, StyleSheet, Text, View,} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useDimension} from '../Dimensions';
 import {useTranslation} from '../../context/LanguageContext';
-import {useDispatch, useSelector} from 'react-redux';
-import {fetchBurns} from '../../API/ApiTest';
-import {getBurns} from '../../redux/selectors';
 import MyBurnsItem from './MyBurnsItem';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    left: 16,
+    top: 20,
+  },
+  emptyMsg: {
+    color: '#FFFFFF',
+    fontFamily: 'Bebas neue',
+    fontSize: 22,
+  },
+});
 
 const MyBurns = () => {
   const {emptyMsg} = useTranslation();
-  const {dimension, orientation, unlockOrientation, lockToPortrait} =
-    useDimension();
+  const [burns, setBurns] = useState();
 
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      left: 16,
-      top: 20,
-    },
-    emptyMsg: {
-      color: '#FFFFFF',
-      fontFamily: 'Bebas neue',
-      fontSize: 22,
-    },
-  });
+  useEffect(() => {
+    load();
+  }, []);
 
-  console.log('E1 ');
-  const listQr = async () => {
+  async function load() {
     try {
       let AScontent = await AsyncStorage.getItem('@QRcontent');
       const QRcontent = AScontent != null ? JSON.parse(AScontent) : [];
-      console.log('E2 ');
       QRcontent.forEach(element => console.log(element));
-      return QRcontent;
-    } catch (e) {
-      console.log(e);
+      setBurns(QRcontent)
+    } catch (error) {
+      console.error("Can't fetch burns from async storage", error);
     }
-  };
-  //const value = AsyncStorage.getItem('@QRcontent');
-
-  const dispatch = useDispatch();
-  const burns = listQr();
-
-  console.log('E3 ');
-  console.log('LISTE ' + JSON.stringify(listQr));
-
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchBurns(dispatch, () => setLoading(false));
-  }, []);
+  }
 
   const _renderItem = ({item}) => {
     <MyBurnsItem item={item} />;
@@ -66,12 +43,12 @@ const MyBurns = () => {
   return (
     <View style={styles.container}>
       <Text style={styles.emptyMsg}>{emptyMsg}</Text>
-      <FlatList
-        showsHorizontalScrollIndicator={false}
-        vertical
-        data={burns}
-        renderItem={_renderItem}
-      />
+      {burns && <FlatList
+          showsHorizontalScrollIndicator={false}
+          vertical
+          data={burns}
+          renderItem={_renderItem}
+      />}
     </View>
   );
 };
