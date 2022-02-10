@@ -12,10 +12,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const WINDOW_WIDTH = Dimensions.get('window').width;
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 
-const MyBurnsItem = async ({item}) => {
+const MyBurnsItem = ({item}) => {
+  if (item.expired) {
+    return <></>;
+  }
   return (
     <View style={styles.container}>
-      <Text style={{color: 'white'}}>{item.burnId}</Text>
+      <Text>{item.signedNonce}</Text>
     </View>
   );
 };

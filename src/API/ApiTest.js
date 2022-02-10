@@ -45,6 +45,14 @@ export const fetchContents = async (
   cb,
 ) => {
   try {
+    console.log(
+      'TEST KEY \n' +
+        pubKey +
+        ' \n TEST nonce \n ' +
+        signednonce +
+        ' \n TEST ID \n ' +
+        burnId,
+    );
     await burnHost(pubKey, signednonce, burnId);
     //getBurntransfer timeout 2s
     const ENDPOINT = 'https://int.wallburners.art/api/v2/burncontent/';
@@ -52,6 +60,36 @@ export const fetchContents = async (
     cb && cb();
     dispatch(fetchContentsAction(response.data.exclusivecontents));
     console.log('BURNCONTENT OK');
+    console.log(response);
+  } catch (e) {
+    console.log('error requete', e);
+  }
+};
+
+export const fetchMyBurns = async (
+  dispatch,
+  pubKey,
+  signednonce,
+  burnId,
+  cb,
+) => {
+  try {
+    console.log(
+      'TEST KEY \n' +
+        pubKey +
+        ' \n TEST nonce \n ' +
+        signednonce +
+        ' \n TEST ID \n ' +
+        burnId,
+    );
+    //getBurntransfer timeout 2s
+    const ENDPOINT = 'https://int.wallburners.art/api/v2/burncontent/';
+    const response = await axios.get(
+      ENDPOINT + JSON.parse(burnId) + '/' + '0x' + JSON.parse(pubKey),
+    );
+    cb && cb();
+    dispatch(fetchContentsAction(response.data.exclusivecontents));
+    console.log('MY BURNS OK ??');
     console.log(response);
   } catch (e) {
     console.log('error requete', e);

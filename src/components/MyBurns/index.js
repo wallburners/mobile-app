@@ -1,8 +1,10 @@
 import React, {useEffect, useState} from 'react';
-import {FlatList, StyleSheet, Text, View,} from 'react-native';
+import {Button, FlatList, StyleSheet, Text, View} from 'react-native';
+import {useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useTranslation} from '../../context/LanguageContext';
 import MyBurnsItem from './MyBurnsItem';
+import {fetchMyBurns} from '../../API/ApiTest';
 
 const styles = StyleSheet.create({
   container: {
@@ -20,6 +22,8 @@ const styles = StyleSheet.create({
 const MyBurns = () => {
   const {emptyMsg} = useTranslation();
   const [burns, setBurns] = useState();
+  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     load();
@@ -29,26 +33,45 @@ const MyBurns = () => {
     try {
       let AScontent = await AsyncStorage.getItem('@QRcontent');
       const QRcontent = AScontent != null ? JSON.parse(AScontent) : [];
-      QRcontent.forEach(element => console.log(element));
-      setBurns(QRcontent)
+      QRcontent.forEach(element =>
+        fetchMyBurns(
+          dispatch,
+          element.pubkey,
+          element.signedNonce,
+          element.burnId,
+          () => setLoading(false),
+        ),
+      );
+      //API CALL
+      console.log(QRcontent.burnID);
+
+      setBurns(QRcontent);
     } catch (error) {
       console.error("Can't fetch burns from async storage", error);
     }
   }
 
   const _renderItem = ({item}) => {
-    <MyBurnsItem item={item} />;
+    return <MyBurnsItem item={item} />;
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.emptyMsg}>{emptyMsg}</Text>
-      {burns && <FlatList
+      {!burns?.length && <Text style={styles.emptyMsg}>{emptyMsg}</Text>}
+      {burns && (
+        <FlatList
           showsHorizontalScrollIndicator={false}
           vertical
           data={burns}
           renderItem={_renderItem}
-      />}
+        />
+      )}
+      <Button
+        title="RESET"
+        onPress={() => {
+          AsyncStorage.clear();
+        }}
+      />
     </View>
   );
 };
