@@ -4,34 +4,30 @@ import {
   fetchBurnsAction,
   fetchBurnsImageAction,
 } from '../redux/action';
-import crypto from 'crypto';
+import { Buffer } from 'buffer';
+import { NativeModules } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as RNFS from 'react-native-fs';
 
-export const burnHost = async (pubKey, signednonce, burnId) => {
+export const burnHost = async (signednonce, burnId) => {
   try {
-    //await AsyncStorage.setItem('@pubKey', JSON.stringify(pubKey));
-    //await AsyncStorage.setItem('@signedNonce', JSON.stringify(signednonce));
-    //await AsyncStorage.setItem('@burnId', JSON.stringify(burnId));
-    //const burnIdString = JSON.stringify(burnId);
-    //
     let AScontent = await AsyncStorage.getItem('@QRcontent');
-    const QRcontent = AScontent != null ? JSON.parse(AScontent) : [];
-    const newQR = {
-      burnId: JSON.stringify(burnId),
-      pubkey: JSON.stringify(pubKey),
-      signedNonce: JSON.stringify(signednonce),
-    };
-    QRcontent.push(newQR);
-    console.log('QR DEBUG ' + JSON.stringify(QRcontent));
+    //const QRcontent = AScontent != null ? JSON.parse(AScontent) : [];
+    const QRcontent = [];
 
-    //
 
-    await axios.put('https://int.wallburners.art/api/v2/burnhost/' + burnId, {
-      publickey: '0x' + pubKey,
-      signednonce: signednonce,
+    NativeModules.KeyVault.generatePrivateKey(async (privRep, pubKey) => {
+      const newQR = { burnId, privRep, pubKey };
+      QRcontent.push(newQR);
+      console.log('QR DEBUG ' + JSON.stringify(QRcontent));
+      await AsyncStorage.setItem('@QRcontent', JSON.stringify(QRcontent));
+
+      await axios.put('https://int.wallburners.art/api/v2/burnhost/' + burnId, {
+        publickey: '0x04' + pubKey,
+        signednonce: signednonce,
+      });
+      console.log('BUNRHOST OK ');
     });
-    await AsyncStorage.setItem('@QRcontent', JSON.stringify(QRcontent));
-    console.log('BUNRHOST OK ');
   } catch (e) {
     console.log('error requete', e);
   }
@@ -45,17 +41,57 @@ export const fetchContents = async (
   cb,
 ) => {
   try {
-    await burnHost(pubKey, signednonce, burnId);
-    //getBurntransfer timeout 2s
+    let AScontent = JSON.parse(await AsyncStorage.getItem('@QRcontent'));
+    const [latestQR] = AScontent.slice(-1);
+    console.log('Retrieved ' + JSON.stringify(latestQR));
+    burnId = latestQR.burnId;
+    pubKey = latestQR.pubKey;
     const ENDPOINT = 'https://int.wallburners.art/api/v2/burncontent/';
-    const response = await axios.get(ENDPOINT + burnId + '/' + '0x' + pubKey);
+    const response = await axios.get(ENDPOINT + burnId + '/' + '0x04' + pubKey);
     cb && cb();
-    dispatch(fetchContentsAction(response.data.exclusivecontents));
+    //ABO: dispatch(fetchContentsAction(response.data.exclusivecontents));
     console.log('BURNCONTENT OK');
-    console.log(response);
+    const url = response.data.exclusivecontents[0].url;
+    console.log(url);
+    const dirName = `${RNFS.DocumentDirectoryPath}/${burnId}`;
+    await RNFS.mkdir(dirName);
+    const [fileName] = url.split('/').slice(-1);
+    console.log(`Downloading to ${dirName}/${fileName}`);
+    await RNFS.downloadFile({
+      fromUrl: url, toFile: `${dirName}/${fileName}`},
+    ).promise;
+    console.log('File saved');
   } catch (e) {
     console.log('error requete', e);
   }
+};
+
+export const decrypt = async () => {
+  let AScontent = JSON.parse(await AsyncStorage.getItem('@QRcontent'));
+  const [latestQR] = AScontent.slice(-1);
+  burnId = latestQR.burnId;
+  pubKey = latestQR.pubKey;
+  const ENDPOINT = 'https://int.wallburners.art/api/v2/burncontent/';
+  const response = await axios.get(ENDPOINT + burnId + '/' + '0x04' + pubKey);
+  const iv = response.data.iv.slice(2);
+  const wbPubKey = response.data.wbpubkey.slice(4);
+  const url = response.data.exclusivecontents[0].url;
+  const dirName = `${RNFS.DocumentDirectoryPath}/${burnId}`;
+  const [fileName] = url.split('/').slice(-1);
+  RNFS.readFile(`${dirName}/${fileName}`, 'base64').then((encryptedB64) => {
+    console.log(`Decrypting: ${encryptedB64.slice(0, 20)}...${encryptedB64.length}`);
+    NativeModules.KeyVault.decipher(
+      encryptedB64, wbPubKey, latestQR.privRep, iv, (clearB64) => {
+        console.log(`Data in clear: ${clearB64.slice(0, 30)}...`);
+        // For tests only : should use the base64 string to show it in the app
+        RNFS.writeFile(
+          `${dirName}/clear${fileName}`, clearB64, 'base64',
+        ).then(() => {;
+          console.log('ABO: saved the file that should not be saved');
+        });
+      }
+    )
+  });
 };
 
 export const fetchBurns = async (dispatch, cb) => {

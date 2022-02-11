@@ -16,8 +16,6 @@ target 'Wallburners' do
   permissions_path = '../node_modules/react-native-permissions/ios'
   pod 'Permission-Camera', :path => "#{permissions_path}/Camera"
   
-  pod 'react-native-randombytes', :path => '../node_modules/react-native-randombytes'
-
   pod 'RNPermissions', :path => '../node_modules/react-native-permissions'
 
   pod 'RNSensors', :path => '../node_modules/react-native-sensors'

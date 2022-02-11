@@ -2,6 +2,12 @@
 <Workspace
    version = "1.0">
    <FileRef
+      location = "group:Wallburners/KeyVault.swift">
+   </FileRef>
+   <FileRef
+      location = "group:Wallburners/KeyVault.m">
+   </FileRef>
+   <FileRef
       location = "group:Wallburners.xcodeproj">
    </FileRef>
    <FileRef
