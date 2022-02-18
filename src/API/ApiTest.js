@@ -14,7 +14,9 @@ export const burnHost = async (signednonce, burnId) => {
     let AScontent = await AsyncStorage.getItem('@QRcontent');
     //const QRcontent = AScontent != null ? JSON.parse(AScontent) : [];
     const QRcontent = [];
-
+    const token = await new Promise((resolve) => {
+      NativeModules.KeyVault.getHostToken(resolve);
+    });
 
     NativeModules.KeyVault.generatePrivateKey(async (privRep, pubKey) => {
       const newQR = { burnId, privRep, pubKey };
@@ -25,7 +27,7 @@ export const burnHost = async (signednonce, burnId) => {
       await axios.put('https://int.wallburners.art/api/v2/burnhost/' + burnId, {
         publickey: '0x04' + pubKey,
         signednonce: signednonce,
-      });
+      }, { headers: {Authorization: `Bearer wbr=${token}`}});
       console.log('BUNRHOST OK ');
     });
   } catch (e) {

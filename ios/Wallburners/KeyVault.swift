@@ -27,6 +27,50 @@ class KeyVault: NSObject {
     return false
   }
  
+  @objc func getHostToken(
+    _ callback: RCTResponseSenderBlock
+  ) -> Void {
+    var iv = [UInt8](repeating: 0, count: 16)
+    let rc = SecRandomCopyBytes(kSecRandomDefault, iv.count, &iv)
+    if rc != errSecSuccess {
+      return;
+    }
+    let secret = Data(hex: "55325e6864cf75a86c6af49ecc7f45a4c85cc8a6715ccdb169495c2f411b84ae")!;
+    let ts = String(Int(Date().timeIntervalSince1970)).data(using: String.Encoding.utf8)!;
+    var result = Data(count: 32);
+    var resultCount = 0
+    let err = secret.withUnsafeBytes { secretBuf in 
+      iv.withUnsafeBytes { ivBuf in
+        ts.withUnsafeBytes { clearBuf in
+          result.withUnsafeMutableBytes { resultBuf in
+            CCCrypt(
+              CCOperation(kCCEncrypt),
+              CCAlgorithm(kCCAlgorithmAES),
+              CCOptions(kCCOptionPKCS7Padding),
+              secretBuf.baseAddress!,
+              kCCKeySizeAES256,
+              ivBuf.baseAddress!,
+              clearBuf.baseAddress!,
+              clearBuf.count,
+              resultBuf.baseAddress!,
+              resultBuf.count,
+              &resultCount
+            )
+          }
+        }
+      }
+    }
+
+    if err != kCCSuccess {
+      callback([NSNull()])
+    } else {
+      result.count = resultCount;
+      let r = (iv + result).base64EncodedString()
+      print("encrypted ", resultCount, " bytes :", r)
+      callback([r])
+    }
+  }
+
   @objc func decipher(
     _ encryptedB64: String, pubRep: String, privRep: String, ivHex: String,
     cb: RCTResponseSenderBlock
@@ -65,7 +109,6 @@ class KeyVault: NSObject {
       } else {
         let r = result.base64EncodedString()
         print("decrypted ", resultCount, " bytes")
-        result.count = resultCount
         cb([r])
       }
     } else {
