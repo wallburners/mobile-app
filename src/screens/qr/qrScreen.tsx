@@ -1,7 +1,6 @@
 import React from 'react';
 import {StyleSheet, Text, View, StatusBar, Image} from 'react-native';
 import QRCode from '../../components/QRCode';
-import Mire from '../../components/Mire';
 
 function qrScreen({navigation}) {
   return (

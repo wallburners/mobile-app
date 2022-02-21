@@ -1,10 +1,5 @@
 import axios from 'axios';
-import {
-  fetchContentsAction,
-  fetchBurnsAction,
-  fetchBurnsImageAction,
-} from '../redux/action';
-import crypto from 'crypto';
+import {fetchContentsAction, fetchBurnsAction} from '../redux/action';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const burnHost = async (pubKey, signednonce, burnId) => {

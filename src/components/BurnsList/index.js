@@ -12,11 +12,10 @@ import {
   FlatList,
 } from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
-import {fetchBurns, fetchBurnsImage} from '../../API/ApiTest';
-import {getBurns, getBurnsImage} from '../../redux/selectors';
+import {fetchBurns} from '../../API/ApiTest';
+import {getBurns} from '../../redux/selectors';
 import Lightbox from '../Lightbox';
 import RenderHtml from 'react-native-render-html';
-import BurnListItem from './BurnImageItem';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
 const WINDOW_HEIGHT = Dimensions.get('window').height;

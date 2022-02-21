@@ -1,4 +1,4 @@
-import React, {Component, useState, useEffect} from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -9,7 +9,6 @@ import {
   StatusBar,
   TouchableOpacity,
 } from 'react-native';
-import Video from 'react-native-video';
 import {useTranslation} from '../../context/LanguageContext';
 import ContentListScreen from '../../components/ContentList';
 

@@ -10,7 +10,6 @@ import {
 import {useDispatch, useSelector} from 'react-redux';
 import {fetchContents} from '../../API/ApiTest';
 import ContentListItem from './ContentListItem';
-import ContentListItemImage from './ContentListItemImage';
 import {getContents} from '../../redux/selectors';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
@@ -29,11 +28,7 @@ const ContentListScreen = ({pubKey, signednonce, burnId}) => {
   }, []);
 
   const _renderItem = ({item}) => {
-    if (item.type == 'video') {
-      return <ContentListItem item={item} />;
-    } else {
-      return <ContentListItemImage item={item} />;
-    }
+    return <ContentListItem item={item} />;
   };
 
   return (
@@ -47,10 +42,11 @@ const ContentListScreen = ({pubKey, signednonce, burnId}) => {
       ) : (
         <View style={styles.container}>
           <FlatList
-            showsHorizontalScrollIndicator={false}
+            showsVerticalScrollIndicator={true}
             vertical
             data={contents}
             renderItem={_renderItem}
+            keyExtractor={contents.url}
           />
         </View>
       )}

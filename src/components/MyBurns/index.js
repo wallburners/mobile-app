@@ -1,10 +1,11 @@
 import React, {useEffect, useState} from 'react';
 import {Button, FlatList, StyleSheet, Text, View} from 'react-native';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
+import {getBurns} from '../../redux/selectors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useTranslation} from '../../context/LanguageContext';
 import MyBurnsItem from './MyBurnsItem';
-import {fetchMyBurns} from '../../API/ApiTest';
+import {fetchBurns, fetchMyBurns} from '../../API/ApiTest';
 
 const styles = StyleSheet.create({
   container: {
@@ -27,6 +28,7 @@ const MyBurns = () => {
 
   useEffect(() => {
     load();
+    fetchBurns(dispatch, () => setLoading(false));
   }, []);
 
   async function load() {
@@ -44,12 +46,12 @@ const MyBurns = () => {
       );
       //API CALL
       console.log(QRcontent.burnID);
-
-      setBurns(QRcontent);
     } catch (error) {
       console.error("Can't fetch burns from async storage", error);
     }
   }
+  const burnsList = useSelector(getBurns);
+  console.log('LISTE' + JSON.stringify(burnsList.editions));
 
   const _renderItem = ({item}) => {
     return <MyBurnsItem item={item} />;
@@ -62,7 +64,7 @@ const MyBurns = () => {
         <FlatList
           showsHorizontalScrollIndicator={false}
           vertical
-          data={burns}
+          data={burnsList}
           renderItem={_renderItem}
         />
       )}

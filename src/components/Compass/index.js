@@ -1,16 +1,20 @@
-import React, {Component} from "react";
-import {Text, View, Image, Dimensions} from "react-native";
-import {Grid, Col, Row} from "react-native-easy-grid";
-import {magnetometer, SensorTypes, setUpdateIntervalForType} from "react-native-sensors";
-import LPF from "lpf";
+import React, {Component} from 'react';
+import {Text, View, Image, Dimensions} from 'react-native';
+import {Grid, Col, Row} from 'react-native-easy-grid';
+import {
+  magnetometer,
+  SensorTypes,
+  setUpdateIntervalForType,
+} from 'react-native-sensors';
+import LPF from 'lpf';
 
-const {height, width} = Dimensions.get("window");
+const {height, width} = Dimensions.get('window');
 
 export default class Compass extends Component {
   constructor() {
     super();
     this.state = {
-      magnetometer: "0",
+      magnetometer: '0',
     };
     LPF.init([]);
     LPF.smoothing = 0.2;
@@ -36,7 +40,7 @@ export default class Compass extends Component {
     setUpdateIntervalForType(SensorTypes.magnetometer, 16);
     this._subscription = magnetometer.subscribe(
       sensorData => this.setState({magnetometer: this._angle(sensorData)}),
-      error => console.log("The sensor is not available"),
+      error => console.log('The sensor is not available'),
     );
   };
 
@@ -60,86 +64,80 @@ export default class Compass extends Component {
 
   _direction = degree => {
     if (degree >= 22.5 && degree < 67.5) {
-      return "NE";
+      return 'NE';
     } else if (degree >= 67.5 && degree < 112.5) {
-      return "E";
+      return 'E';
     } else if (degree >= 112.5 && degree < 157.5) {
-      return "SE";
+      return 'SE';
     } else if (degree >= 157.5 && degree < 202.5) {
-      return "S";
+      return 'S';
     } else if (degree >= 202.5 && degree < 247.5) {
-      return "SW";
+      return 'SW';
     } else if (degree >= 247.5 && degree < 292.5) {
-      return "W";
+      return 'W';
     } else if (degree >= 292.5 && degree < 337.5) {
-      return "NW";
+      return 'NW';
     } else {
-      return "N";
+      return 'N';
     }
   };
 
   // Match the device top with pointer 0° degree. (By default 0° starts from the right of the device.)
   _degree = magnetometer => {
-    return magnetometer - 90 >= 0
-      ? magnetometer - 90
-      : magnetometer + 271;
+    return magnetometer - 90 >= 0 ? magnetometer - 90 : magnetometer + 271;
   };
 
   render() {
     return (
-      <Grid style={{backgroundColor: "black"}}>
-        <Row style={{alignItems: "center"}} size={0.9}>
-          <Col style={{alignItems: "center"}}>
+      <Grid style={{backgroundColor: 'black'}}>
+        <Row style={{alignItems: 'center'}} size={0.9}>
+          <Col style={{alignItems: 'center'}}>
             <Text
               style={{
-                color: "#fff",
+                color: '#fff',
                 fontSize: height / 26,
-                fontWeight: "bold",
-              }}
-            >
+                fontWeight: 'bold',
+              }}>
               {this._direction(this._degree(this.state.magnetometer))}
             </Text>
           </Col>
         </Row>
 
-        <Row style={{alignItems: "center"}} size={0.1}>
-          <Col style={{alignItems: "center"}}>
-            <View style={{width: width, alignItems: "center", bottom: 0}}>
+        <Row style={{alignItems: 'center'}} size={0.1}>
+          <Col style={{alignItems: 'center'}}>
+            <View style={{width: width, alignItems: 'center', bottom: 0}}>
               <Image
-                source={require("../../img/compass_pointer.png")}
+                source={require('../../img/compass_pointer.png')}
                 style={{
                   height: height / 26,
-                  resizeMode: "contain",
+                  resizeMode: 'contain',
                 }}
               />
             </View>
           </Col>
         </Row>
 
-        <Row style={{alignItems: "center"}} size={5}>
+        <Row style={{alignItems: 'center'}} size={5}>
           <Text
             style={{
-              color: "#fff",
+              color: '#fff',
               fontSize: height / 30,
               width: width,
-              position: "absolute",
-              textAlign: "center",
-            }}
-          >
+              position: 'absolute',
+              textAlign: 'center',
+            }}>
             {this._degree(this.state.magnetometer)}°
           </Text>
 
-          <Col style={{alignItems: "center"}}>
+          <Col style={{alignItems: 'center'}}>
             <Image
-              source={require("../../img/compass_bg.png")}
+              source={require('../../img/compass_bg.png')}
               style={{
                 height: width - 100,
-                justifyContent: "center",
-                alignItems: "center",
-                resizeMode: "contain",
-                transform: [
-                  {rotate: 360 - this.state.magnetometer + "deg"},
-                ],
+                justifyContent: 'center',
+                alignItems: 'center',
+                resizeMode: 'contain',
+                transform: [{rotate: 360 - this.state.magnetometer + 'deg'}],
               }}
             />
           </Col>

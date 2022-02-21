@@ -9,7 +9,6 @@ import {
   ImageBackground,
 } from 'react-native';
 import Lightbox from '../Lightbox';
-import {WebView} from 'react-native-webview';
 
 const WINDOW_WIDTH = Dimensions.get('window').width;
 const WINDOW_HEIGHT = Dimensions.get('window').height;

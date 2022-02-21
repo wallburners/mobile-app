@@ -10,12 +10,7 @@ import {
 } from 'react-native';
 import {useDimension} from '../Dimensions';
 import crypto from 'crypto';
-import path from 'path';
-import fs from 'fs';
-import {pipeline} from 'stream';
 import QRCodeScanner from 'react-native-qrcode-scanner';
-import CryptoJS from 'react-native-crypto-js';
-import Mire from '../Mire';
 
 var Aes = NativeModules.Aes;
 

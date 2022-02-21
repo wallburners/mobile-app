@@ -18,7 +18,7 @@ const MyBurnsItem = ({item}) => {
   }
   return (
     <View style={styles.container}>
-      <Text>{item.signedNonce}</Text>
+      <Image source={{uri: item.img}} style={styles.img} />
     </View>
   );
 };
