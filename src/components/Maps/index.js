@@ -27,7 +27,7 @@ function Maps() {
         }}>
         <Marker
           coordinate={{latitude: burns.lat, longitude: burns.long}}
-          image={require('../../img/Subtract.png')} //PARIS-SUNDAY.png
+          image={require('../../img/Subtract.png')}
         />
       </MapView>
     </View>

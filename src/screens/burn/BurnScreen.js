@@ -17,8 +17,7 @@ import BurnsListScreen from '../../components/BurnsList';
 const WINDOW_WIDTH = Dimensions.get('window').width;
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 
-function burnScreen({navigation, route}) {
-  const {pubKey, signednonce, burnId} = route.params;
+function BurnScreen({navigation, route}) {
   const {exclusiveContent, artworkLocation} = useTranslation();
 
   return (
@@ -46,11 +45,7 @@ function burnScreen({navigation, route}) {
           <TouchableOpacity
             style={styles.emplacementSection}
             onPress={() => {
-              navigation.navigate('Map', {
-                pubKey: pubKey,
-                signednonce: signednonce,
-                burnId: burnId,
-              });
+              navigation.navigate('Map');
             }}>
             <Text style={styles.texteSection}>{artworkLocation}</Text>
           </TouchableOpacity>
@@ -147,4 +142,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default burnScreen;
+export default BurnScreen;

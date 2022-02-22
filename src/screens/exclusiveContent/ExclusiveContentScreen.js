@@ -12,7 +12,7 @@ import {
 import {useTranslation} from '../../context/LanguageContext';
 import ContentListScreen from '../../components/ContentList';
 
-function exclusiveContentScreen({route, navigation}) {
+function ExclusiveContentScreen({route, navigation}) {
   const {pubKey, signednonce, burnId} = route.params;
   const {exclusiveContent, artworkLocation} = useTranslation();
 
@@ -133,4 +133,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default exclusiveContentScreen;
+export default ExclusiveContentScreen;

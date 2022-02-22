@@ -3,7 +3,7 @@ import {View, Text, StyleSheet, Button} from 'react-native';
 import Maps from '../../components/Maps';
 import {useDimension} from '../../components/Dimensions';
 
-function mapScreen() {
+function MapScreen() {
   const {dimension, orientation, unlockOrientation, lockToPortrait} =
     useDimension();
 
@@ -28,4 +28,4 @@ function mapScreen() {
   );
 }
 
-export default mapScreen;
+export default MapScreen;

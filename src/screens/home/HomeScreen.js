@@ -10,7 +10,7 @@ import {
 import {useTranslation} from '../../context/LanguageContext';
 import MyBurns from '../../components/MyBurns';
 
-function homeScreen({navigation}) {
+function HomeScreen({navigation}) {
   const {myBurns} = useTranslation();
 
   return (
@@ -62,4 +62,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default homeScreen;
+export default HomeScreen;

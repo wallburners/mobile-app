@@ -8,11 +8,11 @@ import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs
 import ButonMore from './components/ButtonMore';
 import LogoWallburners from './components/LogoWallburners';
 import store from './redux/store';
-import burnScreen from './screens/burn/burnScreen';
-import exclusiveContentScreen from './screens/exclusiveContent/exclusiveContentScreen';
-import mapScreen from './screens/map/mapScreen';
-import qrScreen from './screens/qr/qrScreen';
-import homeScreen from './screens/home/homeScreen';
+import BurnScreen from './screens/burn/BurnScreen';
+import ExclusiveContentScreen from './screens/exclusiveContent/ExclusiveContentScreen';
+import MapScreen from './screens/map/MapScreen';
+import QRScreen from './screens/qr/QRScreen';
+import HomeScreen from './screens/home/HomeScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createMaterialTopTabNavigator();
@@ -27,11 +27,11 @@ export default function app({navigation}) {
       <Provider store={store}>
         <NavigationContainer>
           <Stack.Navigator
-            initialRouteName="Home"
+            initialRouteName="Burn"
             screenOptions={{headerShown: true}}>
             <Stack.Screen
               name="Home"
-              component={homeScreen}
+              component={HomeScreen}
               options={{
                 headerTitle: ' ',
                 headerBackTitleVisible: false,
@@ -44,7 +44,7 @@ export default function app({navigation}) {
             />
             <Stack.Screen
               name="Burn"
-              component={burnScreen}
+              component={BurnScreen}
               options={{
                 headerTitle: ' ',
                 headerBackTitleVisible: false,
@@ -58,7 +58,7 @@ export default function app({navigation}) {
             />
             <Stack.Screen
               name="ExclusiveContent"
-              component={exclusiveContentScreen}
+              component={ExclusiveContentScreen}
               options={{
                 headerTitle: ' ',
                 headerBackTitleVisible: false,
@@ -72,7 +72,7 @@ export default function app({navigation}) {
             />
             <Stack.Screen
               name="Map"
-              component={mapScreen}
+              component={MapScreen}
               options={{
                 headerTitle: ' ',
                 headerBackTitleVisible: false,
@@ -86,7 +86,7 @@ export default function app({navigation}) {
             />
             <Stack.Screen
               name="QR"
-              component={qrScreen}
+              component={QRScreen}
               options={{
                 headerTitle: ' ',
                 headerBackTitleVisible: false,
