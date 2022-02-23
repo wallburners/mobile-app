@@ -1,0 +1,101 @@
+import {NativeModules} from "react-native";
+import storageService from "./StorageService";
+import API from "../utils/API";
+import Routes from "../utils/Routes";
+import * as RNFS from "react-native-fs";
+
+class BurnService {
+  async getBurnInfo(burnId) {
+    let response = await API.get(Routes.burn(burnId));
+    return response.data;
+  }
+
+  async burnHost(signednonce, burnId) {
+    try {
+      const token = await new Promise(resolve => {
+        NativeModules.KeyVault.getHostToken(resolve);
+      });
+      await new Promise(resolve => {
+        NativeModules.KeyVault.generatePrivateKey(async (privRep, pubKey) => {
+          const burnContent = {burnId, privRep, pubKey};
+          const burnInfo = await this.getBurnInfo(burnId);
+
+          await API.put(
+            Routes.burnHost(burnId),
+            {
+              publickey: "0x04" + pubKey,
+              signednonce: signednonce,
+            },
+            {headers: {Authorization: `Bearer wbr=${token}`}},
+          );
+          //TODO remove the concat with burninfo and keep the minimum (be careful with the 2MB storage max.)
+          await storageService.addBurn({...burnContent, burnInfo});
+          console.log(await storageService.getBurns());
+          console.log("BUNRHOST OK ");
+          resolve();
+        });
+      });
+    } catch (error) {
+      console.log("Can't call burnhost", error);
+    }
+  }
+
+  async burnContent(burnId, pubKey) {
+    const burnContent = await API.get(Routes.burnContent(burnId, pubKey));
+    return burnContent.data;
+  }
+
+  async downloadFile(burnId, exclusiveContent, forceDownload = false) {
+    try {
+      const dirName = `${RNFS.DocumentDirectoryPath}/${burnId}`;
+      const [fileName] = exclusiveContent.url.split("/").slice(-1);
+      let exists = await RNFS.exists(`${dirName}/${fileName}`);
+      if (!exists || forceDownload) {
+        await RNFS.mkdir(dirName);
+        await RNFS.downloadFile({
+          fromUrl: exclusiveContent.url,
+          toFile: `${dirName}/${fileName}`,
+        }).promise;
+      }
+    } catch (e) {
+      console.log("Request error", e);
+      throw Error("Request error");
+    }
+  }
+
+  async decryptFile(burnId, exclusiveContent, burnContent, pubKey, privRep) {
+    const iv = burnContent.iv.slice(2);
+    const wbPubKey = burnContent.wbpubkey.slice(4);
+    const dirName = `${RNFS.DocumentDirectoryPath}/${burnId}`;
+    const [fileName] = exclusiveContent.url.split("/").slice(-1);
+
+    let encryptedFileBase64 = await RNFS.readFile(
+      `${dirName}/${fileName}`,
+      "base64",
+    );
+
+    let base64 = await new Promise(resolve => {
+      NativeModules.KeyVault.decipher(
+        encryptedFileBase64,
+        wbPubKey,
+        privRep,
+        iv,
+        clearB64 => resolve(clearB64),
+      );
+    });
+    try {
+      await RNFS.mkdir(dirName + "/decoded");
+      console.log(dirName + "/decoded/" + fileName);
+      await RNFS.writeFile(dirName + "/decoded/" + fileName, base64, "base64");
+    } catch (error) {
+      console.log("err", error);
+    }
+
+    return {
+      type: exclusiveContent.type,
+      base64,
+    };
+  }
+}
+
+export default new BurnService();

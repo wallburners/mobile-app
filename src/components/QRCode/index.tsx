@@ -1,0 +1,55 @@
+import React from "react";
+import {
+  SafeAreaView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import QRCodeScanner from "react-native-qrcode-scanner";
+import burnService from "../../services/BurnService";
+
+function QRCode({navigation}) {
+  const dimension = useWindowDimensions();
+
+  const styles = StyleSheet.create({
+    sectionContainer: {
+      flex: 1,
+    },
+    sectionTitle: {
+      fontSize: 24,
+      fontWeight: "600",
+      color: "#FFFFFF",
+    },
+    camera: {
+      height: "100%",
+    },
+  });
+
+  const onRead = async e => {
+    const data = e.data.toString();
+    console.log("DATA " + data);
+    const dataSplit = data.split("-", 3);
+    const signednonce = dataSplit[0] + "-" + dataSplit[1];
+    const burnId = dataSplit[2];
+    await burnService.burnHost(signednonce, burnId);
+    navigation.navigate("Home");
+  };
+
+  return (
+    <SafeAreaView>
+      <View style={styles.sectionContainer}>
+        <QRCodeScanner
+          onRead={onRead}
+          vibrate={true}
+          cameraStyle={styles.camera}
+          showMarker={true}
+          markerStyle={{borderColor: "#FFFFFF"}}
+          reactivate={true}
+          reactivateTimeout={3500}
+        />
+      </View>
+    </SafeAreaView>
+  );
+}
+
+export default QRCode;

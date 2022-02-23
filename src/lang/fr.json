@@ -7,5 +7,12 @@
   "downloadCertificate": "Télécharger mon certificat",
   "scanAgain": "Scanner un autre code",
   "myBurns": "Mes burns",
-  "emptyMsg": "Aucun burn pour le moment"
+  "emptyMsg": "Aucun burn pour le moment",
+  "loadingState": {
+    "fetching": "Récupération du contenu exclusif",
+    "download": "Téléchargement du contenu exclusif",
+    "decrypt": "Déchiffrement du contenu exclusif"
+  },
+  "noExclusiveContents": "Il n'y a pas de contenu exclusif disponible",
+  "noBurnYet": "Vous n'avez pas de Burns pour le moment"
 }

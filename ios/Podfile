@@ -11,24 +11,17 @@ target 'Wallburners' do
     # to enable hermes on iOS, change `false` to `true` and then install pods
     :hermes_enabled => false
   )
-
   
-  permissions_path = '../node_modules/react-native-permissions/ios'
-  pod 'Permission-Camera', :path => "#{permissions_path}/Camera"
-  
-  pod 'react-native-randombytes', :path => '../node_modules/react-native-randombytes'
-
-  pod 'RNPermissions', :path => '../node_modules/react-native-permissions'
-
-  pod 'RNSensors', :path => '../node_modules/react-native-sensors'
-
-  pod 'RNAirplay', :path => '../node_modules/react-native-airplay-btn'
-
-  pod 'react-native-webview', :path => '../node_modules/react-native-webview'
 
   rn_maps_path = '../node_modules/react-native-maps'
   pod 'react-native-google-maps', :path => rn_maps_path
 
+  permissions_path = '../node_modules/react-native-permissions/ios'
+  pod 'Permission-Camera', :path => "#{permissions_path}/Camera"
+
+  pod 'react-native-camera', :path => '../node_modules/react-native-camera'
+
+  pod 'RNPermissions', :path => '../node_modules/react-native-permissions'
 
   target 'WallburnersTests' do
     inherit! :complete

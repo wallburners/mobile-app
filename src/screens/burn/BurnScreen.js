@@ -1,145 +1,58 @@
-import React from 'react';
+import React, {useState} from "react";
 import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  Image,
-  StatusBar,
-  TouchableOpacity,
   Dimensions,
-  Platform,
   SafeAreaView,
-} from 'react-native';
-import {useTranslation} from '../../context/LanguageContext';
-import BurnsListScreen from '../../components/BurnsList';
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import {useTranslation} from "../../context/LanguageContext";
+import BurnTab from "./components/BurnTab/BurnTab";
+import TabMenu from "./components/TabMenu/TabMenu";
+import {useRoute} from "@react-navigation/native";
+import ExclusiveContentTab from "./components/ExclusiveContentTab/ExclusiveContentTab";
+import LocationTab from "./components/LocationTab/LocationTab";
 
-const WINDOW_WIDTH = Dimensions.get('window').width;
-const WINDOW_HEIGHT = Dimensions.get('window').height;
+const WINDOW_WIDTH = Dimensions.get("window").width;
+const WINDOW_HEIGHT = Dimensions.get("window").height;
 
-function BurnScreen({navigation, route}) {
+export default function BurnScreen() {
+  const {params} = useRoute();
+  const item = params.item;
   const {exclusiveContent, artworkLocation} = useTranslation();
+  const [activeTab, setActiveTab] = useState(0);
+
+  function handleOnChangeMenu(selectedTab) {
+    setActiveTab(selectedTab.id);
+  }
+
+  const TabComponents = {
+    0: BurnTab,
+    1: ExclusiveContentTab,
+    2: LocationTab,
+  };
+
+  const ActiveTab = TabComponents[activeTab];
 
   return (
-    <SafeAreaView style={{backgroundColor: '#121212', flex: 1}}>
-      <ScrollView>
-        <StatusBar barStyle="light-content" />
-        <View style={styles.container}>
-          <View style={styles.titleContainer}>
-            <Text style={styles.title}>LADYK ON WALL</Text>
-          </View>
-          <TouchableOpacity style={styles.burnSection}>
-            <Text style={styles.texteSectionScreen}>BURN</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.contenuSection}
-            onPress={() => {
-              navigation.navigate('ExclusiveContent', {
-                pubKey: pubKey,
-                signednonce: signednonce,
-                burnId: burnId,
-              });
-            }}>
-            <Text style={styles.texteSection}>{exclusiveContent}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.emplacementSection}
-            onPress={() => {
-              navigation.navigate('Map');
-            }}>
-            <Text style={styles.texteSection}>{artworkLocation}</Text>
-          </TouchableOpacity>
-          <View style={styles.burns}>
-            <BurnsListScreen />
-          </View>
-        </View>
-      </ScrollView>
+    <SafeAreaView style={{backgroundColor: "#121212", flex: 1}}>
+      <View style={styles.titleContainer}>
+        <Text style={styles.title}>{item.burnInfo.name}</Text>
+      </View>
+      <TabMenu onChange={handleOnChangeMenu} />
+      <ActiveTab item={item} />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: '#121212',
-    flex: 1,
-  },
   titleContainer: {
-    position: 'absolute',
-    top: 25,
-    backgroundColor: '#121212',
-  },
-  burns: {
-    flex: 1,
-    position: 'relative',
-    width: WINDOW_WIDTH,
-    height: 1250,
-    left: 0,
-    top: 170,
-  },
-  burnSection: {
-    position: 'absolute',
-    width: 150,
-    height: 50,
-    left: 24,
-    top: 125,
-  },
-  contenuSection: {
-    position: 'absolute',
-    width: 175,
-    height: 50,
-    left: 75,
-    top: 125,
-    fontSize: 50,
-  },
-  emplacementSection: {
-    position: 'absolute',
-    width: 250,
-    height: 50,
-    left: 215,
-    top: 125,
-    fontSize: 50,
+    padding: 10,
   },
   title: {
-    position: 'absolute',
-    width: 132,
-    height: 64,
-    left: 24,
-    top: 0,
-    fontStyle: 'normal',
-    fontWeight: 'normal',
     fontSize: 32,
-    lineHeight: 32,
-    fontFamily: 'Bebas neue',
-    color: '#FFFFFF',
-  },
-  img: {
-    position: 'absolute',
-    width: WINDOW_WIDTH,
-    height: 250,
-    left: 0,
-    top: 175,
-  },
-  texteSection: {
-    color: '#FFFFFF',
-    fontSize: 22,
-    fontFamily: 'Bebas neue',
-  },
-  texteSectionScreen: {
-    color: '#FF8A00',
-    fontSize: 22,
-    fontFamily: 'Bebas neue',
-    textDecorationLine: 'underline',
-  },
-  closeButton: {
-    top: 25,
-    color: 'white',
-    borderWidth: 1,
-    padding: 8,
-    textAlign: 'center',
-    margin: 10,
-    alignSelf: 'flex-start',
-    fontSize: 25,
+    fontFamily: "Bebas neue",
+    color: "#FFFFFF",
   },
 });
-
-export default BurnScreen;

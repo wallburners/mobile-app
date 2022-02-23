@@ -1,0 +1,44 @@
+import {Text, TouchableOpacity, View} from "react-native";
+import React, {useEffect, useState} from "react";
+import {useTranslation} from "../../../../context/LanguageContext";
+import style from "./TabMenuStyle";
+import BurnTab from "../BurnTab/BurnTab";
+import ExclusiveContentTab from "../ExclusiveContentTab/ExclusiveContentTab";
+import LocationTab from "../LocationTab/LocationTab";
+
+export default function TabMenu({onChange}) {
+  const {exclusiveContent, artworkLocation} = useTranslation();
+  const MENU = [
+    {
+      id: 0,
+      label: "BURN",
+    },
+    {
+      id: 1,
+      label: exclusiveContent,
+    },
+    {
+      id: 2,
+      label: artworkLocation,
+    },
+  ];
+
+  const [selected, setSelected] = useState(MENU[0]);
+
+  useEffect(() => {
+    onChange(selected);
+  }, [selected]);
+
+  return (
+    <View style={style.container}>
+      {MENU.map(element => (
+        <TouchableOpacity onPress={() => setSelected(element)}>
+          <Text
+            style={[style.text, selected.id === element.id && style.selected]}>
+            {element.label}
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+}
