@@ -9,7 +9,6 @@ import {
   View,
 } from "react-native";
 import {useTranslation} from "../../context/LanguageContext";
-import {decrypt} from "../../API/ApiTest";
 import burnService from "../../services/BurnService";
 import storageService from "../../services/StorageService";
 import BurnItem from "./components/BurnItem/BurnItem";
@@ -27,8 +26,8 @@ export default function HomeScreen() {
 
   async function testBurnHost() {
     await burnService.burnHost(
-      "Merci de signer cette chaine unique pour prouver que vous êtes bien le propriétaire de ce burn et valider le transfert NBy2sxBucDPC7defdZbOZJ+th0pazVy8A4OVhmE2DaaayUowscmeWR6QZh5wOJXtDW7DYfIDA7BEjUlalGYJ/50Sdv47oPt0p0mJWpn7bSCkn9MYT+3kYjtxomrwLfYf-0x98f562c02e5144496cccfa216922f8c2e58596426d67a86a588516c9c84b669c0aeee1bc24ebf30e16ed4c8d3daf94edb36a24c7d647e62ca1d4827c79d8e1d31b",
-      "0x0000000000000000000000000000000000000000000000000000000400000001",
+      "Merci de signer cette chaine unique pour prouver que vous êtes bien le propriétaire de ce burn et valider le transfert px3R8qRDcWP4u6Hhj4f7/okUQ7GRZ1iYGT1QEqGbbFxbOxenfWNdg/syvbweMnvbv2zBx05oUwGe+r8hcWbMpE8wO5QHqe/9SGcuZj7CBNgDNc8OnVkaGwYx78ASm+Xh-0x72e88df8fde6cb966f15ce1786f5da0493c0aa9a828c97c5750237f80e1ed7e9428ae61eae6416db1a26b7dafb894f7f0ef24b6b8b3a924702a5fbb8225878ce1b",
+      "0x0000000000000000000000000000000000000000000000000000000100000001",
     );
     await load();
   }
@@ -44,7 +43,6 @@ export default function HomeScreen() {
     let burnsFromStorage = await storageService.getBurns();
     setBurns(burnsFromStorage);
     setLoading(false);
-    console.log(burnsFromStorage);
   }
 
   function renderLoading() {

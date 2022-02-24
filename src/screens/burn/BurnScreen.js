@@ -13,6 +13,7 @@ import TabMenu from "./components/TabMenu/TabMenu";
 import {useRoute} from "@react-navigation/native";
 import ExclusiveContentTab from "./components/ExclusiveContentTab/ExclusiveContentTab";
 import LocationTab from "./components/LocationTab/LocationTab";
+import UnlockingLoader from "./components/ExclusiveContentTab/components/UnlockingLoader/UnlockingLoader";
 
 const WINDOW_WIDTH = Dimensions.get("window").width;
 const WINDOW_HEIGHT = Dimensions.get("window").height;
@@ -40,6 +41,7 @@ export default function BurnScreen() {
       <View style={styles.titleContainer}>
         <Text style={styles.title}>{item.burnInfo.name}</Text>
       </View>
+
       <TabMenu onChange={handleOnChangeMenu} />
       <ActiveTab item={item} />
     </SafeAreaView>

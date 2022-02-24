@@ -5,6 +5,14 @@ import Routes from "../utils/Routes";
 import * as RNFS from "react-native-fs";
 
 class BurnService {
+  getDirName(burnId) {
+    const dirName = `${RNFS.DocumentDirectoryPath}/${burnId}`;
+    return {
+      crypted: dirName,
+      decrypted: dirName + "/decrypted",
+    };
+  }
+
   async getBurnInfo(burnId) {
     let response = await API.get(Routes.burn(burnId));
     return response.data;
@@ -47,7 +55,7 @@ class BurnService {
 
   async downloadFile(burnId, exclusiveContent, forceDownload = false) {
     try {
-      const dirName = `${RNFS.DocumentDirectoryPath}/${burnId}`;
+      const dirName = this.getDirName(burnId).crypted;
       const [fileName] = exclusiveContent.url.split("/").slice(-1);
       let exists = await RNFS.exists(`${dirName}/${fileName}`);
       if (!exists || forceDownload) {
@@ -64,10 +72,10 @@ class BurnService {
   }
 
   async decryptFile(burnId, exclusiveContent, burnContent, pubKey, privRep) {
-    const iv = burnContent.iv.slice(2);
-    const wbPubKey = burnContent.wbpubkey.slice(4);
-    const dirName = `${RNFS.DocumentDirectoryPath}/${burnId}`;
-    const [fileName] = exclusiveContent.url.split("/").slice(-1);
+    let iv = burnContent.iv.slice(2);
+    let wbPubKey = burnContent.wbpubkey.slice(4);
+    let dirName = this.getDirName(burnId).crypted;
+    let [fileName] = exclusiveContent.url.split("/").slice(-1);
 
     let encryptedFileBase64 = await RNFS.readFile(
       `${dirName}/${fileName}`,
@@ -83,18 +91,36 @@ class BurnService {
         clearB64 => resolve(clearB64),
       );
     });
+    let filePath = this.getDirName(burnId).decrypted + "/" + fileName;
+
     try {
-      await RNFS.mkdir(dirName + "/decoded");
-      console.log(dirName + "/decoded/" + fileName);
-      await RNFS.writeFile(dirName + "/decoded/" + fileName, base64, "base64");
+      await RNFS.mkdir(dirName);
+      await RNFS.writeFile(filePath, base64, "base64");
     } catch (error) {
       console.log("err", error);
     }
 
     return {
       type: exclusiveContent.type,
-      base64,
+      path: filePath,
     };
+  }
+
+  async removeFiles(burnId) {
+    let dirName = this.getDirName(burnId).crypted;
+    return this.remove(dirName);
+  }
+
+  async removeDecryptedFiles(burnId) {
+    let dirName = this.getDirName(burnId).decrypted;
+    return this.remove(dirName);
+  }
+
+  async remove(dirName) {
+    let exists = RNFS.exists(dirName);
+    if (exists) {
+      await RNFS.unlink(dirName);
+    }
   }
 }
 
