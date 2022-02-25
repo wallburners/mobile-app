@@ -9,10 +9,12 @@ import UnlockingLoader from "./components/UnlockingLoader/UnlockingLoader";
 import {useNetInfo} from "@react-native-community/netinfo";
 import Loader from "./components/Loader/Loader";
 import useAppState from "../../../../hooks/useAppState";
+import WebView from "react-native-webview";
 
 const TYPES = {
   IMAGE: "image",
   VIDEO: "video",
+  CERT: "certificate",
 };
 
 export const STATES = {
@@ -42,7 +44,7 @@ export default function ExclusiveContentTab({item}) {
   const translation = useTranslation();
   const {isConnected} = useNetInfo();
   const appState = useAppState();
-  const [pageState, setPageState] = useState(STATES.IDLE);
+  const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
 
   useEffect(() => {
@@ -149,6 +151,7 @@ export default function ExclusiveContentTab({item}) {
   }
 
   function renderFileByType(file) {
+    console.log(file);
     if (file.type === TYPES.IMAGE) {
       return (
         <ImageWithLightbox
@@ -157,7 +160,18 @@ export default function ExclusiveContentTab({item}) {
         />
       );
     } else if (file.type === TYPES.VIDEO) {
-      return <Video uri={`data:video/mp4;base64,${file.base64}`} />;
+      //return <Video path={file.path} />;
+    } else if (file.type === TYPES.CERT) {
+      /*   return (
+        <WebView
+          containerStyle={{
+            height: 250,
+          }}
+          source={{
+            html: `<embed src="${file.path}" type="application/pdf" width="100%" height="600px" />`,
+          }}
+        />
+      );*/
     }
   }
 
