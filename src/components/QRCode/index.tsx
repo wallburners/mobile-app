@@ -27,7 +27,6 @@ function QRCode({navigation}) {
 
   const onRead = async e => {
     const data = e.data.toString();
-    console.log("DATA " + data);
     const dataSplit = data.split("-", 3);
     const signednonce = dataSplit[0] + "-" + dataSplit[1];
     const burnId = dataSplit[2];

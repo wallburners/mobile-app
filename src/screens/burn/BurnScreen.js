@@ -1,19 +1,11 @@
-import React, {useState} from "react";
-import {
-  Dimensions,
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import {useTranslation} from "../../context/LanguageContext";
+import React, {useEffect, useState} from "react";
+import {Dimensions, SafeAreaView, StyleSheet, Text, View} from "react-native";
 import BurnTab from "./components/BurnTab/BurnTab";
 import TabMenu from "./components/TabMenu/TabMenu";
 import {useRoute} from "@react-navigation/native";
 import ExclusiveContentTab from "./components/ExclusiveContentTab/ExclusiveContentTab";
 import LocationTab from "./components/LocationTab/LocationTab";
-import UnlockingLoader from "./components/ExclusiveContentTab/components/UnlockingLoader/UnlockingLoader";
+import burnService from "../../services/BurnService";
 
 const WINDOW_WIDTH = Dimensions.get("window").width;
 const WINDOW_HEIGHT = Dimensions.get("window").height;
@@ -21,7 +13,6 @@ const WINDOW_HEIGHT = Dimensions.get("window").height;
 export default function BurnScreen() {
   const {params} = useRoute();
   const item = params.item;
-  const {exclusiveContent, artworkLocation} = useTranslation();
   const [activeTab, setActiveTab] = useState(0);
 
   function handleOnChangeMenu(selectedTab) {
@@ -35,6 +26,12 @@ export default function BurnScreen() {
   };
 
   const ActiveTab = TabComponents[activeTab];
+
+  useEffect(() => {
+    return () => {
+      burnService.removeDecryptedFiles(item.burnId);
+    };
+  }, []);
 
   return (
     <SafeAreaView style={{backgroundColor: "#121212", flex: 1}}>

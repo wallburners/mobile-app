@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import {ScrollView, Text, View} from "react-native";
+import {FlatList, ScrollView, Text, View} from "react-native";
 import burnService from "../../../../services/BurnService";
 import {useTranslation} from "../../../../context/LanguageContext";
 import style from "./ExclusiveContentTabStyle";
@@ -7,59 +7,66 @@ import ImageWithLightbox from "./components/ImageWithLightbox/ImageWithLightbox"
 import Video from "./components/Video/Video";
 import UnlockingLoader from "./components/UnlockingLoader/UnlockingLoader";
 import {useNetInfo} from "@react-native-community/netinfo";
+import Loader from "./components/Loader/Loader";
+import useAppState from "../../../../hooks/useAppState";
 
 const TYPES = {
   IMAGE: "image",
   VIDEO: "video",
 };
 
-const STATES = {
+export const STATES = {
   IDLE: {
+    message: "Waiting",
     loading: false,
     error: false,
   },
   LOADING: {
+    message: "Loading",
     loading: true,
     error: false,
   },
   ERROR: {
+    message: "Error",
     loading: false,
     error: true,
+  },
+  FINISHED: {
+    message: "Finished",
+    loading: true,
+    error: false,
   },
 };
 
 export default function ExclusiveContentTab({item}) {
   const translation = useTranslation();
   const {isConnected} = useNetInfo();
-
+  const appState = useAppState();
   const [pageState, setPageState] = useState(STATES.IDLE);
-
   const [files, setFiles] = useState([]);
 
   useEffect(() => {
-    console.log("icsonn", isConnected);
     if (isConnected) {
       load();
-    } else {
+    }
+    if (isConnected === false) {
       burnService.removeDecryptedFiles(item.burnId);
     }
-  }, [isConnected]);
+  }, [isConnected, appState]);
 
-  async function load() {
-    try {
-      await burnService.removeFiles(item.burnId);
-    } catch (e) {
-      console.error(e);
-    }
+  async function load({force} = {force: false}) {
     setPageState(STATES.LOADING);
-    console.log("loading");
     let burnContent;
+
+    if (force) {
+      await burnService.removeFiles(item.burnId);
+    }
 
     try {
       burnContent = await burnService.burnContent(item.burnId, item.pubKey);
     } catch (error) {
       await burnService.removeFiles(item.burnId);
-      return setPageState(STATE.ERROR);
+      return setPageState(STATES.ERROR);
     }
     let _files = [];
 
@@ -67,7 +74,6 @@ export default function ExclusiveContentTab({item}) {
       await burnService.downloadFile(
         item.burnId,
         burnContent.exclusivecontents[i],
-        true,
       );
     }
 
@@ -81,19 +87,24 @@ export default function ExclusiveContentTab({item}) {
       );
       _files.push(file);
     }
-
-    setPageState(STATES.IDLE);
     setFiles(_files);
+    setPageState(STATES.IDLE);
   }
 
   function renderLoading() {
     if (pageState === STATES.LOADING) {
       return (
-        <View style={style.statusContainer}>
-          <UnlockingLoader />
+        <View style={style.loadingContainer}>
+          <Loader />
         </View>
       );
-    }
+    } /*else if (pageState === STATES.FINISHED) {
+      return (
+        <View style={style.loadingContainer}>
+          <UnlockingLoader onEnd={() => setPageState(STATES.IDLE)} />
+        </View>
+      );
+    }*/
   }
 
   function renderError() {
@@ -122,15 +133,29 @@ export default function ExclusiveContentTab({item}) {
 
   function renderFiles() {
     if (pageState === STATES.IDLE && files.length) {
-      return files.map(file => {
-        return <View style={{marginBottom: 10}}>{renderFileByType(file)}</View>;
-      });
+      return (
+        <FlatList
+          data={files}
+          renderItem={data => {
+            return (
+              <View style={{marginBottom: 10}}>
+                {renderFileByType(data.item)}
+              </View>
+            );
+          }}
+        />
+      );
     }
   }
 
   function renderFileByType(file) {
     if (file.type === TYPES.IMAGE) {
-      return <ImageWithLightbox path={file.path} />;
+      return (
+        <ImageWithLightbox
+          path={file.path}
+          forceReload={() => load({force: true})}
+        />
+      );
     } else if (file.type === TYPES.VIDEO) {
       return <Video uri={`data:video/mp4;base64,${file.base64}`} />;
     }
@@ -145,10 +170,10 @@ export default function ExclusiveContentTab({item}) {
         {renderLoading()}
         {renderEmpty()}
         {renderError()}
-        {!!files.length && <ScrollView>{renderFiles()}</ScrollView>}
+        {!!files.length && renderFiles()}
       </>
     );
   }
 
-  return <View style={{flex: 1}}>{render()}</View>;
+  return <View style={style.container}>{render()}</View>;
 }

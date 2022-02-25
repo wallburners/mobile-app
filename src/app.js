@@ -9,16 +9,35 @@ import burnScreen from "./screens/burn/BurnScreen";
 import qrScreen from "./screens/qr/QRScreen";
 import homeScreen from "./screens/home/HomeScreen";
 import storageService from "./services/StorageService";
+import useAppState from "./hooks/useAppState";
+import burnService from "./services/BurnService";
 
 const Stack = createNativeStackNavigator();
 
 export default function app({navigation}) {
-  //TODO Remove after test
-  storageService.clearStorage();
-
   useEffect(() => {
     Orientation.lockToPortrait();
   }, []);
+
+  const appState = useAppState();
+
+  useEffect(() => {
+    if (appState !== "active") {
+      (async function () {
+        try {
+          console.log("Deleting all decrypted assets");
+          let storedBurns = await storageService.getBurns();
+          if (storedBurns?.length) {
+            for (let i = 0; i < storedBurns.length; i++) {
+              await burnService.removeDecryptedFiles(storedBurns[i].burnId);
+            }
+          }
+        } catch (error) {
+          console.error("Can't delete decrypted files", error);
+        }
+      })();
+    }
+  }, [appState]);
 
   const commonOptions = {
     headerBackTitleVisible: false,

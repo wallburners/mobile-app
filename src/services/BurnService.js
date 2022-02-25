@@ -38,8 +38,6 @@ class BurnService {
           );
           //TODO remove the concat with burninfo and keep the minimum (be careful with the 2MB storage max.)
           await storageService.addBurn({...burnContent, burnInfo});
-          console.log(await storageService.getBurns());
-          console.log("BUNRHOST OK ");
           resolve();
         });
       });
@@ -65,20 +63,30 @@ class BurnService {
           toFile: `${dirName}/${fileName}`,
         }).promise;
       }
-    } catch (e) {
-      console.log("Request error", e);
-      throw Error("Request error");
+    } catch (error) {
+      console.log("Can't download file", error);
+      throw Error("Can't download file");
     }
   }
 
   async decryptFile(burnId, exclusiveContent, burnContent, pubKey, privRep) {
+    let dirName = this.getDirName(burnId);
+    let [fileName] = exclusiveContent.url.split("/").slice(-1);
+    let decryptedFilePath = dirName.decrypted + "/" + fileName;
+
+    let decryptedFileExists = await RNFS.exists(decryptedFilePath);
+    if (decryptedFileExists) {
+      return {
+        type: exclusiveContent.type,
+        path: decryptedFilePath,
+      };
+    }
+
     let iv = burnContent.iv.slice(2);
     let wbPubKey = burnContent.wbpubkey.slice(4);
-    let dirName = this.getDirName(burnId).crypted;
-    let [fileName] = exclusiveContent.url.split("/").slice(-1);
 
     let encryptedFileBase64 = await RNFS.readFile(
-      `${dirName}/${fileName}`,
+      `${dirName.crypted}/${fileName}`,
       "base64",
     );
 
@@ -91,18 +99,17 @@ class BurnService {
         clearB64 => resolve(clearB64),
       );
     });
-    let filePath = this.getDirName(burnId).decrypted + "/" + fileName;
 
     try {
-      await RNFS.mkdir(dirName);
-      await RNFS.writeFile(filePath, base64, "base64");
+      await RNFS.mkdir(dirName.decrypted);
+      await RNFS.writeFile(decryptedFilePath, base64, "base64");
     } catch (error) {
-      console.log("err", error);
+      console.log("Can't write decrypted file", error);
     }
 
     return {
       type: exclusiveContent.type,
-      path: filePath,
+      path: decryptedFilePath,
     };
   }
 

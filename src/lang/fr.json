@@ -16,6 +16,7 @@
   "noExclusiveContents": "Il n'y a pas de contenu exclusif disponible",
   "noBurnYet": "Vous n'avez pas de Burns pour le moment",
   "notConnected" : "Attente de connexion internet ...",
-  "exclusiveContentError" : "Une erreur est survenue"
-
+  "exclusiveContentError" : "Une erreur est survenue",
+  "loadError" : "Impossible de charger le contenu",
+  "refetch" : "Réessayer"
 }

@@ -4,7 +4,6 @@ import React from "react";
 import Compass from "./components/Compass/Compass";
 
 export default function LocationTab({item}) {
-  console.log(item);
   return (
     <View style={{flex: 1, position: "relative"}}>
       <MapView
