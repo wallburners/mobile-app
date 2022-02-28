@@ -11,6 +11,7 @@ import React, {useState} from "react";
 import LightBox from "../../../../../../components/Lightbox/Lightbox";
 import style from "./ImageWithLightboxStyle";
 import {useTranslation} from "../../../../../../context/LanguageContext";
+import FullWidthImage from "../../../../../../components/FullWithImage/FullWithImage";
 
 export default function ImageWithLightbox({path, forceReload}) {
   const dimension = useWindowDimensions();
@@ -22,15 +23,7 @@ export default function ImageWithLightbox({path, forceReload}) {
     if (!error) {
       return (
         <TouchableHighlight onPress={() => setShowLightbox(true)}>
-          <Image
-            resizeMode="cover"
-            style={{
-              width: dimension.width,
-              aspectRatio: 1,
-            }}
-            source={{uri: path}}
-            onError={() => setError(true)}
-          />
+          <FullWidthImage url={path} onError={() => setError(true)} />
         </TouchableHighlight>
       );
     }

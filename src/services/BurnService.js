@@ -121,13 +121,15 @@ class BurnService {
     let dirName = this.getDirName(burnId);
     let [fileName] = exclusiveContent.url.split("/").slice(-1);
     let decryptedFilePath = dirName.decrypted + "/" + fileName;
-    console.log(decryptedFilePath);
+    let fileObject = {
+      type: exclusiveContent.type,
+      thumbUrl: exclusiveContent.thumburl,
+      path: decryptedFilePath,
+    };
+
     let decryptedFileExists = await RNFS.exists(decryptedFilePath);
     if (decryptedFileExists) {
-      return {
-        type: exclusiveContent.type,
-        path: decryptedFilePath,
-      };
+      return fileObject;
     }
 
     let iv = burnContent.iv.slice(2);
@@ -155,10 +157,7 @@ class BurnService {
       console.log("Can't write decrypted file", error);
     }
 
-    return {
-      type: exclusiveContent.type,
-      path: decryptedFilePath,
-    };
+    return fileObject;
   }
 
   async removeFiles(burnId) {

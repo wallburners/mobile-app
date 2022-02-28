@@ -138,20 +138,13 @@ export default function ExclusiveContentTab({item}) {
       return (
         <FlatList
           data={files}
-          renderItem={data => {
-            return (
-              <View style={{marginBottom: 10}}>
-                {renderFileByType(data.item)}
-              </View>
-            );
-          }}
+          renderItem={data => renderFileByType(data.item)}
         />
       );
     }
   }
 
   function renderFileByType(file) {
-    console.log(file);
     if (file.type === TYPES.IMAGE) {
       return (
         <ImageWithLightbox
@@ -160,18 +153,23 @@ export default function ExclusiveContentTab({item}) {
         />
       );
     } else if (file.type === TYPES.VIDEO) {
-      //return <Video path={file.path} />;
+      return <Video path={file.path} thumbUrl={file.thumbUrl} />;
     } else if (file.type === TYPES.CERT) {
-      /*   return (
+      return (
         <WebView
+          originWhitelist={["*"]}
+          allowUniversalAccessFromFileURLs={true}
+          allowFileAccessFromFileURLs={true}
+          allowFileAccess={true}
           containerStyle={{
-            height: 250,
+            height: 300,
           }}
           source={{
-            html: `<embed src="${file.path}" type="application/pdf" width="100%" height="600px" />`,
+            html: `<embed src="${file.path}" type="application/pdf" width="100%" />`,
+            baseUrl: "file://",
           }}
         />
-      );*/
+      );
     }
   }
 

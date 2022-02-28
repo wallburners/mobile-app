@@ -1,37 +1,36 @@
-import {useWindowDimensions, View} from "react-native";
+import {Image, TouchableHighlight, View} from "react-native";
+import React, {useState} from "react";
+import FullWidthImage from "../../../../../../components/FullWithImage/FullWithImage";
 import WebView from "react-native-webview";
-import React, {useEffect, useState} from "react";
-import RNFS from "react-native-fs";
+import PlayButton from "../../../../../../img/playbutton.png";
+import style from "./VideoStyle";
 
-export default function Video({path}) {
-  const dimension = useWindowDimensions();
-
-  const [videoBase64, setVideoBase64] = useState();
-
-  useEffect(() => {
-    (async function () {
-      try {
-        let base64 = await RNFS.readFile(path, "base64");
-        setVideoBase64(base64);
-      } catch (error) {
-        console.log("video error", error);
-      }
-    })();
-  }, []);
+export default function Video({path, thumbUrl}) {
+  const [showVideo, setShowVideo] = useState();
+  const [size, setSize] = useState({});
 
   return (
-    <View>
-      {videoBase64 && (
+    <>
+      {showVideo ? (
         <WebView
+          originWhitelist={["*"]}
+          allowUniversalAccessFromFileURLs={true}
+          allowFileAccessFromFileURLs={true}
+          allowFileAccess={true}
           source={{
-            html: `<video style="width : 100%" controls ><source src="data:video/mp4;base64,${videoBase64}" type="video/mp4"/></video>`,
+            html: `<video style="width : 100%" controls ><source src="${path}" type="video/mp4"/></video>`,
+            baseUrl: "file://",
           }}
-          style={{
-            height: 250,
-            width: dimension.width,
-          }}
+          onError={e => console.log(e)}
+          style={size}
         />
+      ) : (
+        <TouchableHighlight onPress={() => setShowVideo(true)}>
+          <FullWidthImage url={thumbUrl} onSize={setSize}>
+            <Image style={style.playButton} source={PlayButton} />
+          </FullWidthImage>
+        </TouchableHighlight>
       )}
-    </View>
+    </>
   );
 }
