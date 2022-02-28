@@ -23,6 +23,8 @@ target 'Wallburners' do
 
   pod 'RNPermissions', :path => '../node_modules/react-native-permissions'
 
+  pod 'RNSensors', :path => '../node_modules/react-native-sensors'
+
   target 'WallburnersTests' do
     inherit! :complete
     # Pods for testing
