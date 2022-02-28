@@ -3,7 +3,6 @@ import {NavigationContainer} from "@react-navigation/native";
 import {createNativeStackNavigator} from "@react-navigation/native-stack";
 import React, {useEffect} from "react";
 import Orientation from "react-native-orientation-locker";
-import ButtonMore from "./components/ButtonMore";
 import LogoWallburners from "./components/LogoWallburners";
 import burnScreen from "./screens/burn/BurnScreen";
 import qrScreen from "./screens/qr/qrScreen";
@@ -11,6 +10,7 @@ import homeScreen from "./screens/home/HomeScreen";
 import storageService from "./services/StorageService";
 import useAppState from "./hooks/useAppState";
 import burnService from "./services/BurnService";
+import ModalMore from "./screens/burn/components/ModalMore/ModalMore";
 
 const Stack = createNativeStackNavigator();
 
@@ -62,10 +62,10 @@ export default function app({navigation}) {
           <Stack.Screen
             name="Burn"
             component={burnScreen}
-            options={{
+            options={({route}) => ({
               ...commonOptions,
-              headerRight: () => <ButtonMore navigation={navigation} />,
-            }}
+              headerRight: () => <ModalMore item={route.params.item} />,
+            })}
           />
           <Stack.Screen
             name="QR"

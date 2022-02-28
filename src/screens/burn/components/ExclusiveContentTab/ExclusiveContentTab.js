@@ -9,10 +9,12 @@ import UnlockingLoader from "./components/UnlockingLoader/UnlockingLoader";
 import {useNetInfo} from "@react-native-community/netinfo";
 import Loader from "./components/Loader/Loader";
 import useAppState from "../../../../hooks/useAppState";
+import WebView from "react-native-webview";
 
 const TYPES = {
   IMAGE: "image",
   VIDEO: "video",
+  CERT: "certificate",
 };
 
 export const STATES = {
@@ -42,7 +44,7 @@ export default function ExclusiveContentTab({item}) {
   const translation = useTranslation();
   const {isConnected} = useNetInfo();
   const appState = useAppState();
-  const [pageState, setPageState] = useState(STATES.IDLE);
+  const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
 
   useEffect(() => {
@@ -136,13 +138,7 @@ export default function ExclusiveContentTab({item}) {
       return (
         <FlatList
           data={files}
-          renderItem={data => {
-            return (
-              <View style={{marginBottom: 10}}>
-                {renderFileByType(data.item)}
-              </View>
-            );
-          }}
+          renderItem={data => renderFileByType(data.item)}
         />
       );
     }
@@ -157,7 +153,23 @@ export default function ExclusiveContentTab({item}) {
         />
       );
     } else if (file.type === TYPES.VIDEO) {
-      return <Video uri={`data:video/mp4;base64,${file.base64}`} />;
+      return <Video path={file.path} thumbUrl={file.thumbUrl} />;
+    } else if (file.type === TYPES.CERT) {
+      return (
+        <WebView
+          originWhitelist={["*"]}
+          allowUniversalAccessFromFileURLs={true}
+          allowFileAccessFromFileURLs={true}
+          allowFileAccess={true}
+          containerStyle={{
+            height: 300,
+          }}
+          source={{
+            html: `<embed src="${file.path}" type="application/pdf" width="100%" />`,
+            baseUrl: "file://",
+          }}
+        />
+      );
     }
   }
 

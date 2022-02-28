@@ -2,11 +2,13 @@ import {NativeModules} from "react-native";
 import storageService from "./StorageService";
 import API from "../utils/API";
 import Routes from "../utils/Routes";
-import * as RNFS from "react-native-fs";
+import RNFS from "react-native-fs";
+
+const CERT_FILE_NAME = "1-01_authent.pdf";
 
 class BurnService {
   getDirName(burnId) {
-    const dirName = `${RNFS.DocumentDirectoryPath}/${burnId}`;
+    const dirName = `${RNFS.CachesDirectoryPath}R/${burnId}`;
     return {
       crypted: dirName,
       decrypted: dirName + "/decrypted",
@@ -45,6 +47,52 @@ class BurnService {
       console.log("Can't call burnhost", error);
     }
   }
+  async getCertificateFile(burnId, pubKey) {
+    const dirName = this.getDirName(burnId);
+    let decryptedFilePath = dirName.decrypted + "/" + CERT_FILE_NAME;
+    let exists = await RNFS.exists(decryptedFilePath);
+    if (exists) {
+      return {
+        path: decryptedFilePath,
+      };
+    }
+    let burnContent = await this.burnContent(burnId, pubKey);
+    for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
+      const [fileName] = burnContent.exclusivecontents[i].url
+        .split("/")
+        .slice(-1);
+      if (fileName === CERT_FILE_NAME) {
+        await this.downloadFile(burnId, burnContent.exclusivecontents[i]);
+      }
+    }
+
+    let iv = burnContent.iv.slice(2);
+    let wbPubKey = burnContent.wbpubkey.slice(4);
+    let encryptedFileBase64 = await RNFS.readFile(
+      `${dirName.crypted}/${CERT_FILE_NAME}`,
+      "base64",
+    );
+
+    let base64 = await new Promise(resolve => {
+      NativeModules.KeyVault.decipher(
+        encryptedFileBase64,
+        wbPubKey,
+        privRep,
+        iv,
+        clearB64 => resolve(clearB64),
+      );
+    });
+
+    try {
+      await RNFS.mkdir(dirName.decrypted);
+      await RNFS.writeFile(decryptedFilePath, base64, "base64");
+    } catch (error) {
+      console.log("Can't write decrypted file", error);
+    }
+    return {
+      path: decryptedFilePath,
+    };
+  }
 
   async burnContent(burnId, pubKey) {
     const burnContent = await API.get(Routes.burnContent(burnId, pubKey));
@@ -73,13 +121,15 @@ class BurnService {
     let dirName = this.getDirName(burnId);
     let [fileName] = exclusiveContent.url.split("/").slice(-1);
     let decryptedFilePath = dirName.decrypted + "/" + fileName;
+    let fileObject = {
+      type: exclusiveContent.type,
+      thumbUrl: exclusiveContent.thumburl,
+      path: decryptedFilePath,
+    };
 
     let decryptedFileExists = await RNFS.exists(decryptedFilePath);
     if (decryptedFileExists) {
-      return {
-        type: exclusiveContent.type,
-        path: decryptedFilePath,
-      };
+      return fileObject;
     }
 
     let iv = burnContent.iv.slice(2);
@@ -107,10 +157,7 @@ class BurnService {
       console.log("Can't write decrypted file", error);
     }
 
-    return {
-      type: exclusiveContent.type,
-      path: decryptedFilePath,
-    };
+    return fileObject;
   }
 
   async removeFiles(burnId) {
