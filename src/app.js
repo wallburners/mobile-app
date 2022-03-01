@@ -1,7 +1,7 @@
-import {SafeAreaView} from "react-native";
-import {NavigationContainer} from "@react-navigation/native";
-import {createNativeStackNavigator} from "@react-navigation/native-stack";
-import React, {useEffect} from "react";
+import { SafeAreaView } from "react-native";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import React, { useEffect } from "react";
 import Orientation from "react-native-orientation-locker";
 import LogoWallburners from "./components/LogoWallburners";
 import burnScreen from "./screens/burn/BurnScreen";
@@ -14,7 +14,7 @@ import ModalMore from "./screens/burn/components/ModalMore/ModalMore";
 
 const Stack = createNativeStackNavigator();
 
-export default function app({navigation}) {
+export default function app({ navigation }) {
   useEffect(() => {
     Orientation.lockToPortrait();
   }, []);
@@ -49,11 +49,12 @@ export default function app({navigation}) {
   };
 
   return (
-    <SafeAreaView style={{flex: 1, backgroundColor: "#121212"}}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#121212" }}>
       <NavigationContainer>
         <Stack.Navigator
           initialRouteName="Home"
-          screenOptions={{headerShown: true}}>
+          screenOptions={{ headerShown: true }}
+        >
           <Stack.Screen
             name="Home"
             component={homeScreen}
@@ -62,8 +63,9 @@ export default function app({navigation}) {
           <Stack.Screen
             name="Burn"
             component={burnScreen}
-            options={({route}) => ({
+            options={({ route }) => ({
               ...commonOptions,
+              headerTitleAlign: "center",
               headerRight: () => <ModalMore item={route.params.item} />,
             })}
           />

@@ -1,4 +1,4 @@
-import {StyleSheet} from "react-native";
+import { StyleSheet } from "react-native";
 
 const style = StyleSheet.create({
   container: {
@@ -23,10 +23,6 @@ const style = StyleSheet.create({
     color: "#FFF",
     fontSize: 22,
     marginBottom: 10,
-  },
-  selected: {
-    color: "#FF8A00",
-    textDecorationLine: "underline",
   },
 });
 export default style;

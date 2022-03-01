@@ -1,57 +1,162 @@
 import React, {useEffect, useState} from "react";
-import {Dimensions, SafeAreaView, StyleSheet, Text, View} from "react-native";
+import {SafeAreaView, StyleSheet, Text, View} from "react-native";
 import BurnTab from "./components/BurnTab/BurnTab";
 import TabMenu from "./components/TabMenu/TabMenu";
 import {useRoute} from "@react-navigation/native";
 import ExclusiveContentTab from "./components/ExclusiveContentTab/ExclusiveContentTab";
 import LocationTab from "./components/LocationTab/LocationTab";
 import burnService from "../../services/BurnService";
+import useAppState from "../../hooks/useAppState";
+import {useNetInfo} from "@react-native-community/netinfo";
+import Loader from "./components/ExclusiveContentTab/components/Loader/Loader";
+import {useTranslation} from "../../context/LanguageContext";
+import style from "./BurnScreenStyle";
 
-const WINDOW_WIDTH = Dimensions.get("window").width;
-const WINDOW_HEIGHT = Dimensions.get("window").height;
-
-export default function BurnScreen() {
-  const {params} = useRoute();
-  const item = params.item;
-  const [activeTab, setActiveTab] = useState(0);
-
-  function handleOnChangeMenu(selectedTab) {
-    setActiveTab(selectedTab.id);
-  }
-
-  const TabComponents = {
+const TabComponents = {
     0: BurnTab,
     1: ExclusiveContentTab,
     2: LocationTab,
-  };
+};
 
-  const ActiveTab = TabComponents[activeTab];
+const STATES = {
+    IDLE: {
+        message: "Waiting",
+        loading: false,
+        error: false,
+    },
+    LOADING: {
+        message: "Loading",
+        loading: true,
+        error: false,
+    },
+    ERROR: {
+        message: "Error",
+        loading: false,
+        error: true,
+    },
+    FINISHED: {
+        message: "Finished",
+        loading: true,
+        error: false,
+    },
+};
 
-  useEffect(() => {
-    return () => {
-      burnService.removeDecryptedFiles(item.burnId);
-    };
-  }, []);
+export default function BurnScreen() {
+    const {params} = useRoute();
+    const appState = useAppState();
+    const {isConnected} = useNetInfo();
+    const translation = useTranslation();
 
-  return (
-    <SafeAreaView style={{backgroundColor: "#121212", flex: 1}}>
-      <View style={styles.titleContainer}>
-        <Text style={styles.title}>{item.burnInfo.name}</Text>
-      </View>
+    const [activeTab, setActiveTab] = useState(0);
+    const [pageState, setPageState] = useState(STATES.LOADING);
+    const [files, setFiles] = useState([]);
+    const item = params.item;
 
-      <TabMenu onChange={handleOnChangeMenu} />
-      <ActiveTab item={item} />
-    </SafeAreaView>
-  );
+    function handleOnChangeMenu(selectedTab) {
+        setActiveTab(selectedTab.id);
+    }
+
+    const ActiveTab = TabComponents[activeTab];
+
+    useEffect(() => {
+        if (isConnected) {
+            load();
+        }
+        if (isConnected === false) {
+            burnService.removeDecryptedFiles(item.burnId);
+        }
+    }, [isConnected, appState]);
+
+    useEffect(() => {
+        return () => burnService.removeDecryptedFiles(item.burnId);
+    }, [])
+
+    async function load({force} = {force: false}) {
+        let burnContent;
+        setPageState(STATES.LOADING);
+
+        if (force) {
+            await burnService.removeFiles(item.burnId);
+        }
+
+        try {
+            burnContent = await burnService.burnContent(item.burnId, item.pubKey);
+        } catch (error) {
+            await burnService.removeFiles(item.burnId);
+            return setPageState(STATES.ERROR);
+        }
+        let _files = [];
+
+        for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
+            await burnService.downloadFile(
+                item.burnId,
+                burnContent.exclusivecontents[i],
+            );
+        }
+
+        for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
+            let file = await burnService.decryptFile(
+                item.burnId,
+                burnContent.exclusivecontents[i],
+                burnContent,
+                item.pubKey,
+                item.privRep,
+            );
+            _files.push(file);
+        }
+        setFiles(_files);
+        setPageState(STATES.FINISHED);
+    }
+
+    function renderLoading() {
+        if (pageState === STATES.LOADING) {
+            return (
+                <View style={style.loadingContainer}>
+                    <Loader/>
+                </View>
+            );
+        }
+    }
+
+    function renderError() {
+        if (pageState === STATES.ERROR) {
+            return (
+                <View style={style.statusContainer}>
+                    <Text style={style.statusText}>
+                        {translation.exclusiveContentError}
+                    </Text>
+                </View>
+            );
+        }
+    }
+
+    function renderPage() {
+        if (pageState === STATES.FINISHED) {
+            return (
+                <SafeAreaView style={{backgroundColor: "#121212", flex: 1}}>
+                    <View style={style.titleContainer}>
+                        <Text style={style.title}>{item.burnInfo.name}</Text>
+                    </View>
+
+                    <TabMenu onChange={handleOnChangeMenu}/>
+                    <ActiveTab item={item} files={files}/>
+                </SafeAreaView>
+            );
+        }
+    }
+
+    function render() {
+        if (!isConnected) {
+            return <Text style={style.statusText}>{translation.notConnected}</Text>;
+        }
+        return (
+            <>
+                {renderLoading()}
+                {renderError()}
+                {renderPage()}
+            </>
+        );
+    }
+
+    return render();
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    padding: 10,
-  },
-  title: {
-    fontSize: 32,
-    fontFamily: "Bebas neue",
-    color: "#FFFFFF",
-  },
-});

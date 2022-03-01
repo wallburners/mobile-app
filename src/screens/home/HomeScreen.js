@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import {
   Button,
   FlatList,
@@ -8,16 +8,16 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import {useTranslation} from "../../context/LanguageContext";
+import { useTranslation } from "../../context/LanguageContext";
 import burnService from "../../services/BurnService";
 import storageService from "../../services/StorageService";
 import BurnItem from "./components/BurnItem/BurnItem";
 import Loader from "../../components/Loader/Loader";
-import {useIsFocused, useNavigation} from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import style from "./HomeScreenStyle";
 
 export default function HomeScreen() {
-  const {myBurns, noBurnYet} = useTranslation();
+  const { myBurns, noBurnYet } = useTranslation();
   const isFocused = useIsFocused();
   const navigation = useNavigation();
 
@@ -66,8 +66,8 @@ export default function HomeScreen() {
       return (
         <FlatList
           fadingEdgeLength={140}
-          contentContainerStyle={{flex: 1}}
-          style={{flex: 1}}
+          contentContainerStyle={{ flex: 1 }}
+          style={{ flex: 1 }}
           data={burns}
           keyExtractor={item => item.burnId}
           renderItem={data => <BurnItem data={data} />}
@@ -90,7 +90,8 @@ export default function HomeScreen() {
         <TouchableOpacity
           onPress={() => {
             navigation.navigate("QR");
-          }}>
+          }}
+        >
           <Image
             style={style.scannerButton}
             source={require("../../img/Group_105.png")}

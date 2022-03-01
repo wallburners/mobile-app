@@ -1,8 +1,9 @@
-import {Dimensions, StyleSheet} from "react-native";
+import { Dimensions, StyleSheet } from "react-native";
 
 const style = StyleSheet.create({
   imageContainer: {
     width: "100%",
+    height: Dimensions.get("screen").height / 2,
     textAlign: "center",
     resizeMode: "cover",
   },
