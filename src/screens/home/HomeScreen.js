@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import {
   Button,
   FlatList,
@@ -8,29 +8,21 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import {useTranslation} from "../../context/LanguageContext";
+import { useTranslation } from "../../context/LanguageContext";
 import burnService from "../../services/BurnService";
 import storageService from "../../services/StorageService";
 import BurnItem from "./components/BurnItem/BurnItem";
 import Loader from "../../components/Loader/Loader";
-import {useIsFocused, useNavigation} from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import style from "./HomeScreenStyle";
 
 export default function HomeScreen() {
-  const {myBurns, noBurnYet} = useTranslation();
+  const { myBurns, noBurnYet } = useTranslation();
   const isFocused = useIsFocused();
   const navigation = useNavigation();
 
   const [burns, setBurns] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  async function testBurnHost() {
-    await burnService.burnHost(
-      "Merci de signer cette chaine unique pour prouver que vous êtes bien le propriétaire de ce burn et valider le transfert px3R8qRDcWP4u6Hhj4f7/okUQ7GRZ1iYGT1QEqGbbFxbOxenfWNdg/syvbweMnvbv2zBx05oUwGe+r8hcWbMpE8wO5QHqe/9SGcuZj7CBNgDNc8OnVkaGwYx78ASm+Xh-0x72e88df8fde6cb966f15ce1786f5da0493c0aa9a828c97c5750237f80e1ed7e9428ae61eae6416db1a26b7dafb894f7f0ef24b6b8b3a924702a5fbb8225878ce1b",
-      "0x0000000000000000000000000000000000000000000000000000000100000001",
-    );
-    await load();
-  }
 
   useEffect(() => {
     if (isFocused) {
@@ -66,8 +58,8 @@ export default function HomeScreen() {
       return (
         <FlatList
           fadingEdgeLength={140}
-          contentContainerStyle={{flex: 1}}
-          style={{flex: 1}}
+          contentContainerStyle={{ flex: 1 }}
+          style={{ flex: 1 }}
           data={burns}
           keyExtractor={item => item.burnId}
           renderItem={data => <BurnItem data={data} />}
@@ -81,7 +73,6 @@ export default function HomeScreen() {
       <StatusBar barStyle="light-content" />
       <View style={style.listContainer}>
         <Text style={style.title}>{myBurns}</Text>
-        <Button title="BURNHOST" onPress={testBurnHost} />
         {renderLoading()}
         {renderList()}
         {renderEmpty()}
@@ -90,7 +81,8 @@ export default function HomeScreen() {
         <TouchableOpacity
           onPress={() => {
             navigation.navigate("QR");
-          }}>
+          }}
+        >
           <Image
             style={style.scannerButton}
             source={require("../../img/Group_105.png")}

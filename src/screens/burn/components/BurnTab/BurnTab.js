@@ -8,13 +8,15 @@ import {
   View,
 } from "react-native";
 import RenderHtml from "react-native-render-html";
-import React, {useState} from "react";
+import React, { useMemo, useState } from "react";
 import style from "./BurnTabStyle";
 import Avatar from "../../../../img/avatar_big.png";
+import { TYPES } from "../ExclusiveContentTab/ExclusiveContentTab";
 
-export default function BurnTab({item}) {
+export default function BurnTab({ item, files }) {
   const [showLightbox, setShowLightbox] = useState(false);
-  const imageUrl = item.burnInfo.editions[0].img;
+
+  const imageUrl = files[0].path;
 
   return (
     <>
@@ -24,11 +26,12 @@ export default function BurnTab({item}) {
       <ScrollView>
         <TouchableOpacity onPress={() => setShowLightbox(true)}>
           <ImageBackground
-            source={{uri: imageUrl}}
-            resizeMode="cover"
+            source={{ uri: imageUrl }}
+            resizeMode="contain"
             style={style.imageContainer}
-            blurRadius={10}>
-            <Image source={{uri: imageUrl}} style={style.image} />
+            blurRadius={10}
+          >
+            <Image source={{ uri: imageUrl }} style={style.image} />
           </ImageBackground>
         </TouchableOpacity>
         <View style={style.artistContainer}>
@@ -45,8 +48,8 @@ export default function BurnTab({item}) {
         <View style={style.description}>
           <RenderHtml
             contentWidth={200}
-            source={{html: item.burnInfo.description}}
-            tagsStyles={{body: {color: "#FFF"}}}
+            source={{ html: item.burnInfo.description }}
+            tagsStyles={{ body: { color: "#FFF" } }}
           />
         </View>
       </ScrollView>

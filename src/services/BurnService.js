@@ -1,4 +1,4 @@
-import {NativeModules} from "react-native";
+import { NativeModules, useState } from "react-native";
 import storageService from "./StorageService";
 import API from "../utils/API";
 import Routes from "../utils/Routes";
@@ -20,14 +20,14 @@ class BurnService {
     return response.data;
   }
 
-  async burnHost(signednonce, burnId) {
+  async burnHost(signednonce, burnId, deviceName) {
     try {
       const token = await new Promise(resolve => {
         NativeModules.KeyVault.getHostToken(resolve);
       });
       await new Promise(resolve => {
         NativeModules.KeyVault.generatePrivateKey(async (privRep, pubKey) => {
-          const burnContent = {burnId, privRep, pubKey};
+          const burnContent = { burnId, privRep, pubKey };
           const burnInfo = await this.getBurnInfo(burnId);
 
           await API.put(
@@ -35,11 +35,12 @@ class BurnService {
             {
               publickey: "0x04" + pubKey,
               signednonce: signednonce,
+              devicename: deviceName,
             },
-            {headers: {Authorization: `Bearer wbr=${token}`}},
+            { headers: { Authorization: `Bearer wbr=${token}` } },
           );
           //TODO remove the concat with burninfo and keep the minimum (be careful with the 2MB storage max.)
-          await storageService.addBurn({...burnContent, burnInfo});
+          await storageService.addBurn({ ...burnContent, burnInfo });
           resolve();
         });
       });

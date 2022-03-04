@@ -1,29 +1,33 @@
-import React, {useEffect, useState} from "react";
-import {Image, StyleSheet, View, Text} from "react-native";
-import {useRoute} from "@react-navigation/native";
-import {magnetometer} from "react-native-sensors";
+import React, { useEffect, useState } from "react";
+import { Image, StyleSheet, View, Text } from "react-native";
+import { useRoute } from "@react-navigation/native";
+import {
+  magnetometer,
+  setUpdateIntervalForType,
+  SensorTypes,
+} from "react-native-sensors";
 import GetLocation from "react-native-get-location";
-import {rhumbBearing, point} from "@turf/turf";
+import rhumbBearing from "@turf/rhumb-bearing";
+import { point } from "@turf/helpers";
+import CompassHeading from "react-native-compass-heading";
 
 export default function Compass({}) {
-  const {params} = useRoute();
+  const { params } = useRoute();
   const item = params.item;
   const [compassHeading, setCompassHeading] = useState(0);
   const [location, setLocation] = useState(null);
   const [distance, setDistance] = useState(0);
+  const [angle, setAngle] = useState(0);
+  let burnAngle = 0;
+  let bearing = 0;
   const k = 111.12;
-
-  const point1 = point([location.latitude, location.longitude]);
-  const point2 = point([item.burnInfo.lat, item.burnInfo.long]);
-  const Bearing = rhumbBearing(point1, point2);
-  console.log("BEARING " + Bearing);
-
-  const subscription = magnetometer.subscribe(({x, y, z, timestamp}) => {
-    let angle = (Math.atan2(x, y) * 180) / Math.PI + (360 % 360);
-    setCompassHeading(Math.round(angle));
-  });
+  const degree_update_rate = 3;
 
   useEffect(() => {
+    CompassHeading.start(degree_update_rate, degree => {
+      setCompassHeading(degree.heading - bearing);
+    });
+
     GetLocation.getCurrentPosition({
       enableHighAccuracy: true,
       timeout: 15000,
@@ -45,10 +49,17 @@ export default function Compass({}) {
         const z = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
         const d = k * z;
         setDistance(Math.round(d));
-        console.log("Distance : " + distance);
+        console.log("Distance : " + distance + "km");
+
+        const point1 = point([location.longitude, location.latitude]);
+        const point2 = point([item.burnInfo.long, item.burnInfo.lat]);
+        bearing = rhumbBearing(point1, point2);
+        burnAngle = angle - bearing;
+        //setCompassHeading(burnAngle);
+        console.log("BEARING " + bearing);
       })
       .catch(error => {
-        const {code, message} = error;
+        const { code, message } = error;
         console.warn(code, message);
       });
 
@@ -70,12 +81,12 @@ export default function Compass({}) {
       <Image
         style={[
           styles.image,
-          {transform: [{rotate: `${360 - compassHeading}deg`}]},
+          { transform: [{ rotate: `${360 - compassHeading}deg` }] },
         ]}
         resizeMode="contain"
         source={require("../../../../../../img/compass.png")}
       />
-      <Text style={{color: "red", alignSelf: "center"}}>
+      <Text style={{ fontFamily: "Bebas neue", alignSelf: "center" }}>
         DISTANCE{"\n"}
         {distance}km
       </Text>

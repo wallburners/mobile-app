@@ -1,11 +1,11 @@
-import {Image, TouchableHighlight, View} from "react-native";
-import React, {useState} from "react";
+import { Image, TouchableHighlight, View } from "react-native";
+import React, { useState } from "react";
 import FullWidthImage from "../../../../../../components/FullWithImage/FullWithImage";
 import WebView from "react-native-webview";
 import PlayButton from "../../../../../../img/playbutton.png";
 import style from "./VideoStyle";
 
-export default function Video({path, thumbUrl}) {
+export default function Video({ path, thumbUrl }) {
   const [showVideo, setShowVideo] = useState();
   const [size, setSize] = useState({});
 
@@ -13,6 +13,7 @@ export default function Video({path, thumbUrl}) {
     <>
       {showVideo ? (
         <WebView
+          mixedContentMode="always"
           originWhitelist={["*"]}
           allowUniversalAccessFromFileURLs={true}
           allowFileAccessFromFileURLs={true}

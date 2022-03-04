@@ -1,8 +1,8 @@
 module.exports = {
-  bracketSpacing: false,
-  jsxBracketSameLine: true,
+  printWidth: 80,
   singleQuote: false,
   semi: true,
-  trailingComma: 'all',
-  arrowParens: 'avoid',
+  tabWidth: 2,
+  trailingComma: "all",
+  arrowParens: "avoid",
 };

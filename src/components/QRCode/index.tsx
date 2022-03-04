@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   SafeAreaView,
   StyleSheet,
@@ -7,9 +7,15 @@ import {
 } from "react-native";
 import QRCodeScanner from "react-native-qrcode-scanner";
 import burnService from "../../services/BurnService";
+import DeviceInfo from "react-native-device-info";
 
-function QRCode({navigation}) {
+function QRCode({ navigation }) {
+  const [deviceName, setDeviceName] = useState(null);
   const dimension = useWindowDimensions();
+
+  DeviceInfo.getDeviceName().then(deviceName => {
+    setDeviceName(deviceName);
+  });
 
   const styles = StyleSheet.create({
     sectionContainer: {
@@ -30,7 +36,8 @@ function QRCode({navigation}) {
     const dataSplit = data.split("-", 3);
     const signednonce = dataSplit[0] + "-" + dataSplit[1];
     const burnId = dataSplit[2];
-    await burnService.burnHost(signednonce, burnId);
+    console.log(signednonce, burnId);
+    await burnService.burnHost(signednonce, burnId, deviceName);
     navigation.navigate("Home");
   };
 
@@ -42,7 +49,7 @@ function QRCode({navigation}) {
           vibrate={true}
           cameraStyle={styles.camera}
           showMarker={true}
-          markerStyle={{borderColor: "#FFFFFF"}}
+          markerStyle={{ borderColor: "#FFFFFF" }}
           reactivate={true}
           reactivateTimeout={3500}
         />
