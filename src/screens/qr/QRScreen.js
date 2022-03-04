@@ -1,8 +1,8 @@
 import React from "react";
-import {StatusBar, StyleSheet, View} from "react-native";
+import { StatusBar, StyleSheet, View } from "react-native";
 import QRCode from "../../components/QRCode";
 
-function qrScreen({navigation}) {
+export default function QRScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
@@ -24,5 +24,3 @@ const styles = StyleSheet.create({
     bottom: 180,
   },
 });
-
-export default qrScreen;

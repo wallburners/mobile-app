@@ -1,11 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Image, StyleSheet, View, Text, ImageBackground } from "react-native";
+import { Image, ImageBackground, StyleSheet, Text, View } from "react-native";
 import { useRoute } from "@react-navigation/native";
-import {
-  magnetometer,
-  setUpdateIntervalForType,
-  SensorTypes,
-} from "react-native-sensors";
 import GetLocation from "react-native-get-location";
 import rhumbBearing from "@turf/rhumb-bearing";
 import { point } from "@turf/helpers";
@@ -68,13 +63,13 @@ export default function Compass({}) {
     );
 
     /*
-    - récupérer la librairie sensors pour accéder au magnetometre du téléphone
-    - utiliser la librarie turfjs pour calculer l'angle entre la position du burn et la position actuelle du telephone en
-     fonction de l'orientation du magnetometre.
-    - répercuter l'angle dans la variable compassHeading et appliquer une transformation de rotate (cf. ci dessous) pour
-    faire pointer la flèche dans la bonne direction
-
-    * */
+        - récupérer la librairie sensors pour accéder au magnetometre du téléphone
+        - utiliser la librarie turfjs pour calculer l'angle entre la position du burn et la position actuelle du telephone en
+         fonction de l'orientation du magnetometre.
+        - répercuter l'angle dans la variable compassHeading et appliquer une transformation de rotate (cf. ci dessous) pour
+        faire pointer la flèche dans la bonne direction
+    
+        * */
   }, []);
   return (
     <View>

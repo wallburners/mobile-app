@@ -48,6 +48,7 @@ class BurnService {
       console.log("Can't call burnhost", error);
     }
   }
+
   async getCertificateFile(burnId, pubKey) {
     const dirName = this.getDirName(burnId);
     let decryptedFilePath = dirName.decrypted + "/" + CERT_FILE_NAME;

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { SafeAreaView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView, Text, View } from "react-native";
 import BurnTab from "./components/BurnTab/BurnTab";
 import TabMenu from "./components/TabMenu/TabMenu";
-import { useRoute } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import ExclusiveContentTab from "./components/ExclusiveContentTab/ExclusiveContentTab";
 import LocationTab from "./components/LocationTab/LocationTab";
 import burnService from "../../services/BurnService";
@@ -11,6 +11,9 @@ import { useNetInfo } from "@react-native-community/netinfo";
 import Loader from "./components/ExclusiveContentTab/components/Loader/Loader";
 import { useTranslation } from "../../context/LanguageContext";
 import style from "./BurnScreenStyle";
+import Button from "../../components/Button/Button";
+import navigationContainer from "@react-navigation/native/src/NavigationContainer";
+import storageService from "../../services/StorageService";
 
 const TabComponents = {
   0: BurnTab,
@@ -34,6 +37,11 @@ const STATES = {
     loading: false,
     error: true,
   },
+  MOVED: {
+    message: "Burn moved",
+    loading: false,
+    error: true,
+  },
   FINISHED: {
     message: "Finished",
     loading: true,
@@ -46,6 +54,7 @@ export default function BurnScreen() {
   const appState = useAppState();
   const { isConnected } = useNetInfo();
   const translation = useTranslation();
+  const navigation = useNavigation();
 
   const [activeTab, setActiveTab] = useState(0);
   const [pageState, setPageState] = useState(STATES.LOADING);
@@ -82,7 +91,16 @@ export default function BurnScreen() {
     try {
       burnContent = await burnService.burnContent(item.burnId, item.pubKey);
     } catch (error) {
-      await burnService.removeFiles(item.burnId);
+      if (error.response.status === 404) {
+        try {
+          await burnService.removeFiles(item.burnId);
+        } catch (error) {
+          console.error("Can't remove burn files", error);
+        }
+        await storageService.removeBurn(item.burnId);
+        return setPageState(STATES.MOVED);
+      }
+
       return setPageState(STATES.ERROR);
     }
     let _files = [];
@@ -104,6 +122,7 @@ export default function BurnScreen() {
       );
       _files.push(file);
     }
+
     setFiles(_files);
     setPageState(STATES.FINISHED);
   }
@@ -118,14 +137,34 @@ export default function BurnScreen() {
     }
   }
 
+  function renderMoved() {
+    if (pageState === STATES.MOVED) {
+      return (
+        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+          <View style={style.statusContainer}>
+            <Text style={style.statusText}>
+              {translation.exclusiveContentMoved}
+            </Text>
+            <Button
+              label={translation.backToHome}
+              onPress={() => navigation.goBack()}
+            />
+          </View>
+        </SafeAreaView>
+      );
+    }
+  }
+
   function renderError() {
     if (pageState === STATES.ERROR) {
       return (
-        <View style={style.statusContainer}>
-          <Text style={style.statusText}>
-            {translation.exclusiveContentError}
-          </Text>
-        </View>
+        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+          <View style={style.statusContainer}>
+            <Text style={style.statusText}>
+              {translation.exclusiveContentError}
+            </Text>
+          </View>
+        </SafeAreaView>
       );
     }
   }
@@ -153,6 +192,7 @@ export default function BurnScreen() {
       <>
         {renderLoading()}
         {renderError()}
+        {renderMoved()}
         {renderPage()}
       </>
     );

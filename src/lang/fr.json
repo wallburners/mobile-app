@@ -15,8 +15,10 @@
   },
   "noExclusiveContents": "Il n'y a pas de contenu exclusif disponible",
   "noBurnYet": "Vous n'avez pas de Burns pour le moment",
-  "notConnected" : "Attente de connexion internet ...",
-  "exclusiveContentError" : "Une erreur est survenue",
-  "loadError" : "Impossible de charger le contenu",
-  "refetch" : "Réessayer"
+  "notConnected": "Attente de connexion internet ...",
+  "exclusiveContentError": "Une erreur est survenue",
+  "exclusiveContentMoved": "Ce burn a été transféré sur un autre prériphérique",
+  "loadError": "Impossible de charger le contenu",
+  "refetch": "Réessayer",
+  "backToHome": "Retour à ma liste de burns"
 }

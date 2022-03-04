@@ -1,9 +1,13 @@
 import React from "react";
-import WebView from "react-native-webview";
-import { Share, TouchableOpacity } from "react-native";
+import { Share, View } from "react-native";
 import RNFS from "react-native-fs";
+import Button from "../../../../../../components/Button/Button";
+import { useTranslation } from "../../../../../../context/LanguageContext";
+import style from "./PdfStyle";
 
 export default function Pdf({ path }) {
+  const translation = useTranslation();
+
   async function handleDownloadPdf() {
     const certificateBase64 = await RNFS.readFile(path, "base64");
     return await Share.share({
@@ -12,20 +16,11 @@ export default function Pdf({ path }) {
   }
 
   return (
-    <TouchableOpacity style={{ marginBottom: 10 }} onPress={handleDownloadPdf}>
-      <WebView
-        originWhitelist={["*"]}
-        allowUniversalAccessFromFileURLs={true}
-        allowFileAccessFromFileURLs={true}
-        allowFileAccess={true}
-        containerStyle={{
-          height: 300,
-        }}
-        source={{
-          html: `<embed src="${path}" type="application/pdf" width="100%" />`,
-          baseUrl: "file://",
-        }}
+    <View style={style.buttonContainer}>
+      <Button
+        label={translation.downloadCertificate}
+        onPress={handleDownloadPdf}
       />
-    </TouchableOpacity>
+    </View>
   );
 }

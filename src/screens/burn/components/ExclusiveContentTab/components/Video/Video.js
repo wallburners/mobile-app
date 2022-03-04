@@ -8,19 +8,19 @@ import style from "./VideoStyle";
 export default function Video({ path, thumbUrl }) {
   const [showVideo, setShowVideo] = useState();
   const [size, setSize] = useState({});
-  console.log(path);
+
   return (
     <>
       {showVideo ? (
         <WebView
           mixedContentMode="always"
           originWhitelist={["*"]}
+          allowsFullscreenVideo={true}
           allowUniversalAccessFromFileURLs={true}
           allowFileAccessFromFileURLs={true}
-          allowFileAccess={true}
           source={{
             html: `<video style="width : 100%" controls ><source src="${path}" type="video/mp4"/></video>`,
-            baseUrl: "file://",
+            baseUrl: "/",
           }}
           onError={e => console.log(e)}
           style={size}

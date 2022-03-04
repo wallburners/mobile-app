@@ -5,7 +5,7 @@ import React, { useEffect } from "react";
 import Orientation from "react-native-orientation-locker";
 import LogoWallburners from "./components/LogoWallburners";
 import burnScreen from "./screens/burn/BurnScreen";
-import qrScreen from "./screens/qr/qrScreen";
+import qrScreen from "./screens/qr/QRScreen";
 import homeScreen from "./screens/home/HomeScreen";
 import storageService from "./services/StorageService";
 import useAppState from "./hooks/useAppState";
