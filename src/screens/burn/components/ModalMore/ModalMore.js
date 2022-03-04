@@ -22,7 +22,7 @@ export default function ModalMore({ item }) {
   const { manageBurn, downloadCertificate } = useTranslation();
 
   async function handleOnPressManageBurn() {
-    await Linking.openURL("https://int.wallburners.art/");
+    await Linking.openURL("https://pp.wallburners.art/");
   }
 
   async function handleOnPressDownloadCertificate() {

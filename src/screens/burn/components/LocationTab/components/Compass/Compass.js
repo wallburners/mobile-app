@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Image, StyleSheet, View, Text } from "react-native";
+import { Image, StyleSheet, View, Text, ImageBackground } from "react-native";
 import { useRoute } from "@react-navigation/native";
 import {
   magnetometer,
@@ -78,18 +78,27 @@ export default function Compass({}) {
   }, []);
   return (
     <View>
-      <Image
-        style={[
-          styles.image,
-          { transform: [{ rotate: `${360 - compassHeading}deg` }] },
-        ]}
-        resizeMode="contain"
-        source={require("../../../../../../img/compass.png")}
-      />
-      <Text style={{ fontFamily: "Bebas neue", alignSelf: "center" }}>
-        DISTANCE{"\n"}
-        {distance}km
-      </Text>
+      <ImageBackground
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+        source={require("../../../../../../img/Ellipse.png")}
+      >
+        <Image
+          style={[
+            styles.image,
+            { transform: [{ rotate: `${360 - compassHeading}deg` }] },
+          ]}
+          resizeMode="contain"
+          source={require("../../../../../../img/compass.png")}
+        />
+        <Text style={{ fontFamily: "Bebas neue", alignSelf: "center" }}>
+          DISTANCE{"\n"}
+          {distance}km
+        </Text>
+      </ImageBackground>
     </View>
   );
 }
