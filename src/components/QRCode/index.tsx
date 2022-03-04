@@ -36,7 +36,7 @@ function QRCode({ navigation }) {
     const dataSplit = data.split("-", 3);
     const signednonce = dataSplit[0] + "-" + dataSplit[1];
     const burnId = dataSplit[2];
-    console.log(signednonce, burnId);
+
     await burnService.burnHost(signednonce, burnId, deviceName);
     navigation.navigate("Home");
   };

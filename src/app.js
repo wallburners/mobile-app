@@ -25,7 +25,6 @@ export default function app({ navigation }) {
     if (appState !== "active") {
       (async function () {
         try {
-          console.log("Deleting all decrypted assets");
           let storedBurns = await storageService.getBurns();
           if (storedBurns?.length) {
             for (let i = 0; i < storedBurns.length; i++) {

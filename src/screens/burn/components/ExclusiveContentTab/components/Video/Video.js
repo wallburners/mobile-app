@@ -22,7 +22,6 @@ export default function Video({ path, thumbUrl }) {
             html: `<video style="width : 100%" controls ><source src="${path}" type="video/mp4"/></video>`,
             baseUrl: "/",
           }}
-          onError={e => console.log(e)}
           style={size}
         />
       ) : (
