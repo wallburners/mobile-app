@@ -22,7 +22,7 @@ export default function ModalMore({ item }) {
   const { manageBurn, downloadCertificate } = useTranslation();
 
   async function handleOnPressManageBurn() {
-    await Linking.openURL("https://pp.wallburners.art/");
+    await Linking.openURL("https://wallburners.art/");
   }
 
   async function handleOnPressDownloadCertificate() {
@@ -54,6 +54,7 @@ export default function ModalMore({ item }) {
               </TouchableOpacity>
               <View style={style.innerContainer}>
                 <View style={style.buttonContainer}>
+                  {/* manage my burn out in purpose to push the app on store
                   <TouchableOpacity
                     onPress={handleOnPressManageBurn}
                     style={style.button}
@@ -61,6 +62,7 @@ export default function ModalMore({ item }) {
                     <Text style={style.text}>{manageBurn}</Text>
                     <Image style={style.icon} source={Manage} />
                   </TouchableOpacity>
+                  */}
                   <TouchableOpacity
                     onPress={handleOnPressDownloadCertificate}
                     style={style.button}

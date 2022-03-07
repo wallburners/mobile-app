@@ -37,7 +37,7 @@ export default function Compass({}) {
         const y = location.latitude - item.burnInfo.lat;
         const z = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
         const d = k * z;
-        setDistance(Math.round(d));
+        setDistance(Math.round(d * 100) / 100);
         console.log("Distance : " + distance + "km");
 
         const point1 = point([location.longitude, location.latitude]);
@@ -73,6 +73,7 @@ export default function Compass({}) {
           justifyContent: "center",
           alignItems: "center",
         }}
+        resizeMode="contain"
         source={require("../../../../../../img/Ellipse.png")}
       >
         <Image
@@ -83,10 +84,8 @@ export default function Compass({}) {
           resizeMode="contain"
           source={require("../../../../../../img/compass.png")}
         />
-        <Text style={{ fontFamily: "Bebas neue", alignSelf: "center" }}>
-          DISTANCE{"\n"}
-          {distance}km
-        </Text>
+        <Text style={styles.text}>DISTANCE</Text>
+        <Text style={styles.text}>{distance} km</Text>
       </ImageBackground>
     </View>
   );
@@ -95,6 +94,10 @@ export default function Compass({}) {
 const styles = StyleSheet.create({
   image: {
     width: 100,
+    alignSelf: "center",
+  },
+  text: {
+    fontFamily: "Bebas neue",
     alignSelf: "center",
   },
 });

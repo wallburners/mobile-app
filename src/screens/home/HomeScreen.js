@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import {
   FlatList,
   Image,
@@ -7,17 +7,19 @@ import {
   Text,
   TouchableOpacity,
   View,
+  Button,
 } from "react-native";
-import {useTranslation} from "../../context/LanguageContext";
+import { useTranslation } from "../../context/LanguageContext";
 import storageService from "../../services/StorageService";
 import BurnItem from "./components/BurnItem/BurnItem";
 import Loader from "../../components/Loader/Loader";
-import {useIsFocused, useNavigation} from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import style from "./HomeScreenStyle";
 import burnService from "../../services/BurnService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function HomeScreen() {
-  const {myBurns, noBurnYet} = useTranslation();
+  const { myBurns, noBurnYet } = useTranslation();
   const isFocused = useIsFocused();
   const navigation = useNavigation();
   const [burns, setBurns] = useState([]);
@@ -33,12 +35,12 @@ export default function HomeScreen() {
     let burnsFromStorage = await storageService.getBurns();
     burnsFromStorage.map(async item => {
       try {
-        await burnService.removeFiles(item.burnId)
+        await burnService.removeFiles(item.burnId);
       } catch (error) {
-        console.error("can't remove files", error)
+        console.error("can't remove files", error);
       }
     });
-    load()
+    load();
   }
 
   async function load() {
@@ -50,16 +52,16 @@ export default function HomeScreen() {
 
   function renderLoading() {
     if (loading) {
-      return <Loader size="large"/>;
+      return <Loader size="large" />;
     }
   }
 
   function renderEmpty() {
     if (!loading && !burns.length) {
       return (
-          <View style={style.errorContainer}>
-            <Text style={style.errorText}>{noBurnYet}</Text>
-          </View>
+        <View style={style.errorContainer}>
+          <Text style={style.errorText}>{noBurnYet}</Text>
+        </View>
       );
     }
   }
@@ -67,42 +69,42 @@ export default function HomeScreen() {
   function renderList() {
     if (!loading && burns.length) {
       return (
-          <FlatList
-              refreshControl={
-                <RefreshControl refreshing={loading} onRefresh={onRefresh}/>
-              }
-              fadingEdgeLength={140}
-              contentContainerStyle={{flex: 1}}
-              style={{flex: 1}}
-              data={burns}
-              keyExtractor={item => item.burnId}
-              renderItem={data => <BurnItem data={data}/>}
-          />
+        <FlatList
+          refreshControl={
+            <RefreshControl refreshing={loading} onRefresh={onRefresh} />
+          }
+          fadingEdgeLength={140}
+          contentContainerStyle={{ flex: 1 }}
+          style={{ flex: 1 }}
+          data={burns}
+          keyExtractor={item => item.burnId}
+          renderItem={data => <BurnItem data={data} />}
+        />
       );
     }
   }
 
   return (
-      <View style={style.container}>
-        <StatusBar barStyle="light-content"/>
-        <View style={style.listContainer}>
-          <Text style={style.title}>{myBurns}</Text>
-          {renderLoading()}
-          {renderList()}
-          {renderEmpty()}
-        </View>
-        <View style={style.scannerButtonContainer}>
-          <TouchableOpacity
-              onPress={() => {
-                navigation.navigate("QR");
-              }}
-          >
-            <Image
-                style={style.scannerButton}
-                source={require("../../img/Group_105.png")}
-            />
-          </TouchableOpacity>
-        </View>
+    <View style={style.container}>
+      <StatusBar barStyle="light-content" />
+      <View style={style.listContainer}>
+        <Text style={style.title}>{myBurns}</Text>
+        {renderLoading()}
+        {renderList()}
+        {renderEmpty()}
       </View>
+      <View style={style.scannerButtonContainer}>
+        <TouchableOpacity
+          onPress={() => {
+            navigation.navigate("QR");
+          }}
+        >
+          <Image
+            style={style.scannerButton}
+            source={require("../../img/Group_105.png")}
+          />
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 }
