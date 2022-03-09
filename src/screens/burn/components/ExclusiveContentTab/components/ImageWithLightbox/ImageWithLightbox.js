@@ -7,15 +7,15 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
-import React, {useState} from "react";
+import React, { useState } from "react";
 import LightBox from "../../../../../../components/Lightbox/Lightbox";
 import style from "./ImageWithLightboxStyle";
-import {useTranslation} from "../../../../../../context/LanguageContext";
+import { useTranslation } from "../../../../../../context/LanguageContext";
 import FullWidthImage from "../../../../../../components/FullWithImage/FullWithImage";
 
-export default function ImageWithLightbox({path, forceReload}) {
+export default function ImageWithLightbox({ path, forceReload }) {
   const dimension = useWindowDimensions();
-  const {loadError, refetch} = useTranslation();
+  const { loadError, refetch } = useTranslation();
   const [showLightbox, setShowLightbox] = useState(false);
   const [error, setError] = useState(false);
 

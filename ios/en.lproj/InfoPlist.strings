@@ -1,0 +1,10 @@
+/* 
+  InfoPlist.strings
+  Wallburners
+
+  Created by Pierre Griffon on 09/03/2022.
+  
+*/
+NSCameraUsageDescription = "The camera is used to read QR codes to access your Burns.";
+NSLocationWhenInUseUsageDescription = "Your location is used to provide direction and distance to any Burn hosted in this device.";
+
