@@ -8,7 +8,8 @@ import style from "./VideoStyle";
 export default function Video({ path, thumbUrl }) {
   const [showVideo, setShowVideo] = useState();
   const [size, setSize] = useState({});
-  console.log(path);
+  const newPath = path.substr(1, 100000);
+  console.log(newPath);
 
   return (
     <>
@@ -20,8 +21,7 @@ export default function Video({ path, thumbUrl }) {
           allowUniversalAccessFromFileURLs={true}
           allowFileAccessFromFileURLs={true}
           source={{
-            html: `<video style="width : 100%" controls ><source src="${path}" type="video/mp4"/></video>`,
-            baseUrl: "/",
+            uri: path,
           }}
           style={size}
         />
