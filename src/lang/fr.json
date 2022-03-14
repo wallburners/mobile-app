@@ -14,7 +14,7 @@
     "decrypt": "Déchiffrement du contenu exclusif"
   },
   "noExclusiveContents": "Il n'y a pas de contenu exclusif disponible",
-  "noBurnYet": "Vous n'avez pas de Burns pour le moment",
+  "noBurnYet": "Aucune illustation à afficher",
   "notConnected": "Attente de connexion internet ...",
   "exclusiveContentError": "Une erreur est survenue",
   "exclusiveContentMoved": "Ce burn a été transféré sur un autre prériphérique",

@@ -93,11 +93,12 @@ export default function Compass({}) {
 
 const styles = StyleSheet.create({
   image: {
-    width: 100,
+    width: 50,
     alignSelf: "center",
   },
   text: {
     fontFamily: "Bebas neue",
     alignSelf: "center",
+    bottom: 10,
   },
 });

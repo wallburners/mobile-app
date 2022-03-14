@@ -14,9 +14,9 @@
     "decrypt": "Decrypting exclusive contents"
   },
   "noExclusiveContents": "There is no exclusive content available",
-  "noBurnYet": "You don't have any Burns yet",
-  "notConnected" : "You must be online to see exclusive content",
-  "exclusiveContentError" : "An error occured while fetching exclusive content",
-  "loadError" : "Can't load exclusive content",
-  "refetch" : "Try again"
+  "noBurnYet": "No artwork to display",
+  "notConnected": "You must be online to see exclusive content",
+  "exclusiveContentError": "An error occured while fetching exclusive content",
+  "loadError": "Can't load exclusive content",
+  "refetch": "Try again"
 }
