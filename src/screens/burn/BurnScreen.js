@@ -14,6 +14,7 @@ import style from "./BurnScreenStyle";
 import Button from "../../components/Button/Button";
 import navigationContainer from "@react-navigation/native/src/NavigationContainer";
 import storageService from "../../services/StorageService";
+import UnlockingLoader from "./components/ExclusiveContentTab/components/UnlockingLoader/UnlockingLoader";
 
 const TabComponents = {
   0: BurnTab,
@@ -29,6 +30,11 @@ const STATES = {
   },
   LOADING: {
     message: "Loading",
+    loading: true,
+    error: false,
+  },
+  UNLOCKING: {
+    message: "Unlocking",
     loading: true,
     error: false,
   },
@@ -124,7 +130,7 @@ export default function BurnScreen() {
     }
 
     setFiles(_files);
-    setPageState(STATES.FINISHED);
+    setPageState(STATES.UNLOCKING);
   }
 
   function renderLoading() {
@@ -133,6 +139,27 @@ export default function BurnScreen() {
         <View style={style.loadingContainer}>
           <Loader />
         </View>
+      );
+    }
+  }
+
+  function renderUnlocking() {
+    if (pageState === STATES.UNLOCKING) {
+      return (
+        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+          <View style={style.loadingContainer}>
+            <UnlockingLoader
+              onEnd={() => {
+                setPageState(STATES.FINISHED);
+              }}
+            />
+          </View>
+          <View style={style.titleContainer}>
+            <Text style={style.title}>{item.burnInfo.name}</Text>
+          </View>
+          <TabMenu onChange={handleOnChangeMenu} />
+          <ActiveTab item={item} files={files} />
+        </SafeAreaView>
       );
     }
   }
@@ -176,7 +203,6 @@ export default function BurnScreen() {
           <View style={style.titleContainer}>
             <Text style={style.title}>{item.burnInfo.name}</Text>
           </View>
-
           <TabMenu onChange={handleOnChangeMenu} />
           <ActiveTab item={item} files={files} />
         </SafeAreaView>
@@ -193,6 +219,7 @@ export default function BurnScreen() {
         {renderLoading()}
         {renderError()}
         {renderMoved()}
+        {renderUnlocking()}
         {renderPage()}
       </>
     );
