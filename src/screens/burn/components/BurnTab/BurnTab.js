@@ -31,9 +31,7 @@ export default function BurnTab({ item, files }) {
           style={[style.imageContainer, { padding: BORDER_PADDING / 2 }]}
           onPress={() => setShowLightbox(true)}
         >
-          <View style={style.shadow}>
-            <FullWidthImage url={imageUrl} horizontalPadding={BORDER_PADDING} />
-          </View>
+          <FullWidthImage url={imageUrl} horizontalPadding={BORDER_PADDING} />
         </TouchableOpacity>
         <View style={style.artistContainer}>
           <Image source={Avatar} style={style.avatarImage} />
