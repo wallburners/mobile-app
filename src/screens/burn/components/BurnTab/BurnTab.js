@@ -12,6 +12,9 @@ import React, { useMemo, useState } from "react";
 import style from "./BurnTabStyle";
 import Avatar from "../../../../img/avatar_big.png";
 import { TYPES } from "../ExclusiveContentTab/ExclusiveContentTab";
+import FullWidthImage from "../../../../components/FullWithImage/FullWithImage";
+
+const BORDER_PADDING = 30;
 
 export default function BurnTab({ item, files }) {
   const [showLightbox, setShowLightbox] = useState(false);
@@ -24,15 +27,13 @@ export default function BurnTab({ item, files }) {
         <Lightbox url={imageUrl} onClose={() => setShowLightbox(false)} />
       )}
       <ScrollView>
-        <TouchableOpacity onPress={() => setShowLightbox(true)}>
-          <ImageBackground
-            source={{ uri: imageUrl }}
-            resizeMode="contain"
-            style={style.imageContainer}
-            blurRadius={10}
-          >
-            <Image source={{ uri: imageUrl }} style={style.image} />
-          </ImageBackground>
+        <TouchableOpacity
+          style={[style.imageContainer, { padding: BORDER_PADDING / 2 }]}
+          onPress={() => setShowLightbox(true)}
+        >
+          <View style={style.shadow}>
+            <FullWidthImage url={imageUrl} horizontalPadding={BORDER_PADDING} />
+          </View>
         </TouchableOpacity>
         <View style={style.artistContainer}>
           <Image source={Avatar} style={style.avatarImage} />

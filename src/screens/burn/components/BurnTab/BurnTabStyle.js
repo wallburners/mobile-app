@@ -1,18 +1,22 @@
-import { Dimensions, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 
 const style = StyleSheet.create({
   imageContainer: {
-    width: "100%",
-    height: Dimensions.get("screen").height / 2,
-    textAlign: "center",
-    resizeMode: "cover",
+    backgroundColor: "#FFF",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
-  image: {
-    width: "100%",
-    height: Dimensions.get("screen").height / 2,
-    marginVertical: 10,
-    resizeMode: "contain",
-    alignSelf: "center",
+  shadow: {
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+    shadowColor: "black",
+    shadowRadius: 4,
+    shadowOffset: 5,
+    shadowOpacity: 0.5,
+    elevation: 8,
   },
   description: {
     marginHorizontal: 10,
@@ -20,7 +24,7 @@ const style = StyleSheet.create({
   artistContainer: {
     display: "flex",
     flexDirection: "row",
-    marginTop: 40,
+    marginTop: 30,
     marginBottom: 10,
     marginHorizontal: 10,
   },
