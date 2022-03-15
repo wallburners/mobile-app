@@ -1,10 +1,16 @@
-import {Image, ImageBackground, useWindowDimensions, View} from "react-native";
-import React, {useEffect, useState} from "react";
+import {
+  Image,
+  ImageBackground,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import React, { useEffect, useState } from "react";
 
 export default function FullWidthImage({
   url,
   onSize = () => {},
   onError = () => {},
+  horizontalPadding = 0,
   children,
 }) {
   const [size, setSize] = useState({
@@ -15,9 +21,12 @@ export default function FullWidthImage({
 
   useEffect(() => {
     Image.getSize(url, (width, height) => {
-      const scaleFactor = width / dimension.width;
+      const scaleFactor = width / (dimension.width - horizontalPadding);
       const imageHeight = height / scaleFactor;
-      setSize({width: dimension.width, height: imageHeight});
+      setSize({
+        width: dimension.width - horizontalPadding,
+        height: imageHeight,
+      });
     });
   }, []);
 
@@ -28,18 +37,18 @@ export default function FullWidthImage({
   }, [size]);
 
   return (
-    <View style={{marginBottom: 10}}>
-      <ImageBackground
-        style={{
-          ...size,
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-        source={{uri: url}}
-        onError={onError}>
-        {children}
-      </ImageBackground>
-    </View>
+    <ImageBackground
+      style={{
+        ...size,
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        flexWrap: "wrap",
+      }}
+      source={{ uri: url }}
+      onError={onError}
+    >
+      {children}
+    </ImageBackground>
   );
 }
