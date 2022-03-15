@@ -25,14 +25,7 @@ export default function BurnTab({ item, files }) {
       )}
       <ScrollView>
         <TouchableOpacity onPress={() => setShowLightbox(true)}>
-          <ImageBackground
-            source={{ uri: imageUrl }}
-            resizeMode="contain"
-            style={style.imageContainer}
-            blurRadius={10}
-          >
-            <Image source={{ uri: imageUrl }} style={style.image} />
-          </ImageBackground>
+          <Image source={{ uri: imageUrl }} style={style.image} />
         </TouchableOpacity>
         <View style={style.artistContainer}>
           <Image source={Avatar} style={style.avatarImage} />

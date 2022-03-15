@@ -3,16 +3,18 @@ import { Dimensions, StyleSheet } from "react-native";
 const style = StyleSheet.create({
   imageContainer: {
     width: "100%",
-    height: Dimensions.get("screen").height / 2,
+    height: Dimensions.get("screen").height / 1.84,
     textAlign: "center",
     resizeMode: "cover",
   },
   image: {
     width: "100%",
     height: Dimensions.get("screen").height / 2,
-    marginVertical: 10,
     resizeMode: "contain",
     alignSelf: "center",
+    borderColor: "white",
+    borderWidth: 30,
+    paddingVertical: 245,
   },
   description: {
     marginHorizontal: 10,
