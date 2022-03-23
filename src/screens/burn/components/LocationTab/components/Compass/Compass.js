@@ -38,24 +38,17 @@ export default function Compass({}) {
         const z = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
         const d = k * z;
         setDistance(Math.round(d * 100) / 100);
-        console.log("Distance : " + distance + "km");
 
         const point1 = point([location.longitude, location.latitude]);
         const point2 = point([item.burnInfo.long, item.burnInfo.lat]);
         bearing = rhumbBearing(point1, point2);
         burnAngle = angle - bearing;
         //setCompassHeading(burnAngle);
-        console.log("BEARING " + bearing);
       })
       .catch(error => {
         const { code, message } = error;
         console.warn(code, message);
       });
-
-    console.log(
-      "BURN LAT : " + item.burnInfo.lat + " BURN LONG : " + item.burnInfo.long,
-    );
-
     /*
             - récupérer la librairie sensors pour accéder au magnetometre du téléphone
             - utiliser la librarie turfjs pour calculer l'angle entre la position du burn et la position actuelle du telephone en
@@ -100,5 +93,6 @@ const styles = StyleSheet.create({
     fontFamily: "Bebas neue",
     alignSelf: "center",
     bottom: 10,
+    fontSize: 18,
   },
 });

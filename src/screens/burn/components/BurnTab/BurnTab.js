@@ -6,15 +6,34 @@ import {
   Text,
   TouchableOpacity,
   View,
+  Button,
+  Linking,
 } from "react-native";
 import RenderHtml from "react-native-render-html";
-import React, { useMemo, useState } from "react";
+import React, { useState, useCallback } from "react";
 import style from "./BurnTabStyle";
 import Avatar from "../../../../img/avatar_big.png";
-import { TYPES } from "../ExclusiveContentTab/ExclusiveContentTab";
 import FullWidthImage from "../../../../components/FullWithImage/FullWithImage";
 
 const BORDER_PADDING = 30;
+const supportedURL = "https://google.com";
+
+const OpenURLButton = ({ url, children }) => {
+  const handlePress = useCallback(async () => {
+    // Checking if the link is supported for links with custom URL scheme.
+    const supported = await Linking.canOpenURL(url);
+
+    if (supported) {
+      // Opening the link with some app, if the URL scheme is "http" the web link should be opened
+      // by some browser in the mobile
+      await Linking.openURL(url);
+    } else {
+      Alert.alert(`Don't know how to open this URL: ${url}`);
+    }
+  }, [url]);
+
+  return <Button title={children} onPress={handlePress} />;
+};
 
 export default function BurnTab({ item, files }) {
   const [showLightbox, setShowLightbox] = useState(false);
@@ -27,16 +46,12 @@ export default function BurnTab({ item, files }) {
         <Lightbox url={imageUrl} onClose={() => setShowLightbox(false)} />
       )}
       <ScrollView>
-<<<<<<< HEAD
-        <TouchableOpacity onPress={() => setShowLightbox(true)}>
-          <Image source={{ uri: imageUrl }} style={style.image} />
-=======
+        <OpenURLButton url={supportedURL}>Open Supported URL</OpenURLButton>
         <TouchableOpacity
           style={[style.imageContainer, { padding: BORDER_PADDING / 2 }]}
           onPress={() => setShowLightbox(true)}
         >
           <FullWidthImage url={imageUrl} horizontalPadding={BORDER_PADDING} />
->>>>>>> 9c144eeb5accb5ad1ad9a16596345f15fa0ca9a1
         </TouchableOpacity>
         <View style={style.artistContainer}>
           <Image source={Avatar} style={style.avatarImage} />

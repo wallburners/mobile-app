@@ -7,7 +7,6 @@ import {
   Text,
   TouchableOpacity,
   View,
-  Button,
 } from "react-native";
 import { useTranslation } from "../../context/LanguageContext";
 import storageService from "../../services/StorageService";

@@ -8,8 +8,6 @@ import style from "./VideoStyle";
 export default function Video({ path, thumbUrl }) {
   const [showVideo, setShowVideo] = useState();
   const [size, setSize] = useState({});
-  const newPath = path.substr(1, 100000);
-  console.log(newPath);
 
   return (
     <>
