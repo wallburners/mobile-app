@@ -96,6 +96,7 @@ export default function BurnScreen() {
 
     try {
       burnContent = await burnService.burnContent(item.burnId, item.pubKey);
+      console.log(item.burnId);
     } catch (error) {
       if (error.response.status === 404) {
         try {

@@ -39,6 +39,7 @@ export default function BurnTab({ item, files }) {
   const [showLightbox, setShowLightbox] = useState(false);
 
   const imageUrl = files[0].path;
+  console.log(item.burnInfo.img);
 
   return (
     <>
@@ -54,7 +55,10 @@ export default function BurnTab({ item, files }) {
           <FullWidthImage url={imageUrl} horizontalPadding={BORDER_PADDING} />
         </TouchableOpacity>
         <View style={style.artistContainer}>
-          <Image source={Avatar} style={style.avatarImage} />
+          <Image
+            source={{ uri: item.burnInfo.img }}
+            style={style.avatarImage}
+          />
           <View style={style.artistInformationContainer}>
             <Text style={style.artistInformationText}>
               {item.burnInfo.artists[0].name}

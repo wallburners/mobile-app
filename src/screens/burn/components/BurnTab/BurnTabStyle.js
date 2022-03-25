@@ -30,6 +30,7 @@ const style = StyleSheet.create({
   avatarImage: {
     width: 32,
     height: 32,
+    borderRadius: 20,
   },
 });
 export default style;
