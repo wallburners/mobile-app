@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { FlatList, View } from "react-native";
 import style from "./ExclusiveContentTabStyle";
 import ImageWithLightbox from "./components/ImageWithLightbox/ImageWithLightbox";
@@ -13,6 +13,9 @@ export const TYPES = {
 };
 
 export default function ExclusiveContentTab({ files }) {
+  const [take, setTake] = useState(5);
+  //decalrer variable pagination avec int = 5 pour afficher 5 premier elmt du tableau onReachEnd(passer de 5 a 10 incrementer de 5 a chaque fois) param pour file without index
+  //return files.filter.split(0, take)((obj, index) => index > 0);   }, [files,take]);
   const filesWithoutFirstIndex = useMemo(() => {
     return files.filter((obj, index) => index > 0);
   }, [files]);
@@ -23,6 +26,7 @@ export default function ExclusiveContentTab({ files }) {
         <FlatList
           data={filesWithoutFirstIndex}
           renderItem={data => renderFileByType(data.item)}
+          //onEndReached={setTake(take + 5)}
         />
       );
     }

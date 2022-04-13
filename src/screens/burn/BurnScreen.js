@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { SafeAreaView, Text, View } from "react-native";
+import { SafeAreaView, Text, View, Modal } from "react-native";
 import BurnTab from "./components/BurnTab/BurnTab";
 import TabMenu from "./components/TabMenu/TabMenu";
 import { useNavigation, useRoute } from "@react-navigation/native";
@@ -65,6 +65,7 @@ export default function BurnScreen() {
   const [activeTab, setActiveTab] = useState(0);
   const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
+  const [modalVisible, setModalVisible] = useState(false);
   const item = params.item;
 
   function handleOnChangeMenu(selectedTab) {
@@ -95,8 +96,20 @@ export default function BurnScreen() {
     }
 
     try {
-      burnContent = await burnService.burnContent(item.burnId, item.pubKey);
-      console.log(item.burnId);
+      const acces = await burnService.burnContent(item.burnId, item.pubKey);
+      console.log(acces);
+      if (acces.exclusivecontents[0].status != "accessible") {
+        navigation.navigate("Home");
+        return (
+          <View>
+            <Text style={{ color: "white", fontSize: 50 }}>Hello world</Text>
+          </View>
+        );
+      } else {
+        burnContent = await burnService.burnContent(item.burnId, item.pubKey);
+      }
+      console.log(burnContent.exclusivecontents[0].status);
+      //status accesible if(status pas accesible => home page message erreur retry)
     } catch (error) {
       if (error.response.status === 404) {
         try {

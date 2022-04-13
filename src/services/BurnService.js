@@ -25,6 +25,7 @@ class BurnService {
       const token = await new Promise(resolve => {
         NativeModules.KeyVault.getHostToken(resolve);
       });
+      console.log("le token : " + token + "  " + signednonce);
       await new Promise(resolve => {
         NativeModules.KeyVault.generatePrivateKey(async (privRep, pubKey) => {
           const burnContent = { burnId, privRep, pubKey };
@@ -97,7 +98,9 @@ class BurnService {
   }
 
   async burnContent(burnId, pubKey) {
+    //Pas utiliser si pas accesible
     const burnContent = await API.get(Routes.burnContent(burnId, pubKey));
+    console.log(burnContent);
     return burnContent.data;
   }
 
@@ -158,7 +161,7 @@ class BurnService {
     } catch (error) {
       console.log("Can't write decrypted file", error);
     }
-
+    console.log(fileObject);
     return fileObject;
   }
 
