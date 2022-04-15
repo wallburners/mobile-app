@@ -16,8 +16,8 @@ export default function ExclusiveContentTab({ files }) {
   //decalrer variable pagination avec int = 5 pour afficher 5 premier elmt du tableau onReachEnd(passer de 5 a 10 incrementer de 5 a chaque fois) param pour file without index
   //return files.filter.split(0, take)((obj, index) => index > 0);   }, [files,take]);
   const filesWithoutFirstIndex = useMemo(() => {
-    return files.filter.slice(0, take)((obj, index) => index > 0);
-  }, [files, take]);
+    return files.filter((obj, index) => index > 0);
+  }, [files]);
 
   function renderFiles() {
     if (filesWithoutFirstIndex.length) {
