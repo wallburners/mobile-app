@@ -16,6 +16,7 @@
   "noExclusiveContents": "Il n'y a pas de contenu exclusif disponible",
   "noBurnYet": "Aucune illustation à afficher",
   "notConnected": "Attente de connexion internet ...",
+  "noAccessToBurn": "Pas d'accès pour le moment, veuillez réessayer dans 5 secondes",
   "exclusiveContentError": "Une erreur est survenue",
   "exclusiveContentMoved": "Ce burn a été transféré sur un autre périphérique",
   "loadError": "Impossible de charger le contenu",

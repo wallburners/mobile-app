@@ -3,7 +3,6 @@ import { FlatList, View } from "react-native";
 import style from "./ExclusiveContentTabStyle";
 import ImageWithLightbox from "./components/ImageWithLightbox/ImageWithLightbox";
 import Video from "./components/Video/Video";
-import WebView from "react-native-webview";
 import Pdf from "./components/Pdf/Pdf";
 
 export const TYPES = {
@@ -17,8 +16,8 @@ export default function ExclusiveContentTab({ files }) {
   //decalrer variable pagination avec int = 5 pour afficher 5 premier elmt du tableau onReachEnd(passer de 5 a 10 incrementer de 5 a chaque fois) param pour file without index
   //return files.filter.split(0, take)((obj, index) => index > 0);   }, [files,take]);
   const filesWithoutFirstIndex = useMemo(() => {
-    return files.filter((obj, index) => index > 0);
-  }, [files]);
+    return files.filter.slice(0, take)((obj, index) => index > 0);
+  }, [files, take]);
 
   function renderFiles() {
     if (filesWithoutFirstIndex.length) {

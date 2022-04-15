@@ -16,7 +16,9 @@
   "noExclusiveContents": "There is no exclusive content available",
   "noBurnYet": "No artwork to display",
   "notConnected": "You must be online to see exclusive content",
+  "noAccessToBurn": "Can't access to burn yet, please try again in 5 seconds",
   "exclusiveContentError": "An error occured while fetching exclusive content",
+  "exclusiveContentMoved": "This burn has been transfered on another device",
   "loadError": "Can't load exclusive content",
   "refetch": "Try again"
 }

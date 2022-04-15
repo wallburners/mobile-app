@@ -23,6 +23,7 @@ const style = StyleSheet.create({
     zIndex: 2,
   },
   statusText: {
+    textAlign: "center",
     fontFamily: "Bebas neue",
     color: "#FFF",
     fontSize: 22,

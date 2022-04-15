@@ -53,6 +53,11 @@ const STATES = {
     loading: true,
     error: false,
   },
+  NOACCESS: {
+    message: "No access to burn",
+    loading: false,
+    error: false,
+  },
 };
 
 export default function BurnScreen() {
@@ -99,12 +104,7 @@ export default function BurnScreen() {
       const acces = await burnService.burnContent(item.burnId, item.pubKey);
       console.log(acces);
       if (acces.exclusivecontents[0].status != "accessible") {
-        navigation.navigate("Home");
-        return (
-          <View>
-            <Text style={{ color: "white", fontSize: 50 }}>Hello world</Text>
-          </View>
-        );
+        setPageState(STATES.NOACCESS);
       } else {
         burnContent = await burnService.burnContent(item.burnId, item.pubKey);
       }
@@ -224,6 +224,21 @@ export default function BurnScreen() {
     }
   }
 
+  function renderNoAccess() {
+    if (pageState === STATES.NOACCESS) {
+      return (
+        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+          <View style={style.statusContainer}>
+            <Text style={style.statusText}>{translation.noAccessToBurn}</Text>
+            <Button
+              label={translation.backToHome}
+              onPress={() => navigation.goBack()}
+            />
+          </View>
+        </SafeAreaView>
+      );
+    }
+  }
   function render() {
     if (!isConnected) {
       return <Text style={style.statusText}>{translation.notConnected}</Text>;
@@ -235,6 +250,7 @@ export default function BurnScreen() {
         {renderMoved()}
         {renderUnlocking()}
         {renderPage()}
+        {renderNoAccess()}
       </>
     );
   }
