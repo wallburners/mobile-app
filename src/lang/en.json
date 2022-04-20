@@ -7,7 +7,7 @@
   "downloadCertificate": "Download my certificate",
   "scanAgain": "Scan another code",
   "myBurns": "My burns",
-  "emptyMsg": "No burn for the moment",
+  "emptyMsg": "You don't have any burns",
   "loadingState": {
     "fetching": "Fetching exclusive content",
     "download": "Downloading encrypted exclusive contents",

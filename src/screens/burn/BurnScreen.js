@@ -103,13 +103,13 @@ export default function BurnScreen() {
     try {
       const acces = await burnService.burnContent(item.burnId, item.pubKey);
       console.log(acces);
+      //Test to avoid fetching files without accessible status
       if (acces.exclusivecontents[0].status != "accessible") {
         setPageState(STATES.NOACCESS);
       } else {
         burnContent = await burnService.burnContent(item.burnId, item.pubKey);
       }
       console.log(burnContent.exclusivecontents[0].status);
-      //status accesible if(status pas accesible => home page message erreur retry)
     } catch (error) {
       if (error.response.status === 404) {
         try {
@@ -149,6 +149,7 @@ export default function BurnScreen() {
 
   function renderLoading() {
     if (pageState === STATES.LOADING) {
+      console.log(item);
       return (
         <View style={style.loadingContainer}>
           <Loader />
