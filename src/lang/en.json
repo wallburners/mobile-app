@@ -4,22 +4,22 @@
   "exclusiveContent": "EXCLUSIVE CONTENT",
   "artworkLocation": "ARTWORK LOCATION",
   "manageBurn": "Manage my burn",
-  "downloadCertificate": "Download my certificate",
+  "downloadCertificate": "Download authenticity certificate",
   "scanAgain": "Scan another code",
   "myBurns": "My burns",
-  "emptyMsg": "You don't have any burns",
+  "emptyMsg": "No artwork to display",
   "loadingState": {
-    "fetching": "Fetching exclusive content",
-    "download": "Downloading encrypted exclusive contents",
-    "decrypt": "Decrypting exclusive contents"
+    "fetching": "Validating data access",
+    "download": "Downloading encrypted data",
+    "decrypt": "Decrypting"
   },
-  "noExclusiveContents": "There is no exclusive content available",
+  "noExclusiveContents": "No content to display",
   "noBurnYet": "No artwork to display",
-  "notConnected": "You must be online to see exclusive content",
-  "noAccessToBurn": "Can't access to burn yet, please try again in 5 seconds",
-  "exclusiveContentError": "An error occured while fetching exclusive content",
-  "exclusiveContentMoved": "This burn has been transfered on another device",
-  "loadError": "Can't load exclusive content",
+  "notConnected": "Waiting for internet access ...",
+  "noAccessToBurn": "Can't access burn, please try again in 5 seconds",
+  "exclusiveContentError": "Error while fetching data",
+  "exclusiveContentMoved": "This burn has been transferred to another device",
+  "loadError": "Can't load content",
   "refetch": "Try again",
-  "backToHome": "Back to the list of burns"
+  "backToHome": "Back home"
 }
