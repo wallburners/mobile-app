@@ -70,7 +70,6 @@ export default function BurnScreen() {
   const [activeTab, setActiveTab] = useState(0);
   const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
-  const [modalVisible, setModalVisible] = useState(false);
   const item = params.item;
 
   function handleOnChangeMenu(selectedTab) {
@@ -102,7 +101,6 @@ export default function BurnScreen() {
 
     try {
       const acces = await burnService.burnContent(item.burnId, item.pubKey);
-      console.log(acces);
       //Test to avoid fetching files without accessible status
       if (acces.exclusivecontents[0].status != "accessible") {
         setPageState(STATES.NOACCESS);

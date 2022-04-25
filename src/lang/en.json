@@ -20,5 +20,6 @@
   "exclusiveContentError": "An error occured while fetching exclusive content",
   "exclusiveContentMoved": "This burn has been transfered on another device",
   "loadError": "Can't load exclusive content",
-  "refetch": "Try again"
+  "refetch": "Try again",
+  "backToHome": "Back to burns list"
 }
