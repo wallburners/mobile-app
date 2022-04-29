@@ -1,4 +1,5 @@
 import {StyleSheet} from "react-native";
+import { theme } from '../../../../../../theme.js';
 
 const style = StyleSheet.create({
   errorContainer: {
@@ -8,20 +9,20 @@ const style = StyleSheet.create({
     marginVertical: 40,
   },
   errorText: {
-    color: "#FFF",
+    color: theme.fontColor,
     fontSize: 16,
     fontFamily: "Bebas Neue",
     textAlign: "center",
   },
   errorButton: {
-    borderColor: "#FFF",
+    borderColor: theme.fontColor,
     borderStyle: "solid",
     borderWidth: 1,
     paddingVertical: 5,
     marginTop: 5,
   },
   errorButtonText: {
-    color: "#FFF",
+    color: theme.fontColor,
     fontFamily: "Bebas Neue",
     textAlign: "center",
   },

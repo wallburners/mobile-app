@@ -1,4 +1,5 @@
 import {StyleSheet} from "react-native";
+import { theme } from "../../../../theme.js";
 
 const style = StyleSheet.create({
   modalContainer: {
@@ -8,7 +9,7 @@ const style = StyleSheet.create({
     backgroundColor: "rgba(0,0,0,0.7)",
   },
   moreText: {
-    color: "#FFF",
+    color: theme.fontColor,
     fontSize: 32,
   },
   closeContainer: {
@@ -28,7 +29,7 @@ const style = StyleSheet.create({
     justifyContent: "space-between",
   },
   text: {
-    color: "#FFF",
+    color: theme.fontColor,
     fontSize: 18,
   },
   icon: {

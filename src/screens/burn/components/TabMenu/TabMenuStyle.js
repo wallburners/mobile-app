@@ -1,4 +1,5 @@
 import {StyleSheet} from "react-native";
+import { theme } from '../../../../theme.js';
 
 const style = StyleSheet.create({
   container: {
@@ -7,15 +8,15 @@ const style = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-around",
     padding: 10,
-    backgroundColor: "#121212",
+    backgroundColor: theme.backgroundColor,
   },
   text: {
     fontFamily: "Bebas neue",
-    color: "#FFF",
+    color: theme.fontColor,
     fontSize: 18,
   },
   selected: {
-    color: "#FF8A00",
+    color: theme.selectedTabColor,
     textDecorationLine: "underline",
   },
 });

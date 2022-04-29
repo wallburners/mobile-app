@@ -12,8 +12,9 @@ import React, { useState, useCallback } from "react";
 import style from "./BurnTabStyle";
 import Avatar from "../../../../img/avatar_big.png";
 import FullWidthImage from "../../../../components/FullWithImage/FullWithImage";
+import { theme } from '../../../../theme.js';
 
-const BORDER_PADDING = 30;
+const BORDER_PADDING = theme.mainImageBorder ? 30 : 0;
 const supportedURL = "https://google.com";
 
 export default function BurnTab({ item, files }) {
@@ -52,7 +53,7 @@ export default function BurnTab({ item, files }) {
           <RenderHtml
             contentWidth={200}
             source={{ html: item.burnInfo.description }}
-            tagsStyles={{ body: { color: "#FFF" } }}
+            tagsStyles={{ body: { color: theme.fontColor } }}
           />
         </View>
       </ScrollView>

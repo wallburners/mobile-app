@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { theme } from '../../../../theme.js';
 
 const style = StyleSheet.create({
   imageContainer: {
@@ -21,11 +22,11 @@ const style = StyleSheet.create({
     marginLeft: 10,
   },
   artistInformationText: {
-    color: "#FFF",
+    color: theme.fontColor,
     fontWeight: "bold",
   },
   artistRarenessText: {
-    color: "#FFF",
+    color: theme.fontColor,
   },
   avatarImage: {
     width: 32,
