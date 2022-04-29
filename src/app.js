@@ -11,6 +11,7 @@ import storageService from "./services/StorageService";
 import useAppState from "./hooks/useAppState";
 import burnService from "./services/BurnService";
 import ModalMore from "./screens/burn/components/ModalMore/ModalMore";
+import { theme } from "./theme";
 
 const Stack = createNativeStackNavigator();
 
@@ -40,15 +41,15 @@ export default function app({ navigation }) {
 
   const commonOptions = {
     headerBackTitleVisible: false,
-    headerTintColor: "#FFFFFF",
+    headerTintColor: theme.fontColor,
     headerStyle: {
-      backgroundColor: "#121212",
+      backgroundColor: theme.backgroundColor,
     },
     headerTitle: () => <LogoWallburners />,
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: "#121212" }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: theme.backgroundColor }}>
       <NavigationContainer>
         <Stack.Navigator
           initialRouteName="Home"

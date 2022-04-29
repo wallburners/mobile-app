@@ -1,14 +1,15 @@
 import { StyleSheet } from "react-native";
+import { theme } from "../../theme";
 
 const style = StyleSheet.create({
   button: {
-    borderColor: "#FFF",
+    borderColor: theme.fontColor,
     borderStyle: "solid",
     borderWidth: 1,
     padding: 15,
   },
   text: {
-    color: "#FFF",
+    color: theme.fontColor,
     fontFamily: "Bebas Neue",
     textAlign: "center",
   },

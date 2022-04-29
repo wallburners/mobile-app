@@ -15,6 +15,7 @@ import Button from "../../components/Button/Button";
 import navigationContainer from "@react-navigation/native/src/NavigationContainer";
 import storageService from "../../services/StorageService";
 import UnlockingLoader from "./components/ExclusiveContentTab/components/UnlockingLoader/UnlockingLoader";
+import { theme } from "../../theme";
 
 const TabComponents = {
   0: BurnTab,
@@ -163,7 +164,7 @@ export default function BurnScreen() {
   function renderUnlocking() {
     if (pageState === STATES.UNLOCKING) {
       return (
-        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.loadingContainer}>
             <UnlockingLoader
               onEnd={() => {
@@ -184,7 +185,7 @@ export default function BurnScreen() {
   function renderMoved() {
     if (pageState === STATES.MOVED) {
       return (
-        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.statusContainer}>
             <Text style={style.statusText}>
               {translation.exclusiveContentMoved}
@@ -202,7 +203,7 @@ export default function BurnScreen() {
   function renderError() {
     if (pageState === STATES.ERROR) {
       return (
-        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.statusContainer}>
             <Text style={style.statusText}>
               {translation.exclusiveContentError}
@@ -216,7 +217,7 @@ export default function BurnScreen() {
   function renderPage() {
     if (pageState === STATES.FINISHED) {
       return (
-        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.titleContainer}>
             <Text style={style.title}>{item.burnInfo.name}</Text>
           </View>
@@ -230,7 +231,7 @@ export default function BurnScreen() {
   function renderNoAccess() {
     if (pageState === STATES.NOACCESS) {
       return (
-        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.statusContainer}>
             <Text style={style.statusText}>{translation.noAccessToBurn}</Text>
             <Button
