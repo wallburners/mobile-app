@@ -20,6 +20,16 @@ class BurnService {
     return response.data;
   }
 
+  async migrateIfNeeded(burnId) {
+    const oldDirName = `${RNFS.CachesDirectoryPath}R/${burnId}`;
+    const dirName = `${RNFS.CachesDirectoryPath}/${burnId}`;
+    const old = await RNFS.exists(oldDirName);
+    if (old) {
+      console.log(`File migration: ${oldDirName} -> ${dirName}`);
+      await RNFS.moveFile(oldDirName, dirName);
+    }
+  }
+
   async burnHost(signednonce, burnId, deviceName) {
     try {
       const token = await new Promise(resolve => {

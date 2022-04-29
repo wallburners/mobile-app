@@ -89,12 +89,16 @@ export default function BurnScreen() {
   }, [isConnected, appState]);
 
   useEffect(() => {
-    return () => burnService.removeDecryptedFiles(item.burnId);
+    async function mayMigrate() {
+      await burnService.migrateIfNeeded(item.burnId);
+    }
+    mayMigrate();
   }, []);
 
   async function load({ force } = { force: false }) {
     let burnContent;
     setPageState(STATES.LOADING);
+
 
     if (force) {
       await burnService.removeFiles(item.burnId);
