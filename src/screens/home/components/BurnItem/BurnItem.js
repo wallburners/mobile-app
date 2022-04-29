@@ -11,7 +11,7 @@ export default function BurnItem({ data }) {
   }, [data]);
 
   function handleOnPressBurn() {
-    return navigation.navigate("Burn", data);
+    return navigation.navigate("Burn", data.item);
   }
 
   return (

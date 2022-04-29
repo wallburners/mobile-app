@@ -61,7 +61,7 @@ const STATES = {
 };
 
 export default function BurnScreen() {
-  const { params } = useRoute();
+  const { params: item } = useRoute();
   const appState = useAppState();
   const { isConnected } = useNetInfo();
   const translation = useTranslation();
@@ -71,7 +71,6 @@ export default function BurnScreen() {
   const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
-  const item = params.item;
 
   function handleOnChangeMenu(selectedTab) {
     setActiveTab(selectedTab.id);
@@ -153,7 +152,6 @@ export default function BurnScreen() {
 
   function renderLoading() {
     if (pageState === STATES.LOADING) {
-      console.log(item);
       return (
         <View style={style.loadingContainer}>
           <Loader />
