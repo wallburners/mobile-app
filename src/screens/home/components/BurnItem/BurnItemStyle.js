@@ -1,4 +1,5 @@
 import {StyleSheet} from "react-native";
+import { theme } from "../../../../theme";
 
 const style = StyleSheet.create({
   container: {
@@ -17,12 +18,12 @@ const style = StyleSheet.create({
     flexWrap: "wrap",
   },
   title: {
-    color: "#FFF",
+    color: theme.fontColor,
     fontFamily: "Bebas neue",
     fontSize: 20,
   },
   name: {
-    color: "#FFF",
+    color: theme.fontColor,
     fontSize: 14,
   },
 });

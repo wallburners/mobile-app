@@ -1,9 +1,10 @@
 import {StyleSheet} from "react-native";
+import { theme } from "../../theme";
 
 const style = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#121212",
+    backgroundColor: theme.backgroundColor,
     padding: 10,
   },
   listContainer: {
@@ -15,7 +16,7 @@ const style = StyleSheet.create({
     justifyContent: "center",
   },
   errorText: {
-    color: "#FFF",
+    color: theme.fontColor,
   },
   scannerButtonContainer: {
     alignItems: "center",
@@ -27,7 +28,7 @@ const style = StyleSheet.create({
     height: 100,
   },
   title: {
-    color: "#FF8A00",
+    color: theme.selectedTabColor,
     fontFamily: "Bebas neue",
     fontSize: 20,
   },
