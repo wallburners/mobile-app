@@ -20,7 +20,6 @@ export default function BurnTab({ item, files }) {
   const [showLightbox, setShowLightbox] = useState(false);
 
   const imageUrl = files[0].path;
-  console.log(item.burnInfo.img);
 
   return (
     <>

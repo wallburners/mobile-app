@@ -107,7 +107,6 @@ export default function BurnScreen() {
       } else {
         burnContent = await burnService.burnContent(item.burnId, item.pubKey);
       }
-      console.log(burnContent.exclusivecontents[0].status);
     } catch (error) {
       if (error.response.status === 404) {
         try {
@@ -147,7 +146,6 @@ export default function BurnScreen() {
 
   function renderLoading() {
     if (pageState === STATES.LOADING) {
-      console.log(item);
       return (
         <View style={style.loadingContainer}>
           <Loader />

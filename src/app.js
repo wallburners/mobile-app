@@ -7,10 +7,12 @@ import LogoWallburners from "./components/LogoWallburners";
 import burnScreen from "./screens/burn/BurnScreen";
 import qrScreen from "./screens/qr/QRScreen";
 import homeScreen from "./screens/home/HomeScreen";
+import deeplinkScreen from "./screens/home/deeplinkScreen/DeeplinkScreen";
 import storageService from "./services/StorageService";
 import useAppState from "./hooks/useAppState";
 import burnService from "./services/BurnService";
 import ModalMore from "./screens/burn/components/ModalMore/ModalMore";
+import linking from "./components/Linking/linking";
 
 const Stack = createNativeStackNavigator();
 
@@ -49,7 +51,7 @@ export default function app({ navigation }) {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "#121212" }}>
-      <NavigationContainer>
+      <NavigationContainer linking={linking}>
         <Stack.Navigator
           initialRouteName="Home"
           screenOptions={{ headerShown: true }}
@@ -57,6 +59,11 @@ export default function app({ navigation }) {
           <Stack.Screen
             name="Home"
             component={homeScreen}
+            options={commonOptions}
+          />
+          <Stack.Screen
+            name="Deeplink"
+            component={deeplinkScreen}
             options={commonOptions}
           />
           <Stack.Screen

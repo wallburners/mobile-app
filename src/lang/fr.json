@@ -4,22 +4,22 @@
   "exclusiveContent": "CONTENU EXCLUSIF",
   "artworkLocation": "EMPLACEMENT DE L'OEUVRE",
   "manageBurn": "Gérer mon burn",
-  "downloadCertificate": "Télécharger mon certificat",
+  "downloadCertificate": "Voir le certificat d'authenticité",
   "scanAgain": "Scanner un autre code",
   "myBurns": "Mes burns",
-  "emptyMsg": "Aucun burn pour le moment",
+  "emptyMsg": "Aucune oeuvre à afficher",
   "loadingState": {
-    "fetching": "Récupération du contenu exclusif",
-    "download": "Téléchargement du contenu exclusif",
-    "decrypt": "Déchiffrement du contenu exclusif"
+    "fetching": "Vérification des droits",
+    "download": "Téléchargement du contenu chiffré",
+    "decrypt": "Déchiffrement"
   },
-  "noExclusiveContents": "Il n'y a pas de contenu exclusif disponible",
-  "noBurnYet": "Aucune illustation à afficher",
+  "noExclusiveContents": "Il n'y a pas de contenu à afficher",
+  "noBurnYet": "Aucune oeuvre à afficher",
   "notConnected": "Attente de connexion internet ...",
   "noAccessToBurn": "Pas d'accès pour le moment, veuillez réessayer dans 5 secondes",
   "exclusiveContentError": "Une erreur est survenue",
-  "exclusiveContentMoved": "Ce burn a été transféré sur un autre périphérique",
+  "exclusiveContentMoved": "Ce burn a été transféré sur un autre device",
   "loadError": "Impossible de charger le contenu",
   "refetch": "Réessayer",
-  "backToHome": "Retour à ma liste de burns"
+  "backToHome": "Retour à l'accueil"
 }

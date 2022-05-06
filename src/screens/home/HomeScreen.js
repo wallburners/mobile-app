@@ -17,7 +17,7 @@ import style from "./HomeScreenStyle";
 import burnService from "../../services/BurnService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-export default function HomeScreen() {
+export default function HomeScreen({ route }) {
   const { myBurns, noBurnYet } = useTranslation();
   const isFocused = useIsFocused();
   const navigation = useNavigation();
