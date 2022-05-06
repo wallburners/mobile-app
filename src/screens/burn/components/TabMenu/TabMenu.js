@@ -32,7 +32,7 @@ export default function TabMenu({onChange}) {
   return (
     <View style={style.container}>
       {MENU.map(element => (
-        <TouchableOpacity onPress={() => setSelected(element)}>
+        <TouchableOpacity onPress={() => setSelected(element)} key={element.id}>
           <Text
             style={[style.text, selected.id === element.id && style.selected]}>
             {element.label}

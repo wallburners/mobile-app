@@ -1,6 +1,7 @@
 import React from "react";
 import { StatusBar, StyleSheet, View } from "react-native";
 import QRCode from "../../components/QRCode";
+import { theme } from "../../theme";
 
 export default function QRScreen({ navigation }) {
   return (
@@ -18,7 +19,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#121212",
+    backgroundColor: theme.backgroundColor,
   },
   test: {
     bottom: 180,

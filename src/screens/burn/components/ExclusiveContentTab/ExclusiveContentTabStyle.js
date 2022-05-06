@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { theme } from '../../../../theme.js';
 
 const style = StyleSheet.create({
   container: {
@@ -20,7 +21,7 @@ const style = StyleSheet.create({
   },
   statusText: {
     fontFamily: "Bebas neue",
-    color: "#FFF",
+    color: theme.fontColor,
     fontSize: 22,
     marginBottom: 10,
   },

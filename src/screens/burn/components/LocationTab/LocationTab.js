@@ -40,7 +40,7 @@ export default function LocationTab({item}) {
             latitude: item.burnInfo.lat,
             longitude: item.burnInfo.long,
           }}
-          image={require("../../../../img/Subtract.png")} //PARIS-SUNDAY.png
+          image={require("../../../../img/you-are-here.png")} //PARIS-SUNDAY.png
         />
       </MapView>
       <View

@@ -15,6 +15,7 @@ import Button from "../../components/Button/Button";
 import navigationContainer from "@react-navigation/native/src/NavigationContainer";
 import storageService from "../../services/StorageService";
 import UnlockingLoader from "./components/ExclusiveContentTab/components/UnlockingLoader/UnlockingLoader";
+import { theme } from "../../theme";
 
 const TabComponents = {
   0: BurnTab,
@@ -61,7 +62,7 @@ const STATES = {
 };
 
 export default function BurnScreen() {
-  const { params } = useRoute();
+  const { params: item } = useRoute();
   const appState = useAppState();
   const { isConnected } = useNetInfo();
   const translation = useTranslation();
@@ -70,7 +71,11 @@ export default function BurnScreen() {
   const [activeTab, setActiveTab] = useState(0);
   const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
+<<<<<<< HEAD
   const item = params.item;
+=======
+  const [modalVisible, setModalVisible] = useState(false);
+>>>>>>> 0aeeb987e69cf8b925fc2d99a52b206e52bb60b3
 
   function handleOnChangeMenu(selectedTab) {
     setActiveTab(selectedTab.id);
@@ -88,12 +93,16 @@ export default function BurnScreen() {
   }, [isConnected, appState]);
 
   useEffect(() => {
-    return () => burnService.removeDecryptedFiles(item.burnId);
+    async function mayMigrate() {
+      await burnService.migrateIfNeeded(item.burnId);
+    }
+    mayMigrate();
   }, []);
 
   async function load({ force } = { force: false }) {
     let burnContent;
     setPageState(STATES.LOADING);
+
 
     if (force) {
       await burnService.removeFiles(item.burnId);
@@ -157,7 +166,7 @@ export default function BurnScreen() {
   function renderUnlocking() {
     if (pageState === STATES.UNLOCKING) {
       return (
-        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.loadingContainer}>
             <UnlockingLoader
               onEnd={() => {
@@ -178,7 +187,7 @@ export default function BurnScreen() {
   function renderMoved() {
     if (pageState === STATES.MOVED) {
       return (
-        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.statusContainer}>
             <Text style={style.statusText}>
               {translation.exclusiveContentMoved}
@@ -196,7 +205,7 @@ export default function BurnScreen() {
   function renderError() {
     if (pageState === STATES.ERROR) {
       return (
-        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.statusContainer}>
             <Text style={style.statusText}>
               {translation.exclusiveContentError}
@@ -210,7 +219,7 @@ export default function BurnScreen() {
   function renderPage() {
     if (pageState === STATES.FINISHED) {
       return (
-        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.titleContainer}>
             <Text style={style.title}>{item.burnInfo.name}</Text>
           </View>
@@ -224,7 +233,7 @@ export default function BurnScreen() {
   function renderNoAccess() {
     if (pageState === STATES.NOACCESS) {
       return (
-        <SafeAreaView style={{ backgroundColor: "#121212", flex: 1 }}>
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.statusContainer}>
             <Text style={style.statusText}>{translation.noAccessToBurn}</Text>
             <Button

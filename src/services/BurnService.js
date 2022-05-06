@@ -8,7 +8,7 @@ const CERT_FILE_NAME = "1-01_authent.pdf";
 
 class BurnService {
   getDirName(burnId) {
-    const dirName = `${RNFS.CachesDirectoryPath}R/${burnId}`;
+    const dirName = `${RNFS.CachesDirectoryPath}/${burnId}`;
     return {
       crypted: dirName,
       decrypted: dirName + "/decrypted",
@@ -18,6 +18,16 @@ class BurnService {
   async getBurnInfo(burnId) {
     let response = await API.get(Routes.burn(burnId));
     return response.data;
+  }
+
+  async migrateIfNeeded(burnId) {
+    const oldDirName = `${RNFS.CachesDirectoryPath}R/${burnId}`;
+    const dirName = `${RNFS.CachesDirectoryPath}/${burnId}`;
+    const old = await RNFS.exists(oldDirName);
+    if (old) {
+      console.log(`File migration: ${oldDirName} -> ${dirName}`);
+      await RNFS.moveFile(oldDirName, dirName);
+    }
   }
 
   async burnHost(signednonce, burnId, deviceName) {
@@ -30,18 +40,31 @@ class BurnService {
         NativeModules.KeyVault.generatePrivateKey(async (privRep, pubKey) => {
           const burnContent = { burnId, privRep, pubKey };
           const burnInfo = await this.getBurnInfo(burnId);
+	  console.log(burnInfo);
 
-          await API.put(
-            Routes.burnHost(burnId),
-            {
-              publickey: "0x04" + pubKey,
-              signednonce: signednonce,
-              devicename: deviceName,
-            },
-            { headers: { Authorization: `Bearer wbr=${token}` } },
-          );
+          try {
+            const r = await API.put(
+              Routes.burnHost(burnId),
+              {
+                publickey: "0x04" + pubKey,
+                signednonce: signednonce,
+                devicename: deviceName,
+              },
+              { headers: { Authorization: `Bearer wbr=${token}` } },
+            );
+	    console.log(r.status);
+	    console.log(r.data);
+	  } catch (err) {
+            console.log(err);
+            console.log(err.response.data);
+          }
           //TODO remove the concat with burninfo and keep the minimum (be careful with the 2MB storage max.)
-          await storageService.addBurn({ ...burnContent, burnInfo });
+          try {
+            await storageService.addBurn({ ...burnContent, burnInfo });
+	  } catch (err) {
+	    console.log(`Problem adding burn: ${err.stack}`);
+	  }
+          console.log(`BurnInfo stored for ${burnId}.`);
           resolve();
         });
       });
@@ -175,7 +198,8 @@ class BurnService {
   }
 
   async remove(dirName) {
-    let exists = RNFS.exists(dirName);
+    let exists = await RNFS.exists(dirName);
+    console.log(`Removing ${dirName}: ${JSON.stringify(exists)}`);
     if (exists) {
       await RNFS.unlink(dirName);
     }
