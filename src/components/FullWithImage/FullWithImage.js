@@ -20,14 +20,18 @@ export default function FullWidthImage({
   const dimension = useWindowDimensions();
 
   useEffect(() => {
+    let subscribed = true;
     Image.getSize(url, (width, height) => {
       const scaleFactor = width / (dimension.width - horizontalPadding);
       const imageHeight = height / scaleFactor;
-      setSize({
-        width: dimension.width - horizontalPadding,
-        height: imageHeight,
-      });
+      if (subscribed) {
+        setSize({
+          width: dimension.width - horizontalPadding,
+          height: imageHeight,
+        });
+      }
     });
+    return () => ( subscribed = false );
   }, []);
 
   useEffect(() => {
