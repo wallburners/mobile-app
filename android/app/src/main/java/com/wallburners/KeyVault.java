@@ -4,6 +4,8 @@ import android.os.Build;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
+import android.util.Base64InputStream;
+import android.util.Base64OutputStream;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -16,6 +18,12 @@ import com.facebook.react.bridge.ReactMethod;
 
 import java.io.IOException;
 import java.io.StringWriter;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.math.BigInteger;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
@@ -40,6 +48,7 @@ import java.util.Arrays;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
+import javax.crypto.CipherInputStream;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.KeyAgreement;
 import javax.crypto.KeyGenerator;
@@ -232,8 +241,19 @@ public class KeyVault extends ReactContextBaseJavaModule {
     }
 
     @ReactMethod
-    public void decipher(String encryptedB64, String pubRep, String privRep,
-                         String ivHex, Callback cb) throws Exception {
+    public void decipherOnDisk(String encryptedFileName,
+                               String pubRep, String privRep, String ivHex,
+                               String decryptedFileName,
+                               Callback cb) throws Exception {
+      final InputStream eis = new FileInputStream(encryptedFileName);
+      final OutputStream cos = new FileOutputStream(decryptedFileName);
+      decipher(eis, pubRep, privRep, ivHex, cos);
+      cb.invoke();
+    }
+
+    private void decipher(InputStream encryptedStream,
+                          String pubRep, String privRep, String ivHex,
+                          OutputStream clearStream) throws Exception {
         Log.d(TAG, "Decrypting: " + pubRep + "/" + privRep + "/" + ivHex);
         final String[] priv = privRep.split("-");
         final String keyEntry = priv[0];
@@ -267,13 +287,17 @@ public class KeyVault extends ReactContextBaseJavaModule {
         byte[] sharedSecret = ka.generateSecret();
         Log.d(TAG, "Shared secret is : " + formatHex(sharedSecret));
         byte[] iv = parseHex(ivHex);
-        byte[] encrypted = Base64.decode(encryptedB64, Base64.DEFAULT);
         Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
         SecretKey secret = new SecretKeySpec(sharedSecret, 0, sharedSecret.length, "AES");
         cipher.init(Cipher.DECRYPT_MODE, secret, new IvParameterSpec(iv));
-        byte[] decrypted = cipher.doFinal(encrypted);
-        String res = Base64.encodeToString(decrypted, Base64.NO_WRAP);
-        Log.d(TAG, "Decrypted: " + res.substring(0, 100));
-        cb.invoke(res);
+        final CipherInputStream cis = new CipherInputStream(encryptedStream, cipher);
+        byte[] buf = new byte[8192];
+        int length;
+        while ((length = cis.read(buf)) > 0) {
+            clearStream.write(buf, 0, length);
+        }
+        cis.close();
+        clearStream.flush();
+        clearStream.close();
     }
 }

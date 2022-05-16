@@ -40,7 +40,6 @@ class BurnService {
         NativeModules.KeyVault.generatePrivateKey(async (privRep, pubKey) => {
           const burnContent = { burnId, privRep, pubKey };
           const burnInfo = await this.getBurnInfo(burnId);
-	  console.log(burnInfo);
 
           try {
             const r = await API.put(
@@ -52,18 +51,18 @@ class BurnService {
               },
               { headers: { Authorization: `Bearer wbr=${token}` } },
             );
-	    console.log(r.status);
-	    console.log(r.data);
-	  } catch (err) {
+            console.log(r.status);
+            console.log(r.data);
+          } catch (err) {
             console.log(err);
             console.log(err.response.data);
           }
           //TODO remove the concat with burninfo and keep the minimum (be careful with the 2MB storage max.)
           try {
             await storageService.addBurn({ ...burnContent, burnInfo });
-	  } catch (err) {
-	    console.log(`Problem adding burn: ${err.stack}`);
-	  }
+          } catch (err) {
+            console.log(`Problem adding burn: ${err.stack}`);
+          }
           console.log(`BurnInfo stored for ${burnId}.`);
           resolve();
         });
@@ -71,53 +70,6 @@ class BurnService {
     } catch (error) {
       console.log("Can't call burnhost", error);
     }
-  }
-
-  async getCertificateFile(burnId, pubKey) {
-    const dirName = this.getDirName(burnId);
-    let decryptedFilePath = dirName.decrypted + "/" + CERT_FILE_NAME;
-    let exists = await RNFS.exists(decryptedFilePath);
-    if (exists) {
-      return {
-        path: decryptedFilePath,
-      };
-    }
-    let burnContent = await this.burnContent(burnId, pubKey);
-    for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
-      const [fileName] = burnContent.exclusivecontents[i].url
-        .split("/")
-        .slice(-1);
-      if (fileName === CERT_FILE_NAME) {
-        await this.downloadFile(burnId, burnContent.exclusivecontents[i]);
-      }
-    }
-
-    let iv = burnContent.iv.slice(2);
-    let wbPubKey = burnContent.wbpubkey.slice(4);
-    let encryptedFileBase64 = await RNFS.readFile(
-      `${dirName.crypted}/${CERT_FILE_NAME}`,
-      "base64",
-    );
-
-    let base64 = await new Promise(resolve => {
-      NativeModules.KeyVault.decipher(
-        encryptedFileBase64,
-        wbPubKey,
-        privRep,
-        iv,
-        clearB64 => resolve(clearB64),
-      );
-    });
-
-    try {
-      await RNFS.mkdir(dirName.decrypted);
-      await RNFS.writeFile(decryptedFilePath, base64, "base64");
-    } catch (error) {
-      console.log("Can't write decrypted file", error);
-    }
-    return {
-      path: decryptedFilePath,
-    };
   }
 
   async burnContent(burnId, pubKey) {
@@ -165,32 +117,19 @@ class BurnService {
     console.log(`App in state ${AppState.currentState}`);
     console.log(`Decrypting ${dirName.crypted}/${fileName}`);
 
-    let encryptedFileBase64 = await RNFS.readFile(
-      `${dirName.crypted}/${fileName}`,
-      "base64",
-    );
-
-    let base64 = await new Promise(resolve => {
-      NativeModules.KeyVault.decipher(
-        encryptedFileBase64,
+    await RNFS.mkdir(dirName.decrypted);
+    await new Promise(resolve => {
+      NativeModules.KeyVault.decipherOnDisk(
+        `${dirName.crypted}/${fileName}`,
         wbPubKey,
         privRep,
         iv,
-        clearB64 => resolve(clearB64),
+        decryptedFilePath,
+        () => resolve(),
       );
     });
     let time = Date.now() - start;
-    console.log(`${fileName} decrypted to memory in ${time}ms`);
-
-    try {
-      await RNFS.mkdir(dirName.decrypted);
-      await RNFS.writeFile(decryptedFilePath, base64, "base64");
-      time = Date.now() - start;
-      console.log(`${fileName} written to ${dirName.decrypted} in ${time}ms`);
-    } catch (error) {
-      console.log("Can't write decrypted file", error);
-    }
-    console.log(fileObject);
+    console.log(`${fileName} decrypted to ${dirName.decrypted} in ${time}ms`);
     return fileObject;
   }
 

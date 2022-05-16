@@ -11,7 +11,6 @@ import deeplinkScreen from "./screens/home/deeplinkScreen/DeeplinkScreen";
 import storageService from "./services/StorageService";
 import useAppState from "./hooks/useAppState";
 import burnService from "./services/BurnService";
-import ModalMore from "./screens/burn/components/ModalMore/ModalMore";
 import linking from "./components/Linking/linking";
 import { theme } from "./theme";
 
@@ -75,7 +74,6 @@ export default function app({ navigation }) {
             options={({ route }) => ({
               ...commonOptions,
               headerTitleAlign: "center",
-              headerRight: () => <ModalMore item={route.params.item} />,
             })}
           />
           <Stack.Screen
