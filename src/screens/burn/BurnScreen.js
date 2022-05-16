@@ -127,12 +127,14 @@ export default function BurnScreen() {
     }
     let _files = [];
 
+    const start = Date.now();
     for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
       await burnService.downloadFile(
         item.burnId,
         burnContent.exclusivecontents[i],
       );
     }
+    console.log(`Downloaded in ${Date.now() - start}ms`);
 
     for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
       let file = await burnService.decryptFile(
@@ -144,6 +146,7 @@ export default function BurnScreen() {
       );
       _files.push(file);
     }
+    console.log(`Downloaded+decrypted in ${Date.now() - start}ms`);
 
     setFiles(_files);
     setPageState(STATES.UNLOCKING);
