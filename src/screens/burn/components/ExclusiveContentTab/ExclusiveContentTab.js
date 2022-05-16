@@ -37,7 +37,7 @@ export default function ExclusiveContentTab({ files }) {
     if (file.type === TYPES.IMAGE) {
       return (
         <ImageWithLightbox
-          path={file.path}
+          path={`file://${file.path}`}
           forceReload={() => load({ force: true })}
         />
       );
