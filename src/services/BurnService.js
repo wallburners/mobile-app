@@ -1,4 +1,4 @@
-import { NativeModules, useState } from "react-native";
+import { AppState, NativeModules, useState } from "react-native";
 import storageService from "./StorageService";
 import API from "../utils/API";
 import Routes from "../utils/Routes";
@@ -161,6 +161,9 @@ class BurnService {
 
     let iv = burnContent.iv.slice(2);
     let wbPubKey = burnContent.wbpubkey.slice(4);
+    const start = Date.now();
+    console.log(`App in state ${AppState.currentState}`);
+    console.log(`Decrypting ${dirName.crypted}/${fileName}`);
 
     let encryptedFileBase64 = await RNFS.readFile(
       `${dirName.crypted}/${fileName}`,
@@ -176,10 +179,14 @@ class BurnService {
         clearB64 => resolve(clearB64),
       );
     });
+    let time = Date.now() - start;
+    console.log(`${fileName} decrypted to memory in ${time}ms`);
 
     try {
       await RNFS.mkdir(dirName.decrypted);
       await RNFS.writeFile(decryptedFilePath, base64, "base64");
+      time = Date.now() - start;
+      console.log(`${fileName} written to ${dirName.decrypted} in ${time}ms`);
     } catch (error) {
       console.log("Can't write decrypted file", error);
     }

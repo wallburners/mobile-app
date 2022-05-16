@@ -26,6 +26,8 @@ export default function app({ navigation }) {
 
   useEffect(() => {
     if (appState !== "active") {
+      console.log(`App transitioned to state ${appState}`);
+
       (async function () {
         try {
           let storedBurns = await storageService.getBurns();
