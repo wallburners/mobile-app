@@ -71,7 +71,6 @@ export default function BurnScreen() {
   const [activeTab, setActiveTab] = useState(0);
   const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
-  const item = params.item;
   const [modalVisible, setModalVisible] = useState(false);
 
   function handleOnChangeMenu(selectedTab) {
