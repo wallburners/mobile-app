@@ -1,5 +1,4 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import burnService from "./BurnService";
 
 const STORAGE_BURNS_KEY = "@QRcontent";
 
@@ -21,7 +20,6 @@ class StorageService {
     let burns = await this.getBurns();
     let existingBurn = burns.find(burn => burn.burnId === burnContent.burnId);
     if (existingBurn) {
-      await burnService.removeFiles(burnContent.burnId);
       burns = burns.filter(burn => burn.burnId !== burnContent.burnId);
     }
     burns.push(burnContent);

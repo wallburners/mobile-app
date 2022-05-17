@@ -57,8 +57,9 @@ class BurnService {
             console.log(err);
             console.log(err.response.data);
           }
-          //TODO remove the concat with burninfo and keep the minimum (be careful with the 2MB storage max.)
           try {
+            //  Clean up files, just in case we are redownloading.
+            await this.removeFiles(burnId);
             await storageService.addBurn({ ...burnContent, burnInfo });
           } catch (err) {
             console.log(`Problem adding burn: ${err.stack}`);
@@ -134,6 +135,7 @@ class BurnService {
   }
 
   async removeFiles(burnId) {
+    //  Decrypted folder is inside this one...
     let dirName = this.getDirName(burnId).crypted;
     return this.remove(dirName);
   }
