@@ -25,7 +25,8 @@ export default function BurnTab({ item, files }) {
   return (
     <>
       {showLightbox && (
-        <Lightbox url={imageUrl} onClose={() => setShowLightbox(false)} />
+        <Lightbox url={`file://${imageUrl}`}
+                  onClose={() => setShowLightbox(false)} />
       )}
       <ScrollView>
         <TouchableOpacity
