@@ -24,8 +24,8 @@ export default function app({ navigation }) {
   const appState = useAppState();
 
   useEffect(() => {
+    console.log(`App transitioned to state ${appState}`);
     if (appState !== "active") {
-      console.log(`App transitioned to state ${appState}`);
 
       (async function () {
         try {
