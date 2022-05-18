@@ -100,7 +100,7 @@ export default function HomeScreen({ route }) {
         >
           <Image
             style={style.scannerButton}
-            source={require("../../img/Group_105.png")}
+            source={require("../../img/scanner.png")}
           />
         </TouchableOpacity>
       </View>
