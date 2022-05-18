@@ -110,9 +110,10 @@ export default function BurnScreen() {
       if (acces.exclusivecontents[0].status != "accessible") {
         setPageState(STATES.NOACCESS);
       } else {
-        burnContent = await burnService.burnContent(item.burnId, item.pubKey);
+        burnContent = acces;
       }
     } catch (error) {
+      console.info(`Problem trying to get burncontent`, error);
       if (error.response.status === 404) {
         try {
           await burnService.removeFiles(item.burnId);
