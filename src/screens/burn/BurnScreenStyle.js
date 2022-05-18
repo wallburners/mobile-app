@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { theme } from '../../theme.js';
 
 const style = StyleSheet.create({
   titleContainer: {
@@ -7,7 +8,7 @@ const style = StyleSheet.create({
   title: {
     fontSize: 32,
     fontFamily: "Bebas neue",
-    color: "#FFFFFF",
+    color: theme.fontColor,
   },
   statusContainer: {
     alignItems: "center",
@@ -25,12 +26,12 @@ const style = StyleSheet.create({
   statusText: {
     textAlign: "center",
     fontFamily: "Bebas neue",
-    color: "#FFF",
+    color: theme.fontColor,
     fontSize: 22,
     marginBottom: 10,
   },
   selected: {
-    color: "#FF8A00",
+    color: theme.selectedTabColor,
     textDecorationLine: "underline",
   },
 });
