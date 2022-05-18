@@ -75,6 +75,7 @@ class BurnService {
 
   async burnContent(burnId, pubKey) {
     //Pas utiliser si pas accesible
+    console.log(`Getting burncontent for ${burnId}/${pubKey}`);
     const burnContent = await API.get(Routes.burnContent(burnId, pubKey));
     return burnContent.data;
   }
