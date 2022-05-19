@@ -10,7 +10,6 @@ import {
 import RenderHtml from "react-native-render-html";
 import React, { useState, useCallback } from "react";
 import style from "./BurnTabStyle";
-import Avatar from "../../../../img/avatar_big.png";
 import FullWidthImage from "../../../../components/FullWithImage/FullWithImage";
 import { theme } from '../../../../theme.js';
 
