@@ -26,8 +26,7 @@ export default function Compass({}) {
     GetLocation.getCurrentPosition({
       enableHighAccuracy: true,
       timeout: 15000,
-    })
-      .then(location => {
+    }).then(location => {
         setLocation(location);
 
         const LAr = (Math.PI / 180) * location.latitude;
@@ -57,6 +56,9 @@ export default function Compass({}) {
             faire pointer la flèche dans la bonne direction
         
             * */
+    return () => {
+      CompassHeading.stop();
+    };
   }, []);
   return (
     <View>
