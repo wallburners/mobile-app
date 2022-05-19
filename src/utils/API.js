@@ -1,7 +1,8 @@
 import axios from "axios";
+import Config from './Config';
 
 const api = axios.create({
-  baseURL: `https://${process.env['DOMAIN'] ?? 'wallburners.art'}/api/v2`,
+  baseURL: `https://${Config.domain}/api/v2`,
 });
 
 export default api;

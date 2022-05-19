@@ -1,3 +1,5 @@
+import Config from './utils/Config';
+
 const library = {
   wallburners: {
     fontColor: "#FFF",
@@ -12,6 +14,6 @@ const library = {
     mainImageBorder: false,
   },
 };
-console.log(`Brand is ${process.env['BRAND']}`);
-const theme = library[process.env['BRAND'] ?? 'wallburners'];
+console.log(`Theme from brand ${Config.brand}`);
+const theme = library[Config.brand];
 export { theme };
