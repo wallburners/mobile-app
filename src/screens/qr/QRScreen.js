@@ -1,7 +1,7 @@
 import React from "react";
 import { StatusBar, StyleSheet, View } from "react-native";
 import QRCode from "../../components/QRCode";
-import { theme } from "../../theme";
+import { theme } from "../../utils/theme";
 
 export default function QRScreen({ navigation }) {
   return (

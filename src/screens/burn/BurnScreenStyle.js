@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { theme } from '../../theme.js';
+import { theme } from '../../utils/theme';
 
 const style = StyleSheet.create({
   titleContainer: {

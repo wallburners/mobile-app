@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {SafeAreaView, StyleSheet, Image} from 'react-native';
 import Config from '../../utils/Config';
-import {theme} from '../../theme';
+import {theme} from '../../utils/theme';
 
 function Logo() {
   return (

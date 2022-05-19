@@ -12,7 +12,7 @@ import storageService from "./services/StorageService";
 import useAppState from "./hooks/useAppState";
 import burnService from "./services/BurnService";
 import linking from "./components/Linking/linking";
-import { theme } from "./theme";
+import { theme } from "./utils/theme";
 
 const Stack = createNativeStackNavigator();
 

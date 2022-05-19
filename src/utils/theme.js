@@ -1,4 +1,4 @@
-import Config from './utils/Config';
+import Config from './Config';
 
 const library = {
   wallburners: {
@@ -9,7 +9,7 @@ const library = {
   },
   personalnft: {
     fontColor: "#000000",
-    selectedTabColor: "#0000FF",
+    selectedTabColor: "#000000",
     backgroundColor: "#FFFFFF",
     mainImageBorder: false,
   },

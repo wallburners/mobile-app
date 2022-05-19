@@ -11,7 +11,7 @@ import RenderHtml from "react-native-render-html";
 import React, { useState, useCallback } from "react";
 import style from "./BurnTabStyle";
 import FullWidthImage from "../../../../components/FullWithImage/FullWithImage";
-import { theme } from '../../../../theme.js';
+import { theme } from '../../../../utils/theme';
 
 const BORDER_PADDING = theme.mainImageBorder ? 30 : 0;
 const supportedURL = "https://google.com";

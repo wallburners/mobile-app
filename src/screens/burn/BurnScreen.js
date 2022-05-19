@@ -15,7 +15,7 @@ import Button from "../../components/Button/Button";
 import navigationContainer from "@react-navigation/native/src/NavigationContainer";
 import storageService from "../../services/StorageService";
 import UnlockingLoader from "./components/ExclusiveContentTab/components/UnlockingLoader/UnlockingLoader";
-import { theme } from "../../theme";
+import { theme } from "../../utils/theme";
 
 const TabComponents = {
   0: BurnTab,
