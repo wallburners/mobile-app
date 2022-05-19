@@ -7,11 +7,11 @@ import ExclusiveContentTab from "../ExclusiveContentTab/ExclusiveContentTab";
 import LocationTab from "../LocationTab/LocationTab";
 
 export default function TabMenu({onChange}) {
-  const {exclusiveContent, artworkLocation} = useTranslation();
+  const {exclusiveContent, artworkLocation, mainTab} = useTranslation();
   const MENU = [
     {
       id: 0,
-      label: "BURN",
+      label: mainTab,
     },
     {
       id: 1,

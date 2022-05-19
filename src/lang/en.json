@@ -1,25 +1,53 @@
 {
-  "hello": "hello",
-  "close": "Close",
-  "exclusiveContent": "EXCLUSIVE CONTENT",
-  "artworkLocation": "ARTWORK LOCATION",
-  "manageBurn": "Manage my burn",
-  "downloadCertificate": "Download authenticity certificate",
-  "scanAgain": "Scan another code",
-  "myBurns": "My burns",
-  "emptyMsg": "No artwork to display",
-  "loadingState": {
-    "fetching": "Validating data access",
-    "download": "Downloading encrypted data",
-    "decrypt": "Decrypting"
+  "wallburners": {
+    "hello": "hello",
+    "close": "Close",
+    "mainTab": "BURN",
+    "exclusiveContent": "EXCLUSIVE CONTENT",
+    "artworkLocation": "ARTWORK LOCATION",
+    "manageBurn": "Manage my burn",
+    "downloadCertificate": "Download authenticity certificate",
+    "scanAgain": "Scan another code",
+    "myBurns": "My burns",
+    "emptyMsg": "No artwork to display",
+    "loadingState": {
+      "fetching": "Validating data access",
+      "download": "Downloading encrypted data",
+      "decrypt": "Decrypting"
+    },
+    "noExclusiveContents": "No content to display",
+    "noBurnYet": "No artwork to display",
+    "notConnected": "Waiting for internet access ...",
+    "noAccessToBurn": "Can't access burn, please try again in 5 seconds",
+    "exclusiveContentError": "Error while fetching data",
+    "exclusiveContentMoved": "This burn has been transferred to another device",
+    "loadError": "Can't load content",
+    "refetch": "Try again",
+    "backToHome": "Back home"
   },
-  "noExclusiveContents": "No content to display",
-  "noBurnYet": "No artwork to display",
-  "notConnected": "Waiting for internet access ...",
-  "noAccessToBurn": "Can't access burn, please try again in 5 seconds",
-  "exclusiveContentError": "Error while fetching data",
-  "exclusiveContentMoved": "This burn has been transferred to another device",
-  "loadError": "Can't load content",
-  "refetch": "Try again",
-  "backToHome": "Back home"
+  "personalnft": {
+    "hello": "hello",
+    "close": "Close",
+    "mainTab": "PERSONAL NFT",
+    "exclusiveContent": "EXCLUSIVE CONTENT",
+    "artworkLocation": "LOCATION",
+    "downloadCertificate": "Download authenticity certificate",
+    "scanAgain": "Scan another code",
+    "myBurns": "My Personal NFTs",
+    "emptyMsg": "No personal NFT to display",
+    "loadingState": {
+      "fetching": "Validating data access",
+      "download": "Downloading encrypted data",
+      "decrypt": "Decrypting"
+    },
+    "noExclusiveContents": "No content to display",
+    "noBurnYet": "No personal NFT to display",
+    "notConnected": "Waiting for internet access ...",
+    "noAccessToBurn": "Can't access personal NFT, please try again in 5 seconds",
+    "exclusiveContentError": "Error while fetching data",
+    "exclusiveContentMoved": "This personal NFT has been transferred to another device",
+    "loadError": "Can't load content",
+    "refetch": "Try again",
+    "backToHome": "Back home"
+  }
 }

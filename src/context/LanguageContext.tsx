@@ -28,7 +28,7 @@ export const LanguageContextProvider: React.FC = ({children}) => {
     }, []);
 
     const value = {
-        ...languageObj[selectedLanguage as "en" | "fr"],
+        ...languageObj[selectedLanguage as "en" | "fr"][process.env['BRAND']],
     };
     return(
         <LanguageContext.Provider value={value}>
