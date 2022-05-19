@@ -1,7 +1,7 @@
 import React, {Component} from 'react';
 import {SafeAreaView, StyleSheet, Image} from 'react-native';
 
-function LogoWallburners() {
+function Logo() {
   return (
     <SafeAreaView>
       <Image
@@ -17,13 +17,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   logo: {
-    position: 'absolute',
     width: 125,
     height: 30.36,
-    left: -60,
-    top: -15,
     backgroundColor: '#121212',
   },
 });
 
-export default LogoWallburners;
+export default Logo;

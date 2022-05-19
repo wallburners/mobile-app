@@ -3,7 +3,7 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React, { useEffect } from "react";
 import Orientation from "react-native-orientation-locker";
-import LogoWallburners from "./components/LogoWallburners";
+import Logo from "./components/Logo";
 import burnScreen from "./screens/burn/BurnScreen";
 import qrScreen from "./screens/qr/QRScreen";
 import homeScreen from "./screens/home/HomeScreen";
@@ -48,7 +48,7 @@ export default function app({ navigation }) {
     headerStyle: {
       backgroundColor: theme.backgroundColor,
     },
-    headerTitle: () => <LogoWallburners />,
+    headerTitle: () => <Logo />,
   };
 
   return (
