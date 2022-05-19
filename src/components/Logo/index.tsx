@@ -1,13 +1,23 @@
 import React, {Component} from 'react';
 import {SafeAreaView, StyleSheet, Image} from 'react-native';
+import Config from '../../utils/Config';
+import {theme} from '../../theme';
 
 function Logo() {
   return (
     <SafeAreaView>
+    { Config.brand === 'wallburners' && (
       <Image
         style={styles.logo}
-        source={require('../../img/wb-white-03x3.png')}
+        source={require(`../../img/wallburners-logo.png`)}
       />
+    )}
+    { Config.brand === 'personalnft' && (
+      <Image
+        style={styles.logo}
+        source={require(`../../img/personalnft-logo.png`)}
+      />
+    )}
     </SafeAreaView>
   );
 }
@@ -17,9 +27,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   logo: {
-    width: 125,
-    height: 30.36,
-    backgroundColor: '#121212',
+    backgroundColor: theme.backgroundColor,
   },
 });
 
