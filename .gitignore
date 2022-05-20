@@ -62,7 +62,9 @@ buck-out/
 # Set by preprocessor for the brand.
 src/img/logo.png
 src/img/*-lottie.json
+src/img/app-icon-*
 android/app/src/main/res/mipmap-*
 android/app/src/main/res/values/colors-icon.xml
 ios/Wallburners/Images.xcassets/AppIcon.appiconset/icon-*.png
 ios/Wallburners/Images.xcassets/AppIcon.appiconset/Contents.json
+app.json

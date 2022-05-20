@@ -1,0 +1,20 @@
+#!/bin/sh
+brand=${BRAND:-wallburners}
+if [ $# -ne 1 ]; then
+  echo "Need platform argument (ios or android)"
+  exit 1
+fi
+platform=$1
+cp -R brands/${brand}/* .
+for p in ios android; do
+  npx react-native set-icon --platform $p \
+      --path brands/$brand/src/img/app-icon-$p.png
+done
+brand2map=`grep \'$brand\': android/app/build.gradle`
+if [ -z brand2map ]; then
+  echo $brand should be in build.gradle
+  exit 1
+fi
+appId=`echo "$brand2map" | sed "s/^.*: *'//;s/'.*$//"`
+
+./node_modules/.bin/react-native run-$platform --appId $appId

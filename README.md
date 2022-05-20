@@ -1,13 +1,16 @@
 # mobile-app
 Application mobile wallburners
 
-LANCER METRO DANS UN TERMINAL <br/>
+LANCER METRO DANS UN TERMINAL (mostly useful to clean cache)<br/>
 npm start -- --reset-cache
 
-INSTALLATION DU PROJET <br/>
+INSTALLATION DU PROJET (not so sure...)<br/>
 npm install <br/>
 ./node_modules/.bin/rn-nodeify --hack --install //Pour rn-nodeify <br/>
 cd ios && pod install
 
 LANCEMENT PROJET <br/>
-npx react-native run-ios --device 'Nom du device'
+BRAND=personalnft ./run ios|android
+If no BRAND provided, uses wallburners
+I kept the npm run ios|android but they don't apply the branding, use with
+extreme caution.

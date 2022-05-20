@@ -124,6 +124,10 @@ def enableHermes = project.ext.react.get("enableHermes", false);
  * Architectures to build native code for in debug.
  */
 def nativeArchitectures = project.getProperties().get("reactNativeDebugArchitectures")
+def appIdArray = [
+  'wallburners': 'com.wallburners',
+  'personalnft': 'io.personalnft'
+];
 
 android {
     ndkVersion rootProject.ext.ndkVersion
@@ -131,7 +135,7 @@ android {
     compileSdkVersion rootProject.ext.compileSdkVersion
 
     defaultConfig {
-        applicationId "com.wallburners"
+        applicationId appIdArray[System.getenv('BRAND')]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -148,10 +152,10 @@ android {
     }
     signingConfigs {
         debug {
-            storeFile file('debug.keystore')
-            storePassword 'android'
-            keyAlias 'androiddebugkey'
-            keyPassword 'android'
+            storeFile file('wallburners.keystore')
+            storePassword System.getenv('KS_PASSWORD')
+            keyAlias 'wallburners'
+            keyPassword System.getenv('KS_PASSWORD')
         }
     }
     buildTypes {
