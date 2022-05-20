@@ -1,16 +1,14 @@
-const config = {
-  screens: {
-    Deeplink: {
-      path: "deeplink/:nonce",
-      parse: {
-        nonce: nonce => `${nonce}`,
+import Config from '../../utils/Config';
+
+const linking = {
+  prefixes: [`${Config.brand}://`],
+  config: {
+    screens: {
+      Deeplink: {
+        path: ":path",
       },
     },
   },
-};
-const linking = {
-  prefixes: ["wallburners://app"],
-  config,
 };
 
 export default linking;

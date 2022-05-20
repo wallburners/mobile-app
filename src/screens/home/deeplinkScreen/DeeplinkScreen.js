@@ -13,24 +13,26 @@ import DeviceInfo from "react-native-device-info";
 import style from "./DeeplinkScreenStyle";
 
 export default function DeeplinkScreen({ route, navigation }) {
-  const nonce = route.params.nonce;
-  const burnId = route.params.nonce;
+  const cleanpath = decodeURIComponent(route.params.path);
+  const [nonce, signature, burnId] = cleanpath.split('-');
+  console.debug(`Opening with ${nonce}-${signature} for ${burnId}`);
   const [deviceName, setDeviceName] = useState(null);
 
   DeviceInfo.getDeviceName().then(deviceName => {
-    setDeviceName(deviceName);
+    BurnService.burnHost(
+      `${nonce}-${signature}`,
+      burnId,
+      deviceName,
+    ).then(() => {
+      navigation.navigate("Home");
+    });
   });
 
-  useEffect(() => {
-    BurnService.burnHost(nonce, burnId, deviceName);
-    navigation.navigate("Home");
-  });
+  useEffect(() => {});
 
   return (
     <View style={style.container}>
-      <View style={style.listContainer}>
-        <Text style={style.title}>{nonce}</Text>
-      </View>
+      <Text>Just a moment please</Text>
     </View>
   );
 }
