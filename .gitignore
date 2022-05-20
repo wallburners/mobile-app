@@ -65,6 +65,8 @@ src/img/*-lottie.json
 src/img/app-icon-*
 android/app/src/main/res/mipmap-*
 android/app/src/main/res/values/colors-icon.xml
+android/app/src/main/AndroidManifest.xml
+android/app/src/main/res/values/strings.xml
 ios/Wallburners/Images.xcassets/AppIcon.appiconset/icon-*.png
 ios/Wallburners/Images.xcassets/AppIcon.appiconset/Contents.json
 app.json
