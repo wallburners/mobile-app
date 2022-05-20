@@ -1,3 +1,7 @@
 #!bin/sh
 brand=${BRAND:-wallburners}
-cp src/img/${brand}/* src/img
+cp -R brands/${brand}/* .
+for p in ios android; do
+  npx react-native set-icon --platform $p \
+      --path brands/$brand/src/img/app-icon-$p.png
+done
