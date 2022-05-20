@@ -153,9 +153,10 @@ android {
     signingConfigs {
         debug {
             storeFile file('wallburners.keystore')
-            storePassword System.getenv('KS_PASSWORD')
+            // Stupid passwords for debug...
+            storePassword 'password'
             keyAlias 'wallburners'
-            keyPassword System.getenv('KS_PASSWORD')
+            keyPassword 'password'
         }
     }
     buildTypes {
