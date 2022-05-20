@@ -1,0 +1,3 @@
+#!bin/sh
+brand=${BRAND:-wallburners}
+cp src/img/${brand}/* src/img

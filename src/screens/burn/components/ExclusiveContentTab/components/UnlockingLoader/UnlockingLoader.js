@@ -1,11 +1,6 @@
 import React from "react";
 import LottieView from "lottie-react-native";
-import Config from '../../../../../../utils/Config';
-
-import wallburners from './wallburners.json';
-import personalnft from './personalnft.json';
-
-const unlocking = { wallburners, personalnft }[Config.brand];
+import unlocking from '../../../../../../img/unlocking-lottie.json';
 
 export default function UnlockingLoader({ onEnd = () => {} }) {
   return (

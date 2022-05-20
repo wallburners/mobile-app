@@ -58,3 +58,7 @@ buck-out/
 
 # CocoaPods
 /ios/Pods/
+
+# personal NFT preeprocessor
+src/img/logo.png
+src/img/*-lottie.json
