@@ -10,11 +10,11 @@ for p in ios android; do
   npx react-native set-icon --platform $p \
       --path brands/$brand/src/img/app-icon-$p.png
 done
-brand2map=`grep \'$brand\': android/app/build.gradle`
-if [ -z brand2map ]; then
+brand2appIdMap=`grep \'$brand\': android/app/build.gradle`
+if [ -z brand2appIdMap ]; then
   echo $brand should be in build.gradle
   exit 1
 fi
-appId=`echo "$brand2map" | sed "s/^.*: *'//;s/'.*$//"`
+appId=`echo "$brand2appIdMap" | sed "s/^.*: *'//;s/'.*$//"`
 
 ./node_modules/.bin/react-native run-$platform --appId $appId
