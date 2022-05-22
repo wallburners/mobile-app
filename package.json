@@ -22,6 +22,7 @@
     "lottie-react-native": "^5.0.1",
     "react": "17.0.2",
     "react-native": "0.67.3",
+    "react-native-background-timer": "^2.4.1",
     "react-native-camera": "^4.2.1",
     "react-native-compass-heading": "^1.4.0",
     "react-native-device-info": "^8.4.9",
