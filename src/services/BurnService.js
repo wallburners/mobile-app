@@ -35,7 +35,7 @@ class BurnService {
       const token = await new Promise(resolve => {
         NativeModules.KeyVault.getHostToken(resolve);
       });
-      console.log("le token : " + token + "  " + signednonce);
+      console.log(`AppToken: ${token}, signedNonce: ${signednonce}`);
       await new Promise(resolve => {
         NativeModules.KeyVault.generatePrivateKey(async (privRep, pubKey) => {
           const burnContent = { burnId, privRep, pubKey };
@@ -131,7 +131,7 @@ class BurnService {
       );
     });
     let time = Date.now() - start;
-    console.log(`${fileName} decrypted to ${dirName.decrypted} in ${time}ms`);
+    console.log(`${fileName} decrypted in ${time}ms`);
     return fileObject;
   }
 
@@ -148,8 +148,8 @@ class BurnService {
 
   async remove(dirName) {
     let exists = await RNFS.exists(dirName);
-    console.log(`Removing ${dirName}: ${JSON.stringify(exists)}`);
     if (exists) {
+      console.log(`Removing ${dirName}`);
       await RNFS.unlink(dirName);
     }
   }
