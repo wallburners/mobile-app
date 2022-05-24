@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { SafeAreaView, Text, View, Modal } from "react-native";
+import LottieView from 'lottie-react-native';
 import BurnTab from "./components/BurnTab/BurnTab";
 import TabMenu from "./components/TabMenu/TabMenu";
 import { useNavigation, useRoute } from "@react-navigation/native";
@@ -8,14 +9,15 @@ import LocationTab from "./components/LocationTab/LocationTab";
 import burnService from "../../services/BurnService";
 import useAppState from "../../hooks/useAppState";
 import { useNetInfo } from "@react-native-community/netinfo";
-import Loader from "./components/ExclusiveContentTab/components/Loader/Loader";
 import { useTranslation } from "../../context/LanguageContext";
 import style from "./BurnScreenStyle";
 import Button from "../../components/Button/Button";
 import navigationContainer from "@react-navigation/native/src/NavigationContainer";
 import storageService from "../../services/StorageService";
-import UnlockingLoader from "./components/ExclusiveContentTab/components/UnlockingLoader/UnlockingLoader";
 import { theme } from "../../utils/theme";
+
+import locked from '../../img/locked-lottie.json';
+import unlocking from '../../img/unlocking-lottie.json';
 
 const TabComponents = {
   0: BurnTab,
@@ -157,7 +159,8 @@ export default function BurnScreen() {
     if (pageState === STATES.LOADING) {
       return (
         <View style={style.loadingContainer}>
-          <Loader />
+          <LottieView source={locked} autoPlay={true} loop={true}
+                      resizeMode="cover" />
         </View>
       );
     }
@@ -168,11 +171,11 @@ export default function BurnScreen() {
       return (
         <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.loadingContainer}>
-            <UnlockingLoader
-              onEnd={() => {
-                setPageState(STATES.FINISHED);
-              }}
-            />
+            <LottieView source={unlocking} autoPlay={true} loop={false}
+                        resizeMode="cover"
+                        onAnimationFinish={ () => {
+                          setPageState(STATES.FINISHED);
+                        }} />
           </View>
           <View style={style.titleContainer}>
             <Text style={style.title}>{item.burnInfo.name}</Text>
