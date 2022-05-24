@@ -166,17 +166,19 @@ export default function BurnScreen() {
     }
   }
 
-  function renderUnlocking() {
-    if (pageState === STATES.UNLOCKING) {
-      return (
+  function renderPage() {
+    if (pageState === STATES.UNLOCKING || pageState === STATES.FINISHED) {
+      return  (
         <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
-          <View style={style.loadingContainer}>
-            <LottieView source={unlocking} autoPlay={true} loop={false}
-                        resizeMode="cover"
-                        onAnimationFinish={ () => {
-                          setPageState(STATES.FINISHED);
-                        }} />
-          </View>
+          { pageState === STATES.UNLOCKING && (
+            <View style={style.loadingContainer}>
+              <LottieView source={unlocking} autoPlay={true} loop={false}
+                          resizeMode="cover"
+                          onAnimationFinish={ () => {
+                            setPageState(STATES.FINISHED);
+                          }} />
+            </View>
+          )}
           <View style={style.titleContainer}>
             <Text style={style.title}>{item.burnInfo.name}</Text>
           </View>
@@ -219,20 +221,6 @@ export default function BurnScreen() {
     }
   }
 
-  function renderPage() {
-    if (pageState === STATES.FINISHED) {
-      return (
-        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
-          <View style={style.titleContainer}>
-            <Text style={style.title}>{item.burnInfo.name}</Text>
-          </View>
-          <TabMenu onChange={handleOnChangeMenu} />
-          <ActiveTab item={item} files={files} />
-        </SafeAreaView>
-      );
-    }
-  }
-
   function renderNoAccess() {
     if (pageState === STATES.NOACCESS) {
       return (
@@ -257,7 +245,6 @@ export default function BurnScreen() {
         {renderLoading()}
         {renderError()}
         {renderMoved()}
-        {renderUnlocking()}
         {renderPage()}
         {renderNoAccess()}
       </>
