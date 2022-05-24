@@ -10,6 +10,11 @@ const style = StyleSheet.create({
     fontFamily: "Bebas neue",
     color: theme.fontColor,
   },
+  loader: {
+    fontSize: 16,
+    fontFamily: "Bebas neue",
+    color: theme.fontColor,
+  },
   statusContainer: {
     alignItems: "center",
     justifyContent: "center",

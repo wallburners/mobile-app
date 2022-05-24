@@ -74,6 +74,7 @@ export default function BurnScreen() {
   const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
+  const [loaderText, setLoaderText] = useState('');
 
   function handleOnChangeMenu(selectedTab) {
     setActiveTab(selectedTab.id);
@@ -100,6 +101,7 @@ export default function BurnScreen() {
   async function load({ force } = { force: false }) {
     let burnContent;
     setPageState(STATES.LOADING);
+    setLoaderText(translation.loadingState.fetching);
 
 
     if (force) {
@@ -131,7 +133,9 @@ export default function BurnScreen() {
     let _files = [];
 
     const start = Date.now();
-    for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
+    const total = burnContent.exclusivecontents.length; 
+    for (let i = 0; i < total; i++) {
+      setLoaderText(`${translation.loadingState.download} ${i+1}/${total}`);
       await burnService.downloadFile(
         item.burnId,
         burnContent.exclusivecontents[i],
@@ -140,6 +144,7 @@ export default function BurnScreen() {
     console.log(`Downloaded in ${Date.now() - start}ms`);
 
     for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
+      setLoaderText(`${translation.loadingState.decrypt} ${i+1}/${total}`);
       let file = await burnService.decryptFile(
         item.burnId,
         burnContent.exclusivecontents[i],
@@ -161,6 +166,14 @@ export default function BurnScreen() {
         <View style={style.loadingContainer}>
           <LottieView source={locked} autoPlay={true} loop={true}
                       resizeMode="cover" />
+          <View style={{
+            width: '100%',
+            height: '100%',
+            flexDirection: 'column-reverse',
+            alignItems: 'center',
+          }}>
+            <Text style={style.loader}>{loaderText}</Text>
+          </View>
         </View>
       );
     }
