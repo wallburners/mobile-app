@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { SafeAreaView, Text, View, Modal } from "react-native";
+import LottieView from 'lottie-react-native';
 import BurnTab from "./components/BurnTab/BurnTab";
 import TabMenu from "./components/TabMenu/TabMenu";
 import { useNavigation, useRoute } from "@react-navigation/native";
@@ -8,14 +9,15 @@ import LocationTab from "./components/LocationTab/LocationTab";
 import burnService from "../../services/BurnService";
 import useAppState from "../../hooks/useAppState";
 import { useNetInfo } from "@react-native-community/netinfo";
-import Loader from "./components/ExclusiveContentTab/components/Loader/Loader";
 import { useTranslation } from "../../context/LanguageContext";
 import style from "./BurnScreenStyle";
 import Button from "../../components/Button/Button";
 import navigationContainer from "@react-navigation/native/src/NavigationContainer";
 import storageService from "../../services/StorageService";
-import UnlockingLoader from "./components/ExclusiveContentTab/components/UnlockingLoader/UnlockingLoader";
 import { theme } from "../../utils/theme";
+
+import locked from '../../img/locked-lottie.json';
+import unlocking from '../../img/unlocking-lottie.json';
 
 const TabComponents = {
   0: BurnTab,
@@ -72,6 +74,7 @@ export default function BurnScreen() {
   const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
   const [modalVisible, setModalVisible] = useState(false);
+  const [loaderText, setLoaderText] = useState('');
 
   function handleOnChangeMenu(selectedTab) {
     setActiveTab(selectedTab.id);
@@ -98,6 +101,7 @@ export default function BurnScreen() {
   async function load({ force } = { force: false }) {
     let burnContent;
     setPageState(STATES.LOADING);
+    setLoaderText(translation.loadingState.fetching);
 
 
     if (force) {
@@ -129,7 +133,9 @@ export default function BurnScreen() {
     let _files = [];
 
     const start = Date.now();
-    for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
+    const total = burnContent.exclusivecontents.length; 
+    for (let i = 0; i < total; i++) {
+      setLoaderText(`${translation.loadingState.download} ${i+1}/${total}`);
       await burnService.downloadFile(
         item.burnId,
         burnContent.exclusivecontents[i],
@@ -138,6 +144,7 @@ export default function BurnScreen() {
     console.log(`Downloaded in ${Date.now() - start}ms`);
 
     for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
+      setLoaderText(`${translation.loadingState.decrypt} ${i+1}/${total}`);
       let file = await burnService.decryptFile(
         item.burnId,
         burnContent.exclusivecontents[i],
@@ -157,23 +164,34 @@ export default function BurnScreen() {
     if (pageState === STATES.LOADING) {
       return (
         <View style={style.loadingContainer}>
-          <Loader />
+          <LottieView source={locked} autoPlay={true} loop={true}
+                      resizeMode="cover" />
+          <View style={{
+            width: '100%',
+            height: '100%',
+            flexDirection: 'column-reverse',
+            alignItems: 'center',
+          }}>
+            <Text style={style.loader}>{loaderText}</Text>
+          </View>
         </View>
       );
     }
   }
 
-  function renderUnlocking() {
-    if (pageState === STATES.UNLOCKING) {
-      return (
+  function renderPage() {
+    if (pageState === STATES.UNLOCKING || pageState === STATES.FINISHED) {
+      return  (
         <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
-          <View style={style.loadingContainer}>
-            <UnlockingLoader
-              onEnd={() => {
-                setPageState(STATES.FINISHED);
-              }}
-            />
-          </View>
+          { pageState === STATES.UNLOCKING && (
+            <View style={style.loadingContainer}>
+              <LottieView source={unlocking} autoPlay={true} loop={false}
+                          resizeMode="cover"
+                          onAnimationFinish={ () => {
+                            setPageState(STATES.FINISHED);
+                          }} />
+            </View>
+          )}
           <View style={style.titleContainer}>
             <Text style={style.title}>{item.burnInfo.name}</Text>
           </View>
@@ -216,20 +234,6 @@ export default function BurnScreen() {
     }
   }
 
-  function renderPage() {
-    if (pageState === STATES.FINISHED) {
-      return (
-        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
-          <View style={style.titleContainer}>
-            <Text style={style.title}>{item.burnInfo.name}</Text>
-          </View>
-          <TabMenu onChange={handleOnChangeMenu} />
-          <ActiveTab item={item} files={files} />
-        </SafeAreaView>
-      );
-    }
-  }
-
   function renderNoAccess() {
     if (pageState === STATES.NOACCESS) {
       return (
@@ -254,7 +258,6 @@ export default function BurnScreen() {
         {renderLoading()}
         {renderError()}
         {renderMoved()}
-        {renderUnlocking()}
         {renderPage()}
         {renderNoAccess()}
       </>
