@@ -7,4 +7,5 @@
 */
 NSCameraUsageDescription = "The camera is used to read QR codes to access your Personal NFTs.";
 NSLocationWhenInUseUsageDescription = "Your location is used to provide direction and distance to any Personal NFT hosted in this device.";
+CFBundleDisplayName = "Personal NFT";
 

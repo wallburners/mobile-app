@@ -7,4 +7,5 @@
 */
 NSCameraUsageDescription = "L'appareil photo permet de lire les QR code permettant d'accéder à vos Personal NFTs.";
 NSLocationWhenInUseUsageDescription = "Votre localisation permet d'indiquer la direction et la distance des Personal NFTs présents dans cet appareil.";
+CFBundleDisplayName = "Personal NFT";
 
