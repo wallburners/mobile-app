@@ -65,12 +65,6 @@
 			<dict>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>mobile-app</string>
-				</array>
-			</dict>
-			<dict>
-				<key>CFBundleURLSchemes</key>
-				<array>
 					<string>wallburners</string>
 				</array>
 			</dict>
