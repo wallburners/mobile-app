@@ -125,8 +125,8 @@ def enableHermes = project.ext.react.get("enableHermes", false);
  */
 def nativeArchitectures = project.getProperties().get("reactNativeDebugArchitectures")
 def appIdArray = [
-  'wallburners': 'com.wallburners',
-  'personalnft': 'io.personalnft'
+  'wallburners': 'art.wallburners.view',
+  'personalnft': 'io.personalnft.view'
 ];
 
 android {
