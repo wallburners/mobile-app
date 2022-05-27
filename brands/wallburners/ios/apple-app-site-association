@@ -1,0 +1,11 @@
+{
+  "applinks": {
+      "apps": [],
+      "details": [
+           {
+             "appIDs": [ "WD89548SXV.art.wallburners.view" ],
+             "paths": [ "/transfer/*" ]
+           }
+       ]
+   }
+}
