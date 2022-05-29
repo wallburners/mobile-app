@@ -18,4 +18,4 @@ jobs:
       working-directory: ios
       name: Install pod dependencies
     - name: React native build
-      run: "npx react-native run-ios"
+      run: "./run ios"
