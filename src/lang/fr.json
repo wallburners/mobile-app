@@ -2,6 +2,7 @@
   "wallburners": {
     "hello": "Salut",
     "close": "Fermer",
+    "mainTab": "BURN",
     "exclusiveContent": "CONTENU EXCLUSIF",
     "artworkLocation": "EMPLACEMENT DE L'OEUVRE",
     "manageBurn": "Gérer mon burn",
@@ -27,6 +28,7 @@
   "personalnft": {
     "hello": "Salut",
     "close": "Fermer",
+    "mainTab": "PERSONAL NFT",
     "exclusiveContent": "CONTENU EXCLUSIF",
     "artworkLocation": "EMPLACEMENT DE L'OEUVRE",
     "manageBurn": "Gérer mon burn",
