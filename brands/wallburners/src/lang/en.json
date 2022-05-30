@@ -1,0 +1,26 @@
+{
+  "hello": "hello",
+  "close": "Close",
+  "mainTab": "BURN",
+  "exclusiveContent": "EXCLUSIVE CONTENT",
+  "artworkLocation": "ARTWORK LOCATION",
+  "manageBurn": "Manage my burn",
+  "downloadCertificate": "Download authenticity certificate",
+  "scanAgain": "Scan another code",
+  "myBurns": "My burns",
+  "emptyMsg": "No artwork to display",
+  "loadingState": {
+    "fetching": "Validating data access",
+    "download": "Downloading encrypted data",
+    "decrypt": "Decrypting"
+  },
+  "noExclusiveContents": "No content to display",
+  "noBurnYet": "No artwork to display",
+  "notConnected": "Waiting for internet access ...",
+  "noAccessToBurn": "Can't access burn, please try again in 5 seconds",
+  "exclusiveContentError": "Error while fetching data",
+  "exclusiveContentMoved": "This burn has been transferred to another device",
+  "loadError": "Can't load content",
+  "refetch": "Try again",
+  "backToHome": "Back home"
+}

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
 import * as RNLocalize from 'react-native-localize';
-import Config from '../utils/Config';
 import en from "../lang/en.json"
 import fr from "../lang/fr.json"
 import App from '../app'
@@ -29,7 +28,7 @@ export const LanguageContextProvider: React.FC = ({children}) => {
     }, []);
 
     const value = {
-        ...languageObj[selectedLanguage as "en" | "fr"][Config.brand],
+        ...languageObj[selectedLanguage as "en" | "fr"],
     };
     return(
         <LanguageContext.Provider value={value}>

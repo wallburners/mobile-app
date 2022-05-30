@@ -1,0 +1,25 @@
+{
+  "hello": "hello",
+  "close": "Close",
+  "mainTab": "PERSONAL NFT",
+  "exclusiveContent": "EXCLUSIVE CONTENT",
+  "artworkLocation": "LOCATION",
+  "downloadCertificate": "Download authenticity certificate",
+  "scanAgain": "Scan another code",
+  "myBurns": "My Personal NFTs",
+  "emptyMsg": "No personal NFT to display",
+  "loadingState": {
+    "fetching": "Validating data access",
+    "download": "Downloading encrypted data",
+    "decrypt": "Decrypting"
+  },
+  "noExclusiveContents": "No content to display",
+  "noBurnYet": "No personal NFT to display",
+  "notConnected": "Waiting for internet access ...",
+  "noAccessToBurn": "Can't access personal NFT, please try again in 5 seconds",
+  "exclusiveContentError": "Error while fetching data",
+  "exclusiveContentMoved": "This personal NFT has been transferred to another device",
+  "loadError": "Can't load content",
+  "refetch": "Try again",
+  "backToHome": "Back home"
+}
