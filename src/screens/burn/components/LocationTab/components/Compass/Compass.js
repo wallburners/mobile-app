@@ -7,8 +7,7 @@ import { point } from "@turf/helpers";
 import CompassHeading from "react-native-compass-heading";
 
 export default function Compass({}) {
-  const { params } = useRoute();
-  const item = params.item;
+  const { params: item } = useRoute();
   const [compassHeading, setCompassHeading] = useState(0);
   const [location, setLocation] = useState(null);
   const [distance, setDistance] = useState(0);
