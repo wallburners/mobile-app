@@ -25,7 +25,7 @@ export default function BurnItem({ data }) {
             "/" +
             burnInfo.editions[0].total}
         </Text>
-        <Text style={style.name}>{burnInfo.artists[0].name}</Text>
+        <Text style={style.name}>{burnInfo.artists?.[0]?.name}</Text>
       </View>
     </TouchableOpacity>
   );
