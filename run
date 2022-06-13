@@ -23,6 +23,7 @@ displayName=`grep displayName app.json | sed 's/^.*": "//;s/"$//'`
 if [ "$platform" = "ios" ]; then
   sed -e 's/PRODUCT_BUNDLE_IDENTIFIER =.*$/PRODUCT_BUNDLE_IDENTIFIER = '$appId';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
   /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 '"$brand" ios/Wallburners/Info.plist
+  options="--configuration Release"
 fi
 
-./node_modules/.bin/react-native run-$platform $options --configuration Release
+./node_modules/.bin/react-native run-$platform $options
