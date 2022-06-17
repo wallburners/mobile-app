@@ -18,6 +18,7 @@ export default function Compass({}) {
   const degree_update_rate = 3;
 
   useEffect(() => {
+    let isMounted = true;
     CompassHeading.start(degree_update_rate, degree => {
       setCompassHeading(degree.heading - bearing);
     });
@@ -26,6 +27,7 @@ export default function Compass({}) {
       enableHighAccuracy: true,
       timeout: 15000,
     }).then(location => {
+      if (isMounted) {
         setLocation(location);
 
         const LAr = (Math.PI / 180) * location.latitude;
@@ -41,12 +43,14 @@ export default function Compass({}) {
         const point2 = point([item.burnInfo.long, item.burnInfo.lat]);
         bearing = rhumbBearing(point1, point2);
         burnAngle = angle - bearing;
-        //setCompassHeading(burnAngle);
-      })
-      .catch(error => {
-        const { code, message } = error;
+      }
+    }).catch(error => {
+      const { code, message } = error;
+      // CANCELLED happens when you switch out of tab too fast
+      if (code !== 'CANCELLED') {
         console.warn(code, message);
-      });
+      }
+    });
     /*
             - récupérer la librairie sensors pour accéder au magnetometre du téléphone
             - utiliser la librarie turfjs pour calculer l'angle entre la position du burn et la position actuelle du telephone en
@@ -56,6 +60,7 @@ export default function Compass({}) {
         
             * */
     return () => {
+      isMounted = false;
       CompassHeading.stop();
     };
   }, []);
