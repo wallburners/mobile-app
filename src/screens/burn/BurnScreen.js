@@ -65,7 +65,6 @@ const STATES = {
 
 export default function BurnScreen() {
   const { params: item } = useRoute();
-  const appState = useAppState();
   const { isConnected } = useNetInfo();
   const translation = useTranslation();
   const navigation = useNavigation();
@@ -89,7 +88,7 @@ export default function BurnScreen() {
     if (isConnected === false) {
       burnService.removeDecryptedFiles(item.burnId);
     }
-  }, [isConnected, appState]);
+  }, [isConnected]);
 
   useEffect(() => {
     async function mayMigrate() {
