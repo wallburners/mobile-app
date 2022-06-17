@@ -1,11 +1,11 @@
 {
   "hello": "Salut",
   "close": "Fermer",
-  "mainTab": "PERSONAL NFT",
+  "mainTab": "COVER",
   "exclusiveContent": "CONTENU EXCLUSIF",
   "artworkLocation": "EMPLACEMENT DE L'OEUVRE",
   "manageBurn": "Gérer mon burn",
-  "downloadCertificate": "Voir le certificat d'authenticité",
+  "downloadCertificate": "Voir le certificat",
   "scanAgain": "Scanner un autre code",
   "myBurns": "Mes burns",
   "emptyMsg": "Aucune oeuvre à afficher",

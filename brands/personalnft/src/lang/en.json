@@ -1,10 +1,10 @@
 {
   "hello": "hello",
   "close": "Close",
-  "mainTab": "PERSONAL NFT",
+  "mainTab": "COVER",
   "exclusiveContent": "EXCLUSIVE CONTENT",
   "artworkLocation": "LOCATION",
-  "downloadCertificate": "Download authenticity certificate",
+  "downloadCertificate": "Download certificate",
   "scanAgain": "Scan another code",
   "myBurns": "My Personal NFTs",
   "emptyMsg": "No personal NFT to display",
