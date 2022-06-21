@@ -15,6 +15,7 @@ import { theme } from "../../utils/theme";
 
 function QRCode({ navigation }) {
   const [deviceName, setDeviceName] = useState(null);
+  const [error, setError] = useState(null);
   const dimension = useWindowDimensions();
   const { scanQRCode } = useTranslation();
 
@@ -42,6 +43,9 @@ function QRCode({ navigation }) {
     msgText: {
       color: theme.fontColor,
     },
+    msgError: {
+      color: "red",
+    },
   });
 
   const onRead = async e => {
@@ -50,8 +54,14 @@ function QRCode({ navigation }) {
     const signednonce = dataSplit[0] + "-" + dataSplit[1];
     const burnId = dataSplit[2];
 
-    await burnService.burnHost(signednonce, burnId, deviceName);
-    navigation.navigate("Home");
+    
+    try {
+      await burnService.burnHost(signednonce, burnId, deviceName);
+      navigation.navigate("Home");
+    } catch (err) {
+      console.error(err.message);
+      setError(err);
+    }
   };
 
   return (
@@ -66,6 +76,11 @@ function QRCode({ navigation }) {
           reactivate={true}
           reactivateTimeout={3500}
         />
+        <View style={styles.msgContainer}>
+          { error !== null && (
+            <Text style={styles.msgError}>{ error.message }</Text>
+          )}
+        </View>
         <View style={styles.msgContainer}>
           <Text style={styles.msgText}>{ scanQRCode }</Text>
         </View>

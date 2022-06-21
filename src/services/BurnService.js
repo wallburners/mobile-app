@@ -31,46 +31,42 @@ class BurnService {
   }
 
   async burnHost(signednonce, burnId, deviceName) {
-    try {
-      const token = await new Promise(resolve => {
-        NativeModules.KeyVault.getHostToken(resolve);
-      });
-      console.log(`AppToken: ${token}, signedNonce: ${signednonce}`);
-      await new Promise(resolve => {
-        NativeModules.KeyVault.generatePrivateKey(async (privRep, pubKey) => {
-          const burnContent = { burnId, privRep, pubKey };
-          const burnInfo = await this.getBurnInfo(burnId);
+    const token = await new Promise(resolve => {
+      NativeModules.KeyVault.getHostToken(resolve);
+    });
+    console.log(`AppToken: ${token}, signedNonce: ${signednonce}`);
+    const burnInfo = await this.getBurnInfo(burnId);
+    await new Promise((resolve, reject) => {
+      NativeModules.KeyVault.generatePrivateKey((privRep, pubKey) => {
+        const burnContent = { burnId, privRep, pubKey };
 
-          try {
-            const r = await API.put(
-              Routes.burnHost(burnId),
-              {
-                publickey: "0x04" + pubKey,
-                signednonce: signednonce,
-                devicename: deviceName,
-              },
-              { headers: { Authorization: `Bearer wbr=${token}` } },
-            );
-            console.log(r.status);
-            console.log(r.data);
-          } catch (err) {
-            console.log(err);
-            console.log(err.response.data);
-          }
-          try {
-            //  Clean up files, just in case we are redownloading.
-            await this.removeFiles(burnId);
-            await storageService.addBurn({ ...burnContent, burnInfo });
-          } catch (err) {
-            console.log(`Problem adding burn: ${err.stack}`);
-          }
-          console.log(`BurnInfo stored for ${burnId}.`);
-          resolve();
+        API.put(
+            Routes.burnHost(burnId),
+            { publickey: "0x04" + pubKey, signednonce, devicename: deviceName },
+            { headers: { Authorization: `Bearer wbr=${token}` } },
+        ).then((r) => {
+          console.debug('Burn host request OK');
+          console.debug(r.status);
+          console.debug(r.data);
+          this.removeFiles(burnId).then(() => {
+            storageService.addBurn({ ...burnContent, burnInfo }).then(() => {
+              console.log(`BurnInfo stored for ${burnId}.`);
+              resolve();
+            }).catch((e) => {
+              console.warn(`Problem adding burn: ${e.stack}`);
+              resolve();
+            });
+          });
+        }).catch((err) => {
+          console.debug('Burn host request NOK');
+          console.log(err);
+          console.log(err.response.data);
+          console.log(typeof err.response.data[0].message);
+          this.removeFiles(burnId);
+          reject(new Error(err.response.data[0].message));
         });
       });
-    } catch (error) {
-      console.log("Can't call burnhost", error);
-    }
+    });
   }
 
   async burnContent(burnId, pubKey) {
