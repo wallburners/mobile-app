@@ -72,6 +72,7 @@ android/app/src/main/res/values/strings.xml
 ios/Wallburners/Images.xcassets/AppIcon.appiconset/icon-*.png
 ios/Wallburners/Images.xcassets/AppIcon.appiconset/Contents.json
 /app.json
+ios/Wallburners/Images.xcassets/SplashIcon.imageset/splash-*.png
 ios/en.lproj/InfoPlist.strings
 ios/fr.lproj/InfoPlist.strings
 ios/Wallburners/*.entitlements
