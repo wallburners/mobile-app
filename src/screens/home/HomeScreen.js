@@ -48,7 +48,7 @@ export default function HomeScreen({ route }) {
     let burnsFromStorage = await storageService.getBurns();
     if (burnsFromStorage.length === 0 && firstLoad) {
       setFirstLoad(false);
-      navigation.navigate("QR");
+      setTimeout(() => navigation.navigate("QR"), 10);
     } else {
       setBurns(burnsFromStorage);
     }
