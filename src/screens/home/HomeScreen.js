@@ -23,6 +23,7 @@ export default function HomeScreen({ route }) {
   const navigation = useNavigation();
   const [burns, setBurns] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [firstLoad, setFirstLoad] = useState(true);
 
   useEffect(() => {
     if (isFocused) {
@@ -45,7 +46,12 @@ export default function HomeScreen({ route }) {
   async function load() {
     setLoading(true);
     let burnsFromStorage = await storageService.getBurns();
-    setBurns(burnsFromStorage);
+    if (burnsFromStorage.length === 0 && firstLoad) {
+      setFirstLoad(false);
+      navigation.navigate("QR");
+    } else {
+      setBurns(burnsFromStorage);
+    }
     setLoading(false);
   }
 

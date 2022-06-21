@@ -6,16 +6,15 @@
   "artworkLocation": "EMPLACEMENT DE L'OEUVRE",
   "manageBurn": "Gérer mon burn",
   "downloadCertificate": "Voir le certificat d'authenticité",
-  "scanAgain": "Scanner un autre code",
+  "scanQRCode": "Scanner un QR code pour ajouter une oeuvre",
   "myBurns": "Mes burns",
-  "emptyMsg": "Aucune oeuvre à afficher",
+  "noBurnYet": "Aucune oeuvre à afficher, scanner un QR code pour en ajouter une",
   "loadingState": {
     "fetching": "Vérification des droits",
     "download": "Téléchargement du contenu chiffré",
     "decrypt": "Déchiffrement"
   },
   "noExclusiveContents": "Il n'y a pas de contenu à afficher",
-  "noBurnYet": "Aucune oeuvre à afficher",
   "notConnected": "Attente de connexion internet ...",
   "noAccessToBurn": "Pas d'accès pour le moment, veuillez réessayer dans 5 secondes",
   "exclusiveContentError": "Une erreur est survenue",

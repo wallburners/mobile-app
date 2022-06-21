@@ -6,16 +6,15 @@
   "artworkLocation": "ARTWORK LOCATION",
   "manageBurn": "Manage my burn",
   "downloadCertificate": "Download authenticity certificate",
-  "scanAgain": "Scan another code",
+  "scanQRCode": "Scan a QR code to add an artwork",
   "myBurns": "My burns",
-  "emptyMsg": "No artwork to display",
+  "noBurnYet": "No artwork to display, scan a QR code to add one",
   "loadingState": {
     "fetching": "Validating data access",
     "download": "Downloading encrypted data",
     "decrypt": "Decrypting"
   },
   "noExclusiveContents": "No content to display",
-  "noBurnYet": "No artwork to display",
   "notConnected": "Waiting for internet access ...",
   "noAccessToBurn": "Can't access burn, please try again in 5 seconds",
   "exclusiveContentError": "Error while fetching data",
