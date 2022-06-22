@@ -488,7 +488,7 @@
 				CODE_SIGN_ENTITLEMENTS = Wallburners/WallburnersDebug.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = WD89548SXV;
 				ENABLE_BITCODE = YES;
 				INFOPLIST_FILE = Wallburners/Info.plist;
@@ -522,7 +522,7 @@
 				CODE_SIGN_ENTITLEMENTS = Wallburners/Wallburners.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = WD89548SXV;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Wallburners/Info.plist;
