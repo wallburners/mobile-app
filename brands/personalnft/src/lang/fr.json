@@ -4,10 +4,9 @@
   "mainTab": "COVER",
   "exclusiveContent": "CONTENU EXCLUSIF",
   "artworkLocation": "EMPLACEMENT",
-  "manageBurn": "Gérer mon burn",
   "downloadCertificate": "Voir le certificat",
   "scanQRCode": "Scanner un QR code pour ajouter un personal NFT",
-  "myBurns": "Mes burns",
+  "myBurns": "Mes Personal NFT",
   "noBurnYet": "Aucun NFT à afficher, scanner un QR code pour en ajouter un",
   "loadingState": {
     "fetching": "Vérification des droits",
@@ -18,7 +17,7 @@
   "notConnected": "Attente de connexion internet ...",
   "noAccessToBurn": "Pas d'accès pour le moment, veuillez réessayer dans 5 secondes",
   "exclusiveContentError": "Une erreur est survenue",
-  "exclusiveContentMoved": "Ce burn a été transféré sur un autre device",
+  "exclusiveContentMoved": "Ce Personal NFT a été transféré sur un autre device",
   "loadError": "Impossible de charger le contenu",
   "refetch": "Réessayer",
   "backToHome": "Retour à l'accueil"
