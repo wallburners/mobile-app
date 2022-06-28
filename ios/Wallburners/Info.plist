@@ -25,7 +25,7 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>wallburners</string>
+				<string>personalnft</string>
 			</array>
 		</dict>
 	</array>

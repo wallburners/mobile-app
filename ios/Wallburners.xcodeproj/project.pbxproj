@@ -446,7 +446,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = art.wallburners.view;
+				PRODUCT_BUNDLE_IDENTIFIER = io.personalnft.view;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Wallburners.app/Wallburners";
 			};
@@ -473,7 +473,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = art.wallburners.view;
+				PRODUCT_BUNDLE_IDENTIFIER = io.personalnft.view;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Wallburners.app/Wallburners";
 			};
@@ -488,7 +488,7 @@
 				CODE_SIGN_ENTITLEMENTS = Wallburners/WallburnersDebug.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 19;
+				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = WD89548SXV;
 				ENABLE_BITCODE = YES;
 				INFOPLIST_FILE = Wallburners/Info.plist;
@@ -502,7 +502,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = art.wallburners.view;
+				PRODUCT_BUNDLE_IDENTIFIER = io.personalnft.view;
 				PRODUCT_NAME = Wallburners;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "Wallburners-Bridging-Header.h";
@@ -522,7 +522,7 @@
 				CODE_SIGN_ENTITLEMENTS = Wallburners/Wallburners.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 19;
+				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = WD89548SXV;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Wallburners/Info.plist;
@@ -536,7 +536,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = art.wallburners.view;
+				PRODUCT_BUNDLE_IDENTIFIER = io.personalnft.view;
 				PRODUCT_NAME = Wallburners;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "Wallburners-Bridging-Header.h";
