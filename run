@@ -1,18 +1,18 @@
 #!/bin/sh
-brand=${BRAND:-wallburners}
+BRAND=${BRAND:-wallburners}
 if [ $# -ne 1 ]; then
   echo "Need platform argument (ios or android)"
   exit 1
 fi
 platform=$1
-cp -R brands/${brand}/* .
+cp -R brands/${BRAND}/* .
 for p in ios android; do
   npx react-native set-icon --platform $p \
-      --path brands/$brand/src/img/app-icon-$p.png
+      --path brands/$BRAND/src/img/app-icon-$p.png
 done
-brand2appIdMap=`grep \'$brand\': android/app/build.gradle`
+brand2appIdMap=`grep \'$BRAND\': android/app/build.gradle`
 if [ -z brand2appIdMap ]; then
-  echo $brand should be in android/app/build.gradle
+  echo $BRAND should be in android/app/build.gradle
   exit 1
 fi
 appId=`echo "$brand2appIdMap" | sed "s/^.*: *'//;s/'.*$//"`
@@ -22,7 +22,7 @@ fi
 displayName=`grep displayName app.json | sed 's/^.*": "//;s/"$//'`
 if [ "$platform" = "ios" ]; then
   sed -e 's/PRODUCT_BUNDLE_IDENTIFIER =.*$/PRODUCT_BUNDLE_IDENTIFIER = '$appId';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
-  /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 '"$brand" ios/Wallburners/Info.plist
+  /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 '"$BRAND" ios/Wallburners/Info.plist
   options="--configuration Release"
 fi
 
