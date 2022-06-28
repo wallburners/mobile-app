@@ -20,6 +20,12 @@ const style = StyleSheet.create({
     justifyContent: "center",
     flex: 1,
   },
+  buttonContainer: {
+    justifyContent: "space-between",
+    marginTop: 30,
+    flexDirection: 'row',
+    width: "70%",
+  },
   loadingContainer: {
     position: "absolute",
     top: 0,

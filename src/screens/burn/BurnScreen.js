@@ -15,6 +15,7 @@ import Button from "../../components/Button/Button";
 import navigationContainer from "@react-navigation/native/src/NavigationContainer";
 import storageService from "../../services/StorageService";
 import { theme } from "../../utils/theme";
+import Config from "../../utils/Config";
 
 import locked from '../../img/locked-lottie.json';
 import unlocking from '../../img/unlocking-lottie.json';
@@ -26,41 +27,14 @@ const TabComponents = {
 };
 
 const STATES = {
-  IDLE: {
-    message: "Waiting",
-    loading: false,
-    error: false,
-  },
-  LOADING: {
-    message: "Loading",
-    loading: true,
-    error: false,
-  },
-  UNLOCKING: {
-    message: "Unlocking",
-    loading: true,
-    error: false,
-  },
-  ERROR: {
-    message: "Error",
-    loading: false,
-    error: true,
-  },
-  MOVED: {
-    message: "Burn moved",
-    loading: false,
-    error: true,
-  },
-  FINISHED: {
-    message: "Finished",
-    loading: true,
-    error: false,
-  },
-  NOACCESS: {
-    message: "No access to burn",
-    loading: false,
-    error: false,
-  },
+  IDLE: 0,
+  LOADING: 1,
+  UNLOCKING: 2,
+  ERROR: 3,
+  MOVED: 4,
+  FINISHED: 5,
+  NOACCESS: 6,
+  CONFIRM_DOWNLOAD: 7,
 };
 
 export default function BurnScreen() {
@@ -72,8 +46,10 @@ export default function BurnScreen() {
   const [activeTab, setActiveTab] = useState(0);
   const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
-  const [modalVisible, setModalVisible] = useState(false);
   const [loaderText, setLoaderText] = useState('');
+  const [downloadSize, setDownloadSize] = useState(0);
+  const [toDownload, setToDownload] = useState(0);
+  const [burnContent, setBurnContent] = useState([]);
 
   function handleOnChangeMenu(selectedTab) {
     setActiveTab(selectedTab.id);
@@ -98,7 +74,6 @@ export default function BurnScreen() {
   }, []);
 
   async function load({ force } = { force: false }) {
-    let burnContent;
     setPageState(STATES.LOADING);
     setLoaderText(translation.loadingState.fetching);
 
@@ -107,13 +82,14 @@ export default function BurnScreen() {
       await burnService.removeFiles(item.burnId);
     }
 
+    let bc;
     try {
-      const acces = await burnService.burnContent(item.burnId, item.pubKey);
+      bc = await burnService.burnContent(item.burnId, item.pubKey);
       //Test to avoid fetching files without accessible status
-      if (acces.exclusivecontents[0].status != "accessible") {
+      if (bc.exclusivecontents[0].status != "accessible") {
         setPageState(STATES.NOACCESS);
       } else {
-        burnContent = acces;
+        setBurnContent(bc);
       }
     } catch (error) {
       console.info(`Problem trying to get burncontent`, error);
@@ -129,25 +105,51 @@ export default function BurnScreen() {
 
       return setPageState(STATES.ERROR);
     }
-    let _files = [];
+    const toDL = await burnService.downloadList(
+      item.burnId,
+      bc.exclusivecontents,
+    );
+    if (toDL.length === 0) {
+      await decrypt(bc);
+    } else if (Config.confirmDownload) {
+      setDownloadSize(toDL.reduce(
+        (prev, content) => prev + content.size,
+        0,
+      ));
+      setPageState(STATES.CONFIRM_DOWNLOAD);
+      setToDownload(toDL);
+    } else {
+      await downloadAndDecrypt(toDL, bc);
+    }
+  }
 
+  async function downloadAndDecrypt(toDL, bc) {
+    setPageState(STATES.LOADING);
+    const download = toDL ?? toDownload;
     const start = Date.now();
-    const total = burnContent.exclusivecontents.length; 
+    const total = download.length;
     for (let i = 0; i < total; i++) {
       setLoaderText(`${translation.loadingState.download} ${i+1}/${total}`);
       await burnService.downloadFile(
         item.burnId,
-        burnContent.exclusivecontents[i],
+        download[i],
       );
     }
     console.log(`Downloaded in ${Date.now() - start}ms`);
+    await decrypt(bc);
+  }
 
-    for (let i = 0; i < burnContent.exclusivecontents.length; i++) {
+  async function decrypt(bc) {
+    const burnC = bc ?? burnContent;
+    let _files = [];
+    const total = burnC.exclusivecontents.length;
+    const start = Date.now();
+    for (let i = 0; i < total; i++) {
       setLoaderText(`${translation.loadingState.decrypt} ${i+1}/${total}`);
       let file = await burnService.decryptFile(
         item.burnId,
-        burnContent.exclusivecontents[i],
-        burnContent,
+        burnC.exclusivecontents[i],
+        burnC,
         item.pubKey,
         item.privRep,
       );
@@ -248,6 +250,34 @@ export default function BurnScreen() {
       );
     }
   }
+
+  function renderConfirmDownload() {
+    if (pageState === STATES.CONFIRM_DOWNLOAD) {
+      const sizeBytes = downloadSize.toString();
+      const unit = ['B', 'KB', 'MB', 'GB'][(sizeBytes.length / 3) >> 0];
+      const size = `${sizeBytes.slice(0, sizeBytes.length % 3)} ${unit}`;
+      return (
+        <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
+          <View style={style.statusContainer}>
+            <Text style={style.statusText}>
+              {translation.confirmDownload.message(size)}
+            </Text>
+            <View style={style.buttonContainer}>
+              <Button
+                label={translation.confirmDownload.ok}
+                onPress={() => downloadAndDecrypt()}
+              />
+              <Button
+                label={translation.confirmDownload.cancel}
+                onPress={() => navigation.goBack()}
+              />
+            </View>
+          </View>
+        </SafeAreaView>
+      );
+    }
+  }
+
   function render() {
     if (!isConnected) {
       return <Text style={style.statusText}>{translation.notConnected}</Text>;
@@ -259,6 +289,7 @@ export default function BurnScreen() {
         {renderMoved()}
         {renderPage()}
         {renderNoAccess()}
+        {renderConfirmDownload()}
       </>
     );
   }

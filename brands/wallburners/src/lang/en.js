@@ -1,0 +1,29 @@
+export default {
+  hello: "hello",
+  close: "Close",
+  mainTab: "BURN",
+  exclusiveContent: "EXCLUSIVE CONTENT",
+  artworkLocation: "ARTWORK LOCATION",
+  downloadCertificate: "Download authenticity certificate",
+  scanQRCode: "Scan a QR code to add an artwork",
+  myBurns: "My burns",
+  noBurnYet: "No artwork to display, scan a QR code to add one",
+  loadingState: {
+    fetching: "Validating data access",
+    download: "Downloading encrypted data",
+    decrypt: "Decrypting"
+  },
+  confirmDownload: {
+    message: (size) => `You are about to download ${size}.`,
+    ok: 'Dowload',
+    cancel: 'Cancel'
+  },
+  noExclusiveContents: "No content to display",
+  notConnected: "Waiting for internet access ...",
+  noAccessToBurn: "Can't access burn, please try again in 5 seconds",
+  exclusiveContentError: "Error while fetching data",
+  exclusiveContentMoved: "This burn has been transferred to another device",
+  loadError: "Can't load content",
+  refetch: "Try again",
+  backToHome: "Back home",
+};

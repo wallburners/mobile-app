@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import * as RNLocalize from 'react-native-localize';
-import en from "../lang/en.json"
-import fr from "../lang/fr.json"
+import en from "../lang/en.js"
+import fr from "../lang/fr.js"
 import App from '../app'
 
 type LanguageContextType = {
