@@ -76,12 +76,25 @@ class BurnService {
     return burnContent.data;
   }
 
-  async downloadFile(burnId, exclusiveContent, forceDownload = false) {
+  async downloadList(burnId, exclusiveContents) {
+    const dirName = this.getDirName(burnId).crypted;
+    const res = [];
+    for (let i = 0; i < exclusiveContents.length; i++) {
+      const [fileName] = exclusiveContents[i].url.split("/").slice(-1);
+      const fileExists = await RNFS.exists(`${dirName}/${fileName}`);
+      if (!fileExists) {
+        res.push(exclusiveContents[i]);
+      }
+    }
+    return res;
+  }
+
+  async downloadFile(burnId, exclusiveContent) {
     try {
       const dirName = this.getDirName(burnId).crypted;
       const [fileName] = exclusiveContent.url.split("/").slice(-1);
       let exists = await RNFS.exists(`${dirName}/${fileName}`);
-      if (!exists || forceDownload) {
+      if (!exists) {
         await RNFS.mkdir(dirName);
         await RNFS.downloadFile({
           fromUrl: exclusiveContent.url,

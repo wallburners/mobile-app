@@ -65,6 +65,7 @@ src/img/*-lottie.json
 src/img/app-icon-*
 src/lang/*
 src/utils/theme.js
+src/utils/Config.js
 android/app/src/main/res/mipmap-*
 android/app/src/main/res/values/colors-icon.xml
 android/app/src/main/AndroidManifest.xml
