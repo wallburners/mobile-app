@@ -6,7 +6,7 @@ export default {
   artworkLocation: "LOCATION",
   downloadCertificate: "Download certificate",
   scanQRCode: "Scan a QR code to add a personal NFT",
-  myBurns: "My Personal NFTs",
+  myBurns: "My collection",
   noBurnYet: "No personal NFT to display, scan a QR code to add one",
   loadingState: {
     fetching: "Validating data access",

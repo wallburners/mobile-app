@@ -6,7 +6,7 @@ export default {
   artworkLocation: "EMPLACEMENT DE L'OEUVRE",
   downloadCertificate: "Voir le certificat d'authenticité",
   scanQRCode: "Scanner un QR code pour ajouter une oeuvre",
-  myBurns: "Mes burns",
+  myBurns: "Ma collection",
   noBurnYet: "Aucune oeuvre à afficher, scanner un QR code pour en ajouter une",
   loadingState: {
     fetching: "Vérification des droits",

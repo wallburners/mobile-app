@@ -6,7 +6,7 @@ export default {
   artworkLocation: "ARTWORK LOCATION",
   downloadCertificate: "Download authenticity certificate",
   scanQRCode: "Scan a QR code to add an artwork",
-  myBurns: "My burns",
+  myBurns: "My collection",
   noBurnYet: "No artwork to display, scan a QR code to add one",
   loadingState: {
     fetching: "Validating data access",
