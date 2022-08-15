@@ -14,3 +14,5 @@ BRAND=personalnft ./run ios|android
 If no BRAND provided, uses wallburners
 I kept the npm run ios|android but they don't apply the branding, use with
 extreme caution.
+
+To test on int/pp, change domain in file brands/$BRAND/src/utils/Config.js
