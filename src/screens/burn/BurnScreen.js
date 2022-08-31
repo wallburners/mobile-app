@@ -62,13 +62,13 @@ export default function BurnScreen() {
       load();
     }
     if (isConnected === false) {
-      burnService.removeDecryptedFiles(item.burnId);
+      burnService.removeDecryptedFiles(item);
     }
   }, [isConnected]);
 
   useEffect(() => {
     async function mayMigrate() {
-      await burnService.migrateIfNeeded(item.burnId);
+      await burnService.migrateIfNeeded(item);
     }
     mayMigrate();
   }, []);
@@ -77,14 +77,13 @@ export default function BurnScreen() {
     setPageState(STATES.LOADING);
     setLoaderText(translation.loadingState.fetching);
 
-
     if (force) {
-      await burnService.removeFiles(item.burnId);
+      await burnService.removeFiles(item);
     }
 
     let bc;
     try {
-      bc = await burnService.burnContent(item.burnId, item.pubKey);
+      bc = await burnService.burnContent(item);
       //Test to avoid fetching files without accessible status
       if (bc.exclusivecontents[0].status != "accessible") {
         setPageState(STATES.NOACCESS);
@@ -95,18 +94,18 @@ export default function BurnScreen() {
       console.info(`Problem trying to get burncontent`, error);
       if (error.response.status === 404) {
         try {
-          await burnService.removeFiles(item.burnId);
+          await burnService.removeFiles(item);
         } catch (error) {
           console.error("Can't remove burn files", error);
         }
-        await storageService.removeBurn(item.burnId);
+        await storageService.removeBurn(item);
         return setPageState(STATES.MOVED);
       }
 
       return setPageState(STATES.ERROR);
     }
     const toDL = await burnService.downloadList(
-      item.burnId,
+      item,
       bc.exclusivecontents,
     );
     if (toDL.length === 0) {
@@ -131,7 +130,7 @@ export default function BurnScreen() {
     for (let i = 0; i < total; i++) {
       setLoaderText(`${translation.loadingState.download} ${i+1}/${total}`);
       await burnService.downloadFile(
-        item.burnId,
+        item,
         download[i],
       );
     }
@@ -147,7 +146,7 @@ export default function BurnScreen() {
     for (let i = 0; i < total; i++) {
       setLoaderText(`${translation.loadingState.decrypt} ${i+1}/${total}`);
       let file = await burnService.decryptFile(
-        item.burnId,
+        item,
         burnC.exclusivecontents[i],
         burnC,
         item.pubKey,

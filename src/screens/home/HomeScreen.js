@@ -35,7 +35,7 @@ export default function HomeScreen({ route }) {
     let burnsFromStorage = await storageService.getBurns();
     burnsFromStorage.map(async item => {
       try {
-        await burnService.removeFiles(item.burnId);
+        await burnService.removeFiles(item);
       } catch (error) {
         console.error("can't remove files", error);
       }

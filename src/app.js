@@ -28,7 +28,7 @@ BackgroundTimer.runBackgroundTimer(async () => {
       let storedBurns = await storageService.getBurns();
       if (storedBurns?.length) {
         for (let i = 0; i < storedBurns.length; i++) {
-          await burnService.removeDecryptedFiles(storedBurns[i].burnId);
+          await burnService.removeDecryptedFiles(storedBurns[i]);
         }
       }
       //  Not a good idea: BackgroundTimer.stopBackgroundTimer();

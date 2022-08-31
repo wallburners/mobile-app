@@ -49,14 +49,13 @@ function QRCode({ navigation }) {
   });
 
   const onRead = async e => {
-    const data = e.data.toString().replace(/^[a-z]*:\/\//,'');
-    const dataSplit = data.split("-", 3);
+    const data = e.data.toString().replace(/^.*\/transfer\//,'');
+    const dataSplit = data.split("-", 2);
     const signednonce = dataSplit[0] + "-" + dataSplit[1];
-    const burnId = dataSplit[2];
-
+    console.debug(`Signed nonce: ${signednonce}`);
     
     try {
-      await burnService.burnHost(signednonce, burnId, deviceName);
+      await burnService.burnHost(signednonce, deviceName);
       navigation.navigate("Home");
     } catch (err) {
       console.error(err.message);

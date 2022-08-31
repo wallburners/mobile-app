@@ -7,50 +7,79 @@ import RNFS from "react-native-fs";
 const CERT_FILE_NAME = "1-01_authent.pdf";
 
 class BurnService {
-  getDirName(burnId) {
-    const dirName = `${RNFS.CachesDirectoryPath}/${burnId}`;
+  getDirName({ editionId, rank }) {
+    const dirName = `${RNFS.CachesDirectoryPath}/${editionId}/${rank}`;
     return {
       crypted: dirName,
       decrypted: dirName + "/decrypted",
     };
   }
 
-  async getBurnInfo(burnId) {
-    let response = await API.get(Routes.burn(burnId));
-    return response.data;
-  }
-
-  async migrateIfNeeded(burnId) {
-    const oldDirName = `${RNFS.CachesDirectoryPath}R/${burnId}`;
-    const dirName = `${RNFS.CachesDirectoryPath}/${burnId}`;
-    const old = await RNFS.exists(oldDirName);
-    if (old) {
-      console.log(`File migration: ${oldDirName} -> ${dirName}`);
-      await RNFS.moveFile(oldDirName, dirName);
+  async moveAll(srcFile, dstFile) {
+    console.debug(`Move ${srcFile} -> ${dstFile}`);
+    const dstExists = await RNFS.exists(dstFile);
+    const srcDir = (await RNFS.stat(srcFile)).isDirectory();
+    if (srcDir) {
+      if (dstExists) {
+        await RNFS.unlink(dstFile);
+      }
+      await RNFS.mkdir(dstFile);
+      let fileList = await RNFS.readDir(srcFile);
+      for (let i = 0; i < fileList.length; i++) {
+        const file = fileList[i];
+        await this.moveAll(file.path, dstFile + "/" + file.name);
+      }
+      await RNFS.unlink(srcFile);
+    } else {
+      await RNFS.moveFile(srcFile, dstFile);
     }
   }
 
-  async burnHost(signednonce, burnId, deviceName) {
+  async migrateIfNeeded({ editionId, rank, burnId }) {
+    let oldDirName = `${RNFS.CachesDirectoryPath}R/${burnId}`;
+    let old = await RNFS.exists(oldDirName);
+    if (!old) {
+      oldDirName = `${RNFS.CachesDirectoryPath}/${burnId}`;
+      old = await RNFS.exists(oldDirName);
+    }
+    const dirName = `${RNFS.CachesDirectoryPath}/${editionId}/${rank}`;
+    if (old) {
+      console.log(`File migration: ${oldDirName} -> ${dirName}`);
+      try {
+        await this.moveAll(oldDirName, dirName);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  }
+
+  async burnHost(signednonce, deviceName) {
     const token = await new Promise(resolve => {
       NativeModules.KeyVault.getHostToken(resolve);
     });
     console.log(`AppToken: ${token}, signedNonce: ${signednonce}`);
-    const burnInfo = await this.getBurnInfo(burnId);
     await new Promise((resolve, reject) => {
       NativeModules.KeyVault.generatePrivateKey((privRep, pubKey) => {
-        const burnContent = { burnId, privRep, pubKey };
-
         API.put(
-            Routes.burnHost(burnId),
-            { publickey: "0x04" + pubKey, signednonce, devicename: deviceName },
+            Routes.burnHost,
+            { publickey: `0x04${pubKey}`, signednonce, devicename: deviceName },
             { headers: { Authorization: `Bearer wbr=${token}` } },
         ).then((r) => {
-          console.debug('Burn host request OK');
-          console.debug(r.status);
-          console.debug(r.data);
-          this.removeFiles(burnId).then(() => {
-            storageService.addBurn({ ...burnContent, burnInfo }).then(() => {
-              console.log(`BurnInfo stored for ${burnId}.`);
+          const work = r.data;
+          console.debug(
+            `Burn host request OK: ${r.status}. Data: ${JSON.stringify(work)}`,
+          );
+          const burn = {
+            burnInfo: work,
+            burnId: work.editions[0].burns[0].id,
+            editionId: work.editions[0].id,
+            rank: work.editions[0].burns[0].rank,
+            pubKey,
+            privRep,
+          };
+          this.removeFiles(burn).then(() => {
+            storageService.addBurn(burn).then(() => {
+              console.log(`Info stored for ${burn.editionId}/${burn.rank}.`);
               resolve();
             }).catch((e) => {
               console.warn(`Problem adding burn: ${e.stack}`);
@@ -69,15 +98,19 @@ class BurnService {
     });
   }
 
-  async burnContent(burnId, pubKey) {
+  async burnContent({ editionId, rank, pubKey }) {
     //Pas utiliser si pas accesible
-    console.log(`Getting burncontent for ${burnId}/${pubKey}`);
-    const burnContent = await API.get(Routes.burnContent(burnId, pubKey));
+    console.log(`Getting burncontent for ${editionId}/${rank}/${pubKey}`);
+    const burnContent = await API.get(Routes.burnContent(
+      editionId,
+      rank,
+      pubKey,
+    ));
     return burnContent.data;
   }
 
-  async downloadList(burnId, exclusiveContents) {
-    const dirName = this.getDirName(burnId).crypted;
+  async downloadList(burn, exclusiveContents) {
+    const dirName = this.getDirName(burn).crypted;
     const res = [];
     for (let i = 0; i < exclusiveContents.length; i++) {
       const [fileName] = exclusiveContents[i].url.split("/").slice(-1);
@@ -89,9 +122,9 @@ class BurnService {
     return res;
   }
 
-  async downloadFile(burnId, exclusiveContent) {
+  async downloadFile(burn, exclusiveContent) {
     try {
-      const dirName = this.getDirName(burnId).crypted;
+      const dirName = this.getDirName(burn).crypted;
       const [fileName] = exclusiveContent.url.split("/").slice(-1);
       let exists = await RNFS.exists(`${dirName}/${fileName}`);
       if (!exists) {
@@ -107,8 +140,8 @@ class BurnService {
     }
   }
 
-  async decryptFile(burnId, exclusiveContent, burnContent, pubKey, privRep) {
-    let dirName = this.getDirName(burnId);
+  async decryptFile(burn, exclusiveContent, burnContent, pubKey, privRep) {
+    let dirName = this.getDirName(burn);
     let [fileName] = exclusiveContent.url.split("/").slice(-1);
     let decryptedFilePath = dirName.decrypted + "/" + fileName;
     let fileObject = {
@@ -144,14 +177,14 @@ class BurnService {
     return fileObject;
   }
 
-  async removeFiles(burnId) {
+  async removeFiles(burn) {
     //  Decrypted folder is inside this one...
-    let dirName = this.getDirName(burnId).crypted;
+    let dirName = this.getDirName(burn).crypted;
     return this.remove(dirName);
   }
 
-  async removeDecryptedFiles(burnId) {
-    let dirName = this.getDirName(burnId).decrypted;
+  async removeDecryptedFiles(burn) {
+    let dirName = this.getDirName(burn).decrypted;
     return this.remove(dirName);
   }
 
