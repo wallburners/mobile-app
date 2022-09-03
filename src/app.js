@@ -8,6 +8,7 @@ import burnScreen from "./screens/burn/BurnScreen";
 import qrScreen from "./screens/qr/QRScreen";
 import homeScreen from "./screens/home/HomeScreen";
 import deeplinkScreen from "./screens/home/deeplinkScreen/DeeplinkScreen";
+import imageScreen from "./screens/image/ImageScreen";
 import storageService from "./services/StorageService";
 import useAppState from "./hooks/useAppState";
 import burnService from "./services/BurnService";
@@ -96,6 +97,11 @@ export default function app({ navigation }) {
             name="QR"
             component={qrScreen}
             options={commonOptions}
+          />
+          <Stack.Screen
+            name="ImageView"
+            component={imageScreen}
+            options={{ presentation: "modal", headerShown: false }}
           />
         </Stack.Navigator>
       </NavigationContainer>

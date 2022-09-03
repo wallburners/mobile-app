@@ -7,22 +7,25 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 import React, { useState } from "react";
-import LightBox from "../../../../../../components/Lightbox/Lightbox";
 import style from "./ImageWithLightboxStyle";
 import { useTranslation } from "../../../../../../context/LanguageContext";
 import FullWidthImage from "../../../../../../components/FullWithImage/FullWithImage";
 
 export default function ImageWithLightbox({ path, forceReload }) {
   const dimension = useWindowDimensions();
+  const navigation = useNavigation();
   const { loadError, refetch } = useTranslation();
-  const [showLightbox, setShowLightbox] = useState(false);
   const [error, setError] = useState(false);
 
   function renderImage() {
     if (!error) {
       return (
-        <TouchableHighlight onPress={() => setShowLightbox(true)}>
+        <TouchableHighlight onPress={() => navigation.navigate(
+          'ImageView',
+          { path },
+        )}>
           <FullWidthImage url={path} onError={() => setError(true)} />
         </TouchableHighlight>
       );
@@ -44,9 +47,6 @@ export default function ImageWithLightbox({ path, forceReload }) {
 
   return (
     <>
-      {showLightbox && (
-        <LightBox onClose={() => setShowLightbox(false)} url={path} />
-      )}
       {renderImage()}
       {renderError()}
     </>

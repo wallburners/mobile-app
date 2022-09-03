@@ -1,4 +1,3 @@
-import Lightbox from "../../../../components/Lightbox/Lightbox";
 import {
   Image,
   ImageBackground,
@@ -8,6 +7,7 @@ import {
   View,
 } from "react-native";
 import RenderHtml from "react-native-render-html";
+import { useNavigation } from "@react-navigation/native";
 import React, { useState, useCallback } from "react";
 import style from "./BurnTabStyle";
 import FullWidthImage from "../../../../components/FullWithImage/FullWithImage";
@@ -17,20 +17,18 @@ const BORDER_PADDING = theme.mainImageBorder ? 30 : 0;
 const supportedURL = "https://google.com";
 
 export default function BurnTab({ item, files }) {
-  const [showLightbox, setShowLightbox] = useState(false);
-
+  const navigation = useNavigation();
   const imageUrl = files[0].path;
 
   return (
     <>
-      {showLightbox && (
-        <Lightbox url={`file://${imageUrl}`}
-                  onClose={() => setShowLightbox(false)} />
-      )}
       <ScrollView>
         <TouchableOpacity
           style={[style.imageContainer, { padding: BORDER_PADDING / 2 }]}
-          onPress={() => setShowLightbox(true)}
+          onPress={() => navigation.navigate(
+            'ImageView',
+            {path: `file://${imageUrl}`},
+          )}
         >
           <FullWidthImage url={`file://${imageUrl}`} horizontalPadding={BORDER_PADDING} />
         </TouchableOpacity>
