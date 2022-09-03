@@ -26,7 +26,7 @@ export default function BurnTab({ item, files }) {
         <TouchableOpacity
           style={[style.imageContainer, { padding: BORDER_PADDING / 2 }]}
           onPress={() => navigation.navigate(
-            'ImageView',
+            'Modal',
             {path: `file://${imageUrl}`},
           )}
         >

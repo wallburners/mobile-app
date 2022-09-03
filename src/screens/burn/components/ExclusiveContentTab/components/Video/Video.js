@@ -1,35 +1,21 @@
-import { Image, TouchableHighlight, View } from "react-native";
-import React, { useState } from "react";
+import { Image, TouchableHighlight } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import React, { useState, useEffect } from "react";
 import FullWidthImage from "../../../../../../components/FullWithImage/FullWithImage";
-import WebView from "react-native-webview";
 import PlayButton from "../../../../../../img/playbutton.png";
 import style from "./VideoStyle";
 
 export default function Video({ path, thumbUrl }) {
-  const [showVideo, setShowVideo] = useState();
-  const [size, setSize] = useState({});
+  const navigation = useNavigation();
 
   return (
-    <>
-      {showVideo ? (
-        <WebView
-          mixedContentMode="always"
-          originWhitelist={["*"]}
-          allowsFullscreenVideo={true}
-          allowUniversalAccessFromFileURLs={true}
-          allowFileAccessFromFileURLs={true}
-          source={{
-            uri: path,
-          }}
-          style={size}
-        />
-      ) : (
-        <TouchableHighlight onPress={() => setShowVideo(true)}>
-          <FullWidthImage url={thumbUrl} onSize={setSize}>
-            <Image style={style.playButton} source={PlayButton} />
-          </FullWidthImage>
-        </TouchableHighlight>
+    <TouchableHighlight
+      onPress={() => navigation.navigate(
+        'Modal',
+        { path, type: 'video'},
       )}
-    </>
+    >
+      <FullWidthImage url={thumbUrl} />
+    </TouchableHighlight>
   );
 }

@@ -23,7 +23,7 @@ export default function ImageWithLightbox({ path, forceReload }) {
     if (!error) {
       return (
         <TouchableHighlight onPress={() => navigation.navigate(
-          'ImageView',
+          'Modal',
           { path },
         )}>
           <FullWidthImage url={path} onError={() => setError(true)} />

@@ -1,0 +1,60 @@
+import React, { useEffect, useState } from "react";
+import {
+  Image,
+  SafeAreaView,
+  Text,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
+} from "react-native";
+import style from "./ModalScreenStyle";
+import ImageZoom from "react-native-image-pan-zoom";
+import Video from "react-native-video";
+import Orientation from "react-native-orientation-locker";
+
+export default function ModalScreen({ route, navigation }) {
+  const { path: url, type } = route.params;
+  const dimension = useWindowDimensions();
+
+  useEffect(() => {
+    Orientation.unlockAllOrientations();
+  }, []);
+
+  return (
+    <SafeAreaView style={{flex: 1}}>
+      <View style={style.container}>
+        <TouchableOpacity
+          style={style.buttonContainer}
+          onPress={() => {
+            Orientation.lockToPortrait();
+            navigation.goBack();
+          }}>
+          <Text style={style.closeButton}>X</Text>
+        </TouchableOpacity>
+        { type === 'video' ? (
+          <Video source={{ uri: url }}
+                 resizeMode='contain'
+                 controls={true}
+                 style={style.video}
+          />
+        ) : (
+          <ImageZoom
+            style={{flex: 1}}
+            cropWidth={dimension.width}
+            cropHeight={dimension.height}
+            imageWidth={dimension.width}
+            imageHeight={dimension.height}>
+            <Image
+              source={{uri: url}}
+              style={{
+                width: dimension.width,
+                height: "100%",
+                resizeMode: "contain",
+              }}
+            />
+          </ImageZoom>
+        )}
+      </View>
+    </SafeAreaView>
+  );
+}
