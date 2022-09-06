@@ -8,6 +8,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 import style from "./ModalScreenStyle";
+import { theme } from "../../utils/theme";
 import ImageZoom from "react-native-image-pan-zoom";
 import Video from "react-native-video";
 import Orientation from "react-native-orientation-locker";
