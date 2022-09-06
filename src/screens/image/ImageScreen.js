@@ -8,6 +8,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { useTranslation } from "../../context/LanguageContext";
+import { theme } from "../../utils/theme";
 import { useNavigation } from "@react-navigation/native";
 import style from "./ImageScreenStyle";
 import ImageZoom from "react-native-image-pan-zoom";
@@ -23,7 +24,7 @@ export default function ImageScreen({ route, navigation }) {
   }, []);
 
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{backgroundColor: theme.backgroundColor, flex: 1}}>
       <View style={style.container}>
         <TouchableOpacity
           style={style.buttonContainer}

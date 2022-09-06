@@ -101,7 +101,7 @@ export default function app({ navigation }) {
           <Stack.Screen
             name="ImageView"
             component={imageScreen}
-            options={{ presentation: "modal", headerShown: false }}
+            options={{ headerShown: false }}
           />
         </Stack.Navigator>
       </NavigationContainer>
