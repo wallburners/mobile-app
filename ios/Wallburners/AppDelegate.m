@@ -25,6 +25,29 @@ static void InitializeFlipper(UIApplication *application) {
 }
 #endif
 
+static void protectWithTextField(UIView *view) {
+  // UITextField to protect against screenshots. See
+  // https://github.com/devCracker/ScreenGuard-iOS
+  UITextField *secureTF = [UITextField new];
+  secureTF.backgroundColor = UIColor.redColor;
+  secureTF.translatesAutoresizingMaskIntoConstraints = true;
+  secureTF.secureTextEntry = true;
+  
+  [view addSubview: secureTF];
+  secureTF.userInteractionEnabled = false;
+  [view sendSubviewToBack:secureTF];
+  [view.layer.superlayer addSublayer:secureTF.layer];
+  [secureTF.layer.sublayers.firstObject addSublayer:view.layer];
+  
+  [secureTF.topAnchor constraintEqualToAnchor:view.topAnchor constant:0].active = true;
+  [secureTF.bottomAnchor constraintEqualToAnchor:view.bottomAnchor
+                         constant:0].active = true;
+  [secureTF.leadingAnchor constraintEqualToAnchor:view.leadingAnchor
+                                         constant:0].active = true;
+  [secureTF.trailingAnchor constraintEqualToAnchor:view.trailingAnchor
+                                          constant:0].active = true;
+}
+
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -49,6 +72,11 @@ static void InitializeFlipper(UIApplication *application) {
   UIViewController *rootViewController = [UIViewController new];
   rootViewController.view = rootView;
   self.window.rootViewController = rootViewController;
+  // Trying to protect rootView this way fails (app crashes right away)
+  // because there is a cycle in layers
+  for (UIView* v in rootView.subviews) {
+    protectWithTextField(v);
+  }
   [self.window makeKeyAndVisible];
   return YES;
 }

@@ -21,7 +21,7 @@ export default function ModalScreen({ route, navigation }) {
   }, []);
 
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{backgroundColor: theme.backgroundColor, flex: 1}}>
       <View style={style.container}>
         <TouchableOpacity
           style={style.buttonContainer}
