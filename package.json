@@ -58,5 +58,25 @@
   },
   "jest": {
     "preset": "react-native"
+  },
+  "rnx-kit": {
+    "reactNativeVersion": "^0.67",
+    "kitType": "app",
+    "capabilities": [
+      "babel-preset-react-native",
+      "core",
+      "core-android",
+      "core-ios",
+      "filesystem",
+      "gestures",
+      "html",
+      "jest",
+      "navigation/native",
+      "netinfo",
+      "react",
+      "safe-area",
+      "screens",
+      "storage"
+    ]
   }
 }
