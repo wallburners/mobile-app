@@ -33,15 +33,21 @@ function QRCode({ navigation }) {
 
   const styles = StyleSheet.create({
     sectionContainer: {
-      flex: 1,
-    },
-    sectionTitle: {
-      fontSize: 24,
-      fontWeight: "600",
-      color: "#FFFFFF",
+      display: "flex",
     },
     camera: {
-      height: "100%",
+      height: dimension.width,
+      width: dimension.width,
+    },
+    frame: {
+      position: 'absolute',
+      width: 300,
+      height: 300,
+      top: (dimension.width - 300 ) / 2,
+      left: (dimension.width - 300 ) / 2,
+      borderWidth: 3,
+      borderStyle: 'solid',
+      borderColor: 'white',
     },
     msgContainer: {
       flexDirection: "row",
@@ -113,6 +119,7 @@ function QRCode({ navigation }) {
           frameProcessor={frameProcessor}
           frameProcessorFps={5}
         />
+        <View style={styles.frame} />
         <View style={styles.msgContainer}>
           { error !== null && (
             <Text style={styles.msgError}>{ error.message }</Text>
