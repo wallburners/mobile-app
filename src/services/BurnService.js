@@ -88,10 +88,8 @@ class BurnService {
           });
         }).catch((err) => {
           console.debug('Burn host request NOK');
-          console.log(err);
-          console.log(err.response.data);
-          console.log(typeof err.response.data[0].message);
-          this.removeFiles(burnId);
+          console.debug(err);
+          console.debug(err.response.data);
           reject(new Error(err.response.data[0].message));
         });
       });
