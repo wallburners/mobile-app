@@ -6,10 +6,6 @@ if [ $# -ne 1 ]; then
 fi
 platform=$1
 cp -R brands/${BRAND}/* .
-for p in ios android; do
-  npx react-native set-icon --platform $p \
-      --path brands/$BRAND/src/img/app-icon-$p.png
-done
 brand2appIdMap=`grep \'$BRAND\': android/app/build.gradle`
 if [ -z brand2appIdMap ]; then
   echo $BRAND should be in android/app/build.gradle
@@ -26,4 +22,4 @@ if [ "$platform" = "ios" ]; then
   options="--configuration Release"
 fi
 
-./node_modules/.bin/react-native run-$platform $options
+npx react-native run-$platform $options
