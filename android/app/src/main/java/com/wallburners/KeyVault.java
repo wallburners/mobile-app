@@ -287,9 +287,10 @@ public class KeyVault extends ReactContextBaseJavaModule {
         byte[] sharedSecret = ka.generateSecret();
         Log.d(TAG, "Shared secret is : " + formatHex(sharedSecret));
         byte[] iv = parseHex(ivHex);
-        Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+        Cipher cipher = Cipher.getInstance("AES/CBC/NoPadding");
         SecretKey secret = new SecretKeySpec(sharedSecret, 0, sharedSecret.length, "AES");
         cipher.init(Cipher.DECRYPT_MODE, secret, new IvParameterSpec(iv));
+
         final CipherInputStream cis = new CipherInputStream(encryptedStream, cipher);
         byte[] buf = new byte[8192];
         int length;
