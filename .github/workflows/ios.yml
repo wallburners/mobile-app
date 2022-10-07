@@ -13,7 +13,7 @@ jobs:
       uses: actions/setup-node@v1
       with:
         node-version: 17.x
-    - run: npm install --legacy-peer-deps
+    - run: yarn
     - run: xcode-select -p
     - run: pod install
       working-directory: ios
