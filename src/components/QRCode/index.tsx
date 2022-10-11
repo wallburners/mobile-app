@@ -15,17 +15,20 @@ import { runOnJS } from 'react-native-reanimated';
 import { scanBarcodes, BarcodeFormat } from 'vision-camera-code-scanner';
 import DeviceInfo from "react-native-device-info";
 
+import Loader from '../../components/Loader/Loader';
 import { useTranslation } from "../../context/LanguageContext";
 import burnService from "../../services/BurnService";
 import { theme } from "../../utils/theme";
 
 function QRCode({ navigation }) {
   const [error, setError] = useState(null);
+  const [processing, setProcessing] = useState(false);
   const dimension = useWindowDimensions();
   const { scanQRCode } = useTranslation();
   const [hasPermission, setHasPermission] = React.useState(false);
   const { back: camera } = useCameraDevices();
   let deviceName;
+  let locked = false;
 
   DeviceInfo.getDeviceName().then(name => {
     deviceName = name;
@@ -67,17 +70,17 @@ function QRCode({ navigation }) {
       const status = await Camera.requestCameraPermission();
       setHasPermission(status === 'authorized');
     })();
+    return (() => { locked = false; });
   }, []);
-
-  let processing = false;
 
   const onBarCode = (readData) => {
     // avoid processing on each frame
-    if (processing) {
-      console.debug(`Already processing. Ignored ${readData}`);
+    if (processing || locked) {
+      console.debug(`Already processing (${processing}/${locked}). Ignored ${readData}`);
       return;
     } else {
-      processing = true;
+      locked = true;
+      setProcessing(true);
     }
     const data = readData.toString().replace(/^.*\/transfer\//,'');
     const dataSplit = data.split("-", 2);
@@ -87,11 +90,11 @@ function QRCode({ navigation }) {
     (async () => {
       try {
         await burnService.burnHost(signednonce, deviceName);
-        processing = false;
         navigation.navigate("Home");
       } catch (err) {
         setError(err);
-        processing = false;
+        setProcessing(false);
+        locked = false;
       }
     })();
   }
@@ -115,7 +118,7 @@ function QRCode({ navigation }) {
         <Camera
           style={styles.camera}
           device={camera}
-          isActive={true}
+          isActive={!processing}
           frameProcessor={frameProcessor}
           frameProcessorFps={5}
         />
@@ -128,6 +131,11 @@ function QRCode({ navigation }) {
         <View style={styles.msgContainer}>
           <Text style={styles.msgText}>{ scanQRCode }</Text>
         </View>
+        { processing && (
+          <View style={styles.msgContainer}>
+            <Loader size='large' />
+          </View>
+        )}
       </View>
     </SafeAreaView>
   ));
