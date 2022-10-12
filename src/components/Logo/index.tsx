@@ -20,7 +20,7 @@ function Logo() {
           source={require(`../../img/logo.png`)}
         />
         { clicCount % 6 === 0 && (
-          <Text>{JSON.stringify(config)}</Text>
+          <Text style={styles.text}>{JSON.stringify(config)}</Text>
         )}
       </TouchableOpacity>
     </SafeAreaView>
@@ -33,6 +33,9 @@ const styles = StyleSheet.create({
   },
   logo: {
     backgroundColor: theme.backgroundColor,
+  },
+  text: {
+    color: theme.fontColor,
   },
 });
 
