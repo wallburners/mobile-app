@@ -1,14 +1,28 @@
-import React, {Component} from 'react';
-import {SafeAreaView, StyleSheet, Image} from 'react-native';
-import {theme} from '../../utils/theme';
+import { useState } from 'react';
+import {
+  Image,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
+import { theme } from '../../utils/theme';
+import config from '../../utils/Config';
 
 function Logo() {
+  const [clicCount, setClicCount] = useState(1);
+
   return (
     <SafeAreaView>
-      <Image
-        style={styles.logo}
-        source={require(`../../img/logo.png`)}
-      />
+      <TouchableOpacity onPress={() => setClicCount(clicCount + 1)} >
+        <Image
+          style={styles.logo}
+          source={require(`../../img/logo.png`)}
+        />
+        { clicCount % 6 === 0 && (
+          <Text>{JSON.stringify(config)}</Text>
+        )}
+      </TouchableOpacity>
     </SafeAreaView>
   );
 }
