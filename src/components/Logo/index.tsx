@@ -4,7 +4,7 @@ import {
   SafeAreaView,
   StyleSheet,
   Text,
-  TouchableOpacity,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import { theme } from '../../utils/theme';
 import config from '../../utils/Config';
@@ -14,15 +14,15 @@ function Logo() {
 
   return (
     <SafeAreaView>
-      <TouchableOpacity onPress={() => setClicCount(clicCount + 1)} >
+      <TouchableWithoutFeedback onPress={() => setClicCount(clicCount + 1)} >
         <Image
           style={styles.logo}
           source={require(`../../img/logo.png`)}
         />
-        { clicCount % 6 === 0 && (
-          <Text style={styles.text}>{JSON.stringify(config)}</Text>
-        )}
-      </TouchableOpacity>
+      </TouchableWithoutFeedback>
+      { clicCount % 6 === 0 && (
+        <Text style={styles.text}>{JSON.stringify(config)}</Text>
+      )}
     </SafeAreaView>
   );
 }
