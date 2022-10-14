@@ -111,10 +111,15 @@ export default function BurnScreen() {
     if (toDL.length === 0) {
       await decrypt(bc);
     } else if (Config.confirmDownload) {
-      setDownloadSize(toDL.reduce(
-        (prev, content) => prev + content.size,
+      const dlSize = toDL.reduce(
+        (prev, content) => {
+          console.log(content.size);
+          return prev + content.size;
+        },
         0,
-      ));
+      );
+      console.log(`Total: ${dlSize}`);
+      setDownloadSize(dlSize);
       setPageState(STATES.CONFIRM_DOWNLOAD);
       setToDownload(toDL);
     } else {
@@ -253,8 +258,15 @@ export default function BurnScreen() {
   function renderConfirmDownload() {
     if (pageState === STATES.CONFIRM_DOWNLOAD) {
       const sizeBytes = downloadSize.toString();
-      const unit = ['B', 'KB', 'MB', 'GB'][(sizeBytes.length / 3) >> 0];
-      const size = `${sizeBytes.slice(0, sizeBytes.length % 3)} ${unit}`;
+      let digitsToShow = sizeBytes.length % 3;
+      let unitIdx = (sizeBytes.length / 3) >> 0;
+      if (digitsToShow === 0) {
+        digitsToShow = 3;
+        unitIdx -= 1;
+      }
+      console.log(unitIdx);
+      const unit = ['B', 'KB', 'MB', 'GB'][unitIdx];
+      const size = `${sizeBytes.slice(0, digitsToShow)} ${unit}`;
       return (
         <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           <View style={style.statusContainer}>
