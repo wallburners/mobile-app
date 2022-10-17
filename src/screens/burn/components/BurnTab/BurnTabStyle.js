@@ -11,12 +11,18 @@ const style = StyleSheet.create({
   description: {
     marginHorizontal: 10,
   },
-  artistContainer: {
+  artistAndProfileContainer: {
     display: "flex",
     flexDirection: "row",
     marginTop: 30,
     marginBottom: 10,
     marginHorizontal: 10,
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  artistContainer: {
+    display: "flex",
+    flexDirection: "row",
   },
   artistInformationContainer: {
     marginLeft: 10,
@@ -32,6 +38,10 @@ const style = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 20,
+  },
+  profileImage: {
+    width: 80,
+    height: 80,
   },
 });
 export default style;

@@ -32,22 +32,34 @@ export default function BurnTab({ item, files }) {
         >
           <FullWidthImage url={`file://${imageUrl}`} horizontalPadding={BORDER_PADDING} />
         </TouchableOpacity>
-        { item.burnInfo.artists?.[0] && (
+        <View style={style.artistAndProfileContainer}>
           <View style={style.artistContainer}>
-            <Image
-              source={{ uri: item.burnInfo.artists[0].img }}
-              style={style.avatarImage}
-            />
+            { item.burnInfo.artists?.[0] && (
+              <Image
+                source={{ uri: item.burnInfo.artists[0].img }}
+                style={style.avatarImage}
+              />
+            )}
             <View style={style.artistInformationContainer}>
-              <Text style={style.artistInformationText}>
-                {item.burnInfo.artists[0].name}
-              </Text>
+              { item.burnInfo.artists?.[0] && (
+                <Text style={style.artistInformationText}>
+                  {item.burnInfo.artists[0].name}
+                </Text>
+              )}
               <Text style={style.artistRarenessText}>
                 {item.burnInfo.editions[0].rarenesscode}
               </Text>
             </View>
           </View>
-        )}
+          { item.burnInfo.editions[0].profileimg ? (
+            <View style={style.profileContainer}>
+              <Image
+                source={{ uri: item.burnInfo.editions[0].profileimg }}
+                style={style.profileImage}
+              />
+            </View>
+          ) : null}
+        </View>
         <View style={style.description}>
           <RenderHtml
             contentWidth={200}
