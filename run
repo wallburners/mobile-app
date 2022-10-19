@@ -1,11 +1,11 @@
 #!/bin/sh
 BRAND=${BRAND:-wallburners}
+source ./prep-brand
 if [ $# -ne 1 ]; then
   echo "Need platform argument (ios or android)"
   exit 1
 fi
 platform=$1
-cp -R brands/${BRAND}/* .
 brand2appIdMap=`grep \'$BRAND\': android/app/build.gradle`
 if [ -z brand2appIdMap ]; then
   echo $BRAND should be in android/app/build.gradle
@@ -15,10 +15,7 @@ appId=`echo "$brand2appIdMap" | sed "s/^.*: *'//;s/'.*$//"`
 if [ "$platform" = "android" ]; then
   options="--appId $appId"
 fi
-displayName=`grep displayName app.json | sed 's/^.*": "//;s/"$//'`
 if [ "$platform" = "ios" ]; then
-  sed -e 's/PRODUCT_BUNDLE_IDENTIFIER =.*$/PRODUCT_BUNDLE_IDENTIFIER = '$appId';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
-  /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 '"$BRAND" ios/Wallburners/Info.plist
   options="--configuration Release"
 fi
 
