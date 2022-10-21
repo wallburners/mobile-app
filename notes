@@ -1,0 +1,17 @@
+KEYCHAIN_PASSWORD=`openssl rand -base64 20`
+security create-keychain -p "${KEYCHAIN_PASSWORD}" codesign.keychain
+security list-keychains -s codesign.keychain "/Library/Keychains/System.keychain"
+security unlock-keychain -p "${KEYCHAIN_PASSWORD}" codesign.keychain
+security set-keychain-settings codesign.keychain
+security import ~/Documents/abo20oct2022.p12 -A -t cert -f pkcs12 -T /usr/bin/codesign -T /usr/bin/security -P $CERT_PASSWORD -k codesign.keychain
+security set-key-partition-list -S apple-tool:,apple: -s -k $KEYCHAIN_PASSWORD codesign.keychain
+
+Add WWDev relations 2030 to system keychain
+
+xcodebuild -workspace Wallburners.xcworkspace -configuration Release -scheme Wallburners -destination 'generic/platform=iOS' -allowProvisioningUpdates -authenticationKeyPath ~/Documents/authkey.p8 -authenticationKeyID QSJTP6569G -authenticationKeyIssuerID 110990ba-c3a7-49ba-b417-62624192448e DEVELOPMENT_TEAM=WD89548SXV build
+
+Interesting links:
+https://github.com/Apple-Actions/import-codesign-certs
+https://developer.apple.com/forums/thread/666107
+https://stackoverflow.com/questions/48911289/warning-unable-to-build-chain-to-self-signed-root-for-signer-warning-in-xcode
+
