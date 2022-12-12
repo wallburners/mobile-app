@@ -83,8 +83,11 @@ function QRCode({ navigation }) {
       setProcessing(true);
     }
     const data = readData.toString().replace(/^.*\/transfer\//,'');
-    const dataSplit = data.split("-", 2);
-    const signednonce = dataSplit[0] + "-" + dataSplit[1];
+    // TODO: simplify after v2.11 of API in production.
+    const split = data.split('-');
+    const two0x = split[split.length - 1].startsWith('0x')
+      && split[split.length - 2].startsWith('0x');
+    const signednonce = two0x ? split.slice(0, -1).join('-') : data;
     console.debug(`Signed nonce: ${signednonce}`);
     
     (async () => {
