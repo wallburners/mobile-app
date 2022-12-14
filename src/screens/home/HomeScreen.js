@@ -82,7 +82,7 @@ export default function HomeScreen({ route }) {
           contentContainerStyle={{ flex: 1 }}
           style={{ flex: 1 }}
           data={burns}
-          keyExtractor={item => item.burnId}
+          keyExtractor={item => `${item.editionId}-${item.rank}`}
           renderItem={data => <BurnItem data={data} />}
         />
       );
