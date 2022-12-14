@@ -1,0 +1,4 @@
+#!/bin/sh
+xcodebuild -workspace ./Wallburners.xcworkspace -scheme Wallburners -configuration Release build
+xcodebuild -workspace ./Wallburners.xcworkspace -scheme Wallburners -configuration Release -archivePath Wallburners.xcarchive archive
+xcodebuild -exportArchive -archivePath Wallburners.xcarchive -exportPath Release -exportOptionsPlist exportOptions.plist
