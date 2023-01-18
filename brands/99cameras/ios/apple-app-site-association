@@ -1,0 +1,11 @@
+{
+  "applinks": {
+      "apps": [],
+      "details": [
+           {
+             "appIDs": [ "WD89548SXV.club.nitenyninecameras.view" ],
+             "paths": [ "/transfer/*" ]
+           }
+       ]
+   }
+}
