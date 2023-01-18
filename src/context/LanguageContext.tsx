@@ -3,6 +3,7 @@ import * as RNLocalize from 'react-native-localize';
 import en from "../lang/en.js"
 import fr from "../lang/fr.js"
 import App from '../app'
+import Config from '../utils/Config'
 
 type LanguageContextType = {
     hello: string;
@@ -22,7 +23,7 @@ export const LanguageContextProvider: React.FC = ({children}) => {
 
     useEffect(() => {
         const currentLanguage = RNLocalize.findBestAvailableLanguage(
-            Object.keys(languageObj),
+            Object.keys(languageObj).filter((k) => Config.langs.includes(k)),
         );
         setSelectedLanguage(currentLanguage?.languageTag || 'en');
     }, []);
