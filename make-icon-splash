@@ -1,0 +1,19 @@
+#!/bin/sh
+if [ -z "$1" -o -z "$2" -o -z "$3" ]; then
+  echo "Usage: make-icon BRAND ICON_IMG_NOT_TRANSPARENT.png SPLASH_IMG.png"
+  exit 1
+fi
+BRAND="$1"
+yarn add -D @bam.tech/react-native-make
+# Icon
+npx react-native set-icon --path $2
+mkdir -p brands/$BRAND/ios/Wallburners/Images.xcassets/AppIcon.appiconset
+mkdir -p brands/$BRAND/android/app/src/main/res
+cp ios/Wallburners/Images.xcassets/AppIcon.appiconset/icon-* brands/$BRAND/ios/Wallburners/Images.xcassets/AppIcon.appiconset
+cp -R android/app/src/main/res/* brands/$BRAND/android/app/src/main/res
+# Splash
+npx react-native set-splash --platform ios --path $3
+mkdir -p brands/$BRAND/ios/Wallburners/Images.xcassets/SplashImage.imageset
+cp ios/Wallburners/Images.xcassets/SplashImage.imageset/* brands/$BRAND/ios/Wallburners/Images.xcassets/SplashImage.imageset
+rm ios/SplashScreen.storyboard
+yarn remove @bam.tech/react-native-make
