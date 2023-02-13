@@ -200,7 +200,8 @@ export default function BurnScreen() {
           <View style={style.titleContainer}>
             <Text style={style.title}>{item.burnInfo.name}</Text>
           </View>
-          <TabMenu onChange={handleOnChangeMenu} />
+          <TabMenu onChange={handleOnChangeMenu}
+                   showLocation={item.burnInfo.lat !== undefined} />
           <ActiveTab item={item} files={files} />
         </SafeAreaView>
       );

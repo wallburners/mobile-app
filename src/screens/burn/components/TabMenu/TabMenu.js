@@ -6,22 +6,15 @@ import BurnTab from "../BurnTab/BurnTab";
 import ExclusiveContentTab from "../ExclusiveContentTab/ExclusiveContentTab";
 import LocationTab from "../LocationTab/LocationTab";
 
-export default function TabMenu({onChange}) {
+export default function TabMenu({onChange, showLocation}) {
   const {exclusiveContent, artworkLocation, mainTab} = useTranslation();
   const MENU = [
-    {
-      id: 0,
-      label: mainTab,
-    },
-    {
-      id: 1,
-      label: exclusiveContent,
-    },
-    {
-      id: 2,
-      label: artworkLocation,
-    },
+    {id: 0, label: mainTab},
+    {id: 1, label: exclusiveContent},
   ];
+  if (showLocation) {
+    MENU.push({id: 2, label: artworkLocation});
+  }
 
   const [selected, setSelected] = useState(MENU[0]);
 
