@@ -9,13 +9,14 @@ const style = StyleSheet.create({
     marginVertical: 10,
   },
   image: {
-    width: 70,
-    height: 70,
+    width: 100,
+    height: 100,
     resizeMode: "contain",
   },
   textContainer: {
     marginLeft: 10,
-    flexWrap: "wrap",
+    flexGrow: 1,
+    width: 0,
   },
   title: {
     color: theme.fontColor,
