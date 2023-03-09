@@ -36,6 +36,7 @@ export default function ModalScreen({ route, navigation }) {
           <Video source={{ uri: url }}
                  resizeMode='contain'
                  controls={true}
+                 repeat={true}
                  style={style.video}
           />
         ) : (
