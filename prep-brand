@@ -10,6 +10,19 @@ fi
 appId=`echo "$brand2appIdMap" | sed "s/^.*: *'//;s/'.*$//"`
 displayName=`grep displayName app.json | sed 's/^.*": "//;s/"$//'`
 if [ "$platform" = "ios" ]; then
+  case "$BRAND" in
+  wallburners)
+    provprefix=wb
+    ;;
+  personalnft)
+    provprefix=pnft
+    ;;
+  99cameras)
+    provprefix=99cams
+    ;;
+  esac
   sed -e 's/PRODUCT_BUNDLE_IDENTIFIER =.*$/PRODUCT_BUNDLE_IDENTIFIER = '$appId';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
+  sed -e 's/PROVISIONING_PROFILE_SPECIFIER =.*$/PROVISIONING_PROFILE_SPECIFIER = '$provprefix'provisionprofile;/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
+  sed -e 's/PRODUCT_NAME = [^"].*$/PRODUCT_NAME = '$BRAND';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
   /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 '"$BRAND" ios/Wallburners/Info.plist
 fi
