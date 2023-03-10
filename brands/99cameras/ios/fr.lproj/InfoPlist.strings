@@ -1,0 +1,10 @@
+/* 
+  InfoPlist.strings
+  Wallburners
+
+  Created by Pierre Griffon on 09/03/2022.
+  
+*/
+NSCameraUsageDescription = "L'appareil photo permet de lire les QR code permettant d'accéder à vos collectibles.";
+NSLocationWhenInUseUsageDescription = "Votre localisation permet d'indiquer la direction et la distance des collectibles présents dans cet appareil.";
+
