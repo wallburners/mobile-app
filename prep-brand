@@ -13,16 +13,19 @@ if [ "$platform" = "ios" ]; then
   case "$BRAND" in
   wallburners)
     provprefix=wb
+    urlscheme=wallburners
     ;;
   personalnft)
     provprefix=pnft
+    urlscheme=personalnft
     ;;
   99cameras)
     provprefix=99cams
+    urlscheme=ninetyninecameras
     ;;
   esac
   sed -e 's/PRODUCT_BUNDLE_IDENTIFIER =.*$/PRODUCT_BUNDLE_IDENTIFIER = '$appId';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
   sed -e 's/PROVISIONING_PROFILE_SPECIFIER =.*$/PROVISIONING_PROFILE_SPECIFIER = '$provprefix'provisionprofile;/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
   sed -e 's/PRODUCT_NAME = [^"].*$/PRODUCT_NAME = '$BRAND';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
-  /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 '"$BRAND" ios/Wallburners/Info.plist
+  /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 '"$urlscheme" ios/Wallburners/Info.plist
 fi
