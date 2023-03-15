@@ -18,6 +18,7 @@ function Logo() {
         <Image
           style={styles.logo}
           source={require(`../../img/logo.png`)}
+          alt={config.brand}
         />
       </TouchableWithoutFeedback>
       { clicCount % 6 === 0 && (

@@ -107,6 +107,7 @@ export default function HomeScreen({ route }) {
           <Image
             style={style.scannerButton}
             source={require("../../img/scanner.png")}
+            alt="QR code"
           />
         </TouchableOpacity>
       </View>
