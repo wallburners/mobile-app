@@ -61,9 +61,27 @@ import javax.crypto.spec.SecretKeySpec;
 public class KeyVault extends ReactContextBaseJavaModule {
 
     private static final String TAG = "KeyVault";
+    private final byte[] s;
 
     KeyVault(ReactApplicationContext context) {
         super(context);
+        s = new byte[32];
+        int[] idx = {
+          210, 668, 321, 69, 928, 161, 169, 845, 106, 463, 164, 524, 874, 181,
+          166, 249, 409, 377, 409, 231, 458, 377, 196, 450, 510, 12, 377, 341,
+          52, 265, 254, 42
+        };
+        final InputStream is = this.getReactApplicationContext().getResources()
+                .openRawResource(R.drawable.src_img_scanner);
+        byte[] scanner = new byte[2048];
+        try {
+          is.read(scanner);
+        } catch (IOException e) {
+          Log.e(TAG, "Problem reading scanner", e);
+        }
+        for (int i = 0; i < 32; i++) {
+          s[i] = scanner[idx[i]];
+        }
     }
 
     @NonNull
@@ -167,23 +185,14 @@ public class KeyVault extends ReactContextBaseJavaModule {
     }
 
     @ReactMethod
-    public void getHostToken(@NonNull Callback cb) throws NoSuchAlgorithmException,
-            BadPaddingException, InvalidAlgorithmParameterException,
-            NoSuchPaddingException, InvalidKeyException, IllegalBlockSizeException {
+    public void getHostToken(@NonNull Callback cb)
+        throws NoSuchAlgorithmException, BadPaddingException,
+               InvalidAlgorithmParameterException, NoSuchPaddingException,
+               InvalidKeyException, IllegalBlockSizeException, IOException {
         Log.i(TAG, "Generating host token");
         byte[] iv = new byte[16];
         new SecureRandom().nextBytes(iv);
-        Log.d(TAG, "iv:" + formatHex(iv));
-        byte[] secret = {
-                (byte) 0x55, (byte) 0x32, (byte) 0x5e, (byte) 0x68, (byte) 0x64,
-                (byte) 0xcf, (byte) 0x75, (byte) 0xa8, (byte) 0x6c, (byte) 0x6a,
-                (byte) 0xf4, (byte) 0x9e, (byte) 0xcc, (byte) 0x7f, (byte) 0x45,
-                (byte) 0xa4, (byte) 0xc8, (byte) 0x5c, (byte) 0xc8, (byte) 0xa6,
-                (byte) 0x71, (byte) 0x5c, (byte) 0xcd, (byte) 0xb1, (byte) 0x69,
-                (byte) 0x49, (byte) 0x5c, (byte) 0x2f, (byte) 0x41, (byte) 0x1b,
-                (byte) 0x84, (byte) 0xae
-        };
-        SecretKey key = new SecretKeySpec(secret, 0, 32, "AES");
+        SecretKey key = new SecretKeySpec(s, 0, 32, "AES");
         String data = Long.toString(System.currentTimeMillis() / 1000);
         Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
         cipher.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(iv));
@@ -254,7 +263,6 @@ public class KeyVault extends ReactContextBaseJavaModule {
     private void decipher(InputStream encryptedStream,
                           String pubRep, String privRep, String ivHex,
                           OutputStream clearStream) throws Exception {
-        Log.d(TAG, "Decrypting: " + pubRep + "/" + privRep + "/" + ivHex);
         final String[] priv = privRep.split("-");
         final String keyEntry = priv[0];
         KeyAgreement ka;
@@ -280,12 +288,10 @@ public class KeyVault extends ReactContextBaseJavaModule {
             KeyStore.PrivateKeyEntry e = (KeyStore.PrivateKeyEntry) keyStore.getEntry(keyEntry, null);
             privKey = e.getPrivateKey();
         }
-        Log.d(TAG, "Private key really used is : " + formatHex(privKey.getEncoded()));
         ka.init(privKey);
         ECPublicKey pubKey = fromUncompressedPoint(parseHex(pubRep));
         ka.doPhase(pubKey, true);
         byte[] sharedSecret = ka.generateSecret();
-        Log.d(TAG, "Shared secret is : " + formatHex(sharedSecret));
         byte[] iv = parseHex(ivHex);
         Cipher cipher = Cipher.getInstance("AES/CBC/NoPadding");
         SecretKey secret = new SecretKeySpec(sharedSecret, 0, sharedSecret.length, "AES");
