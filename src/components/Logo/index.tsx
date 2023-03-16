@@ -14,7 +14,9 @@ function Logo() {
 
   return (
     <SafeAreaView>
-      <TouchableWithoutFeedback onPress={() => setClicCount(clicCount + 1)} >
+      <TouchableWithoutFeedback
+        accessibilityLabel={config.brand}
+        onPress={() => setClicCount(clicCount + 1)} >
         <Image
           style={styles.logo}
           source={require(`../../img/logo.png`)}

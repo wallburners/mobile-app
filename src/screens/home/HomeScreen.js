@@ -100,9 +100,8 @@ export default function HomeScreen({ route }) {
       </View>
       <View style={style.scannerButtonContainer}>
         <TouchableOpacity
-          onPress={() => {
-            navigation.navigate("QR");
-          }}
+          accessibilityLabel="QR code"
+          onPress={() => { navigation.navigate("QR"); }}
         >
           <Image
             style={style.scannerButton}
