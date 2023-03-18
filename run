@@ -13,7 +13,7 @@ if [ -z brand2appIdMap ]; then
 fi
 appId=`echo "$brand2appIdMap" | sed "s/^.*: *'//;s/'.*$//"`
 if [ "$platform" = "android" ]; then
-  options="--appId $appId"
+  options="--appId $appId --variant release"
 fi
 if [ "$platform" = "ios" ]; then
   options="--configuration Release"
