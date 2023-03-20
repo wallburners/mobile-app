@@ -30,7 +30,8 @@ export default function ModalScreen({ route, navigation }) {
             Orientation.lockToPortrait();
             navigation.goBack();
           }}>
-          <Text style={style.closeButton}>X</Text>
+          <Image source={require("../../img/close.png")}
+                 style={style.closeButton} />
         </TouchableOpacity>
         { type === 'video' ? (
           <Video source={{ uri: url }}

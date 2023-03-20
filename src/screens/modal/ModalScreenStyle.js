@@ -16,8 +16,8 @@ const style = StyleSheet.create({
     zIndex: 999,
   },
   closeButton: {
-    color: "#FFF",
-    fontSize: 22,
+    width: 40,
+    height: 40,
   },
   video: {
     position: 'absolute',
