@@ -64,7 +64,10 @@ export default function BurnTab({ item, files }) {
           <RenderHtml
             contentWidth={200}
             source={{ html: item.burnInfo.description }}
-            tagsStyles={{ body: { color: theme.fontColor } }}
+            tagsStyles={{
+              body: { color: theme.fontColor },
+              a: { color: theme.selectedTabColor }
+            }}
           />
         </View>
       </ScrollView>
