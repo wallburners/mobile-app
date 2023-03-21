@@ -1,0 +1,32 @@
+#!/bin/bash
+if [ "$#" -ne 2 ]; then
+  echo "Usage: $0 ios|android brand"
+  exit 2
+fi
+PLATFORM=$1
+export BRAND=$2
+npx yarn install
+if [ "$PLATFORM" == ios ]; then
+  cd ios && pod install
+  cd ..
+fi
+./prep-brand $PLATFORM
+if [ "$PLATFORM" == android ]; then
+  cd android
+  ./gradlew clean
+  ./gradlew bundleRelease
+elif [ "$PLATFORM" == ios ]; then
+  cd ios
+  xcodebuild -workspace Wallburners.xcworkspace -configuration Release \
+             -scheme Wallburners -destination 'generic/platform=iOS' \
+             DEVELOPMENT_TEAM=WD89548SXV clean archive \
+             -archivePath ~/Library/Developer/XCode/Archives/$BRAND.xcarchive
+  xcodebuild -exportArchive \
+             -archivePath ~/Library/Developer/XCode/Archives/$BRAND.xcarchive \
+             -exportPath build/generated/ios \
+             -exportOptionsPlist ./exportOptions.plist
+  xcrun altool --validate-app -f build/generated/ios/$BRAND.ipa -t ios \
+        --apiKey 9A867TKJVN --apiIssuer 110990ba-c3a7-49ba-b417-62624192448e
+  xcrun altool --upload-app -f build/generated/ios/$BRAND.ipa -t ios
+        --apiKey 9A867TKJVN --apiIssuer 110990ba-c3a7-49ba-b417-62624192448e
+fi
