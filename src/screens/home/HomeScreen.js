@@ -3,7 +3,6 @@ import {
   FlatList,
   Image,
   RefreshControl,
-  StatusBar,
   Text,
   TouchableOpacity,
   View,
@@ -91,7 +90,6 @@ export default function HomeScreen({ route }) {
 
   return (
     <View style={style.container}>
-      <StatusBar barStyle="light-content" />
       <View style={style.listContainer}>
         <Text style={style.title}>{myBurns}</Text>
         {renderLoading()}

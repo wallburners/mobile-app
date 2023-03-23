@@ -4,5 +4,6 @@ const theme = {
   selectedTabColor: "#000000",
   backgroundColor: "#FFFFFF",
   mainImageBorder: false,
+  statusBarStyle: "dark-content",
 };
 export { theme };

@@ -1,4 +1,4 @@
-import { AppState, SafeAreaView } from "react-native";
+import { AppState, SafeAreaView, StatusBar } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React, { useEffect } from "react";
@@ -71,6 +71,10 @@ const App: () => Node = () => {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.backgroundColor }}>
+      <StatusBar
+        backgroundColor={theme.backgroundColor}
+        barStyle={theme.statusBarStyle ?? 'light-content'}
+      />
       <NavigationContainer linking={linking}>
         <Stack.Navigator
           initialRouteName="Home"
