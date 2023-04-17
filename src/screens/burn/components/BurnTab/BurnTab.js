@@ -18,7 +18,8 @@ const supportedURL = "https://google.com";
 
 export default function BurnTab({ item, files }) {
   const navigation = useNavigation();
-  const imageUrl = files[0].path;
+  const mainFile = files.filter((f) => f.type === 'default-img')[0] ?? files[0];
+  const imageUrl = mainFile.path;
 
   return (
     <>
