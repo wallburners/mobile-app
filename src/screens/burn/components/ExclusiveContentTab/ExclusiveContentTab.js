@@ -5,19 +5,14 @@ import ImageWithLightbox from "./components/ImageWithLightbox/ImageWithLightbox"
 import Video from "./components/Video/Video";
 import Pdf from "./components/Pdf/Pdf";
 
-export const TYPES = {
-  IMAGE: "image",
-  VIDEO: "video",
-  CERT: "certificate",
-};
-
 export default function ExclusiveContentTab({ files }) {
   const [take, setTake] = useState(5);
   const onEnd = () => {
     setTake(take + 2);
   };
   const filesWithoutFirstIndex = useMemo(() => {
-    return files.slice(1, take);
+    return files[0].type === "image" // API<2.14
+      ? files.slice(1, take) : files;
   }, [files, take]);
 
   function renderFiles() {
@@ -34,16 +29,16 @@ export default function ExclusiveContentTab({ files }) {
   }
 
   function renderFileByType(file) {
-    if (file.type === TYPES.IMAGE) {
+    if (file.type === "image" || file.type === "img") {
       return (
         <ImageWithLightbox
           path={`file://${file.path}`}
           forceReload={() => load({ force: true })}
         />
       );
-    } else if (file.type === TYPES.VIDEO) {
+    } else if (file.type === "video") {
       return <Video path={file.path} thumbUrl={file.thumbUrl} />;
-    } else if (file.type === TYPES.CERT) {
+    } else if (file.type === "certificate") {
       return <Pdf path={file.path} />;
     }
   }
