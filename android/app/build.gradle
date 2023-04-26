@@ -263,8 +263,10 @@ android {
 }
 
 dependencies {
+    // webp support
     implementation 'com.facebook.fresco:webpsupport:2.5.0'
     implementation 'com.facebook.fresco:animated-webp:2.5.0'
+
     implementation fileTree(dir: "libs", include: ["*.jar"])
 
     //noinspection GradleDynamicVersion
