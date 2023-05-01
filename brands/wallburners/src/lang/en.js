@@ -4,6 +4,7 @@ export default {
   mainTab: "BURN",
   exclusiveContent: "EXCLUSIVE CONTENT",
   artworkLocation: "ARTWORK LOCATION",
+  augmentedReality: "AR",
   downloadCertificate: "Download authenticity certificate",
   scanQRCode: "Scan a QR code to add an artwork",
   myBurns: "My collection",

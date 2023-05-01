@@ -4,6 +4,7 @@ export default {
   mainTab: "HOME",
   exclusiveContent: "EXCLUSIVE CONTENT",
   artworkLocation: "LOCATION",
+  augmentedReality: "AR",
   downloadCertificate: "Download authenticity certificate",
   scanQRCode: "Scan a QR code to add a collectible",
   myBurns: "My collection",

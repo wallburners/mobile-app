@@ -4,6 +4,7 @@ export default {
   mainTab: "COVER",
   exclusiveContent: "CONTENU EXCLUSIF",
   artworkLocation: "EMPLACEMENT",
+  augmentedReality: "AR",
   downloadCertificate: "Voir le certificat",
   scanQRCode: "Scanner un QR code pour ajouter un personal NFT",
   myBurns: "Ma collection",

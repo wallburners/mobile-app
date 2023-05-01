@@ -29,6 +29,7 @@ export default function ExclusiveContentTab({ files }) {
   }
 
   function renderFileByType(file) {
+    console.debug(`Render of ${file.type} file`);
     if (file.type === "image" || file.type === "img") {
       return (
         <ImageWithLightbox
@@ -40,7 +41,14 @@ export default function ExclusiveContentTab({ files }) {
       return <Video path={file.path} thumbUrl={file.thumbUrl} />;
     } else if (file.type === "certificate") {
       return <Pdf path={file.path} />;
+    } else if (file.type === "model3d") {
+      console.debug(`${file.path} (model3d) not shown in exclusive tab`);
+    } else if (file.type === "default-img") {
+      console.debug(`${file.path} (default-img) not shown in exclusive tab`);
+    } else {
+      console.warn(`Do not know how to show: ${JSON.stringify(file)}`);
     }
+    return null;
   }
 
   return <View style={style.container}>{renderFiles()}</View>;

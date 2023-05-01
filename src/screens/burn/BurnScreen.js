@@ -6,6 +6,7 @@ import TabMenu from "./components/TabMenu/TabMenu";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import ExclusiveContentTab from "./components/ExclusiveContentTab/ExclusiveContentTab";
 import LocationTab from "./components/LocationTab/LocationTab";
+import ARTab from "./components/ARTab/ARTab";
 import burnService from "../../services/BurnService";
 import useAppState from "../../hooks/useAppState";
 import { useNetInfo } from "@react-native-community/netinfo";
@@ -24,6 +25,7 @@ const TabComponents = {
   0: BurnTab,
   1: ExclusiveContentTab,
   2: LocationTab,
+  3: ARTab,
 };
 
 const STATES = {
@@ -201,7 +203,8 @@ export default function BurnScreen() {
             <Text style={style.title}>{item.burnInfo.name}</Text>
           </View>
           <TabMenu onChange={handleOnChangeMenu}
-                   showLocation={item.burnInfo.lat !== undefined} />
+                   showLocation={item.burnInfo.lat !== undefined}
+                   showAR={files.some((f) => f.type === 'model3d')} />
           <ActiveTab item={item} files={files} />
         </SafeAreaView>
       );

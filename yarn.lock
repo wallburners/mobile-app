@@ -767,6 +767,32 @@
     "@babel/helper-validator-identifier" "^7.19.1"
     to-fast-properties "^2.0.0"
 
+"@babylonjs/core@5.57.1":
+  version "5.57.1"
+  resolved "https://registry.yarnpkg.com/@babylonjs/core/-/core-5.57.1.tgz#c410b9f85f0b169ed03ac0b2ab135171e6e0c26f"
+  integrity sha512-k8U+SFPVGvHgeNr651nxZL26iVCmTzjmRrdbQa0BGas+lg8PIV/tfhN4uTeWWQeRFLvjbkcHA5qD8x/Xk3EpMQ==
+
+"@babylonjs/loaders@5.57.1":
+  version "5.57.1"
+  resolved "https://registry.yarnpkg.com/@babylonjs/loaders/-/loaders-5.57.1.tgz#7fe308074732f193836a8b7ddf66dddc01411dd8"
+  integrity sha512-DHk0iOwJgnTcj8vI+cQVzpiUvWGJvYqWyZxsf7nzhbeND+ZwNWSG0AelaGbGHpWTaDSd/DjUcoWVZuT4Cg6/Xg==
+
+"@babylonjs/react-native-iosandroid-0-70@^1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@babylonjs/react-native-iosandroid-0-70/-/react-native-iosandroid-0-70-1.5.1.tgz#0b0a467c8327b599766dad20e6bdfb112eff9c93"
+  integrity sha512-SNXV7pkIUjJI57kE/M+TQ0qOTNw5HInybph5jv6lX7T7lzcm8qXZVUHpB+pDxcSq9Dop7RzjQV2fHI2qUi/aJg==
+  dependencies:
+    base-64 "^0.1.0"
+    semver "^7.3.2"
+
+"@babylonjs/react-native@^1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@babylonjs/react-native/-/react-native-1.5.1.tgz#fa4807ebfad563424e09c604ae50a40cfcdbf2b1"
+  integrity sha512-mt7uB5MKAUXXgfmwea/chrCaksGU+VvRQtIcR0hg6p4+spO4wMZp+eWgmClV8VmU4BfhZtWvMsDDqsdXA5RDNw==
+  dependencies:
+    base-64 "^0.1.0"
+    semver "^7.3.2"
+
 "@bcoe/v8-coverage@^0.2.3":
   version "0.2.3"
   resolved "https://registry.yarnpkg.com/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz#75a2e8b51cb758a7553d6804a5932d7aace75c39"
