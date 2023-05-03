@@ -1,12 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { SafeAreaView, Text, View, Modal } from "react-native";
 import LottieView from 'lottie-react-native';
-import BurnTab from "./components/BurnTab/BurnTab";
 import TabMenu from "./components/TabMenu/TabMenu";
 import { useNavigation, useRoute } from "@react-navigation/native";
-import ExclusiveContentTab from "./components/ExclusiveContentTab/ExclusiveContentTab";
-import LocationTab from "./components/LocationTab/LocationTab";
-import ARTab from "./components/ARTab/ARTab";
 import burnService from "../../services/BurnService";
 import useAppState from "../../hooks/useAppState";
 import { useNetInfo } from "@react-native-community/netinfo";
@@ -20,13 +16,6 @@ import Config from "../../utils/Config";
 
 import locked from '../../img/locked-lottie.json';
 import unlocking from '../../img/unlocking-lottie.json';
-
-const TabComponents = {
-  0: BurnTab,
-  1: ExclusiveContentTab,
-  2: LocationTab,
-  3: ARTab,
-};
 
 const STATES = {
   IDLE: 0,
@@ -45,19 +34,12 @@ export default function BurnScreen() {
   const translation = useTranslation();
   const navigation = useNavigation();
 
-  const [activeTab, setActiveTab] = useState(0);
   const [pageState, setPageState] = useState(STATES.LOADING);
   const [files, setFiles] = useState([]);
   const [loaderText, setLoaderText] = useState('');
   const [downloadSize, setDownloadSize] = useState(0);
   const [toDownload, setToDownload] = useState(0);
   const [burnContent, setBurnContent] = useState([]);
-
-  function handleOnChangeMenu(selectedTab) {
-    setActiveTab(selectedTab.id);
-  }
-
-  const ActiveTab = TabComponents[activeTab];
 
   useEffect(() => {
     if (isConnected) {
@@ -202,10 +184,7 @@ export default function BurnScreen() {
           <View style={style.titleContainer}>
             <Text style={style.title}>{item.burnInfo.name}</Text>
           </View>
-          <TabMenu onChange={handleOnChangeMenu}
-                   showLocation={item.burnInfo.lat !== undefined}
-                   showAR={files.some((f) => f.type === 'model3d')} />
-          <ActiveTab item={item} files={files} />
+          <TabMenu item={item} files={files} />
         </SafeAreaView>
       );
     }

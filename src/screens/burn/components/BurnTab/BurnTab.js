@@ -14,9 +14,8 @@ import FullWidthImage from "../../../../components/FullWithImage/FullWithImage";
 import { theme } from '../../../../utils/theme';
 
 const BORDER_PADDING = theme.mainImageBorder ? 30 : 0;
-const supportedURL = "https://google.com";
 
-export default function BurnTab({ item, files }) {
+const BurnTab = ({ item, files }) => {
   const navigation = useNavigation();
   const mainFile = files.filter((f) => f.type === 'default-img')[0] ?? files[0];
   const imageUrl = mainFile.path;
@@ -75,3 +74,8 @@ export default function BurnTab({ item, files }) {
     </>
   );
 }
+BurnTab.visible = ({ item, files }) => {
+  return true;
+}
+
+export default BurnTab;

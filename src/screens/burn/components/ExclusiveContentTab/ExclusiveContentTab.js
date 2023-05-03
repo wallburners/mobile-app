@@ -5,7 +5,7 @@ import ImageWithLightbox from "./components/ImageWithLightbox/ImageWithLightbox"
 import Video from "./components/Video/Video";
 import Pdf from "./components/Pdf/Pdf";
 
-export default function ExclusiveContentTab({ files }) {
+const ExclusiveContentTab = ({ files }) => {
   const [take, setTake] = useState(5);
   const onEnd = () => {
     setTake(take + 2);
@@ -52,4 +52,10 @@ export default function ExclusiveContentTab({ files }) {
   }
 
   return <View style={style.container}>{renderFiles()}</View>;
-}
+};
+
+ExclusiveContentTab.visible = ({ files }) => {
+  files.filter((f) => ['image', 'img', 'certificate', 'video'].includes(f.type)).length > 0;
+};
+
+export default ExclusiveContentTab;

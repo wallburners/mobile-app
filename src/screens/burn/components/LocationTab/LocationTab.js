@@ -3,7 +3,7 @@ import {StyleSheet, View} from "react-native";
 import React from "react";
 import Compass from "./components/Compass/Compass";
 
-export default function LocationTab({item}) {
+const LocationTab = ({item}) => {
   return (
     <View style={{flex: 1, position: "relative"}}>
       <MapView
@@ -54,4 +54,7 @@ export default function LocationTab({item}) {
       </View>
     </View>
   );
-}
+};
+LocationTab.visible = ({item}) => item.burnInfo.lat !== undefined;
+
+export default LocationTab;

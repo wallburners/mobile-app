@@ -3,10 +3,11 @@ import React, {useEffect, useState} from "react";
 import {useTranslation} from "../../../../context/LanguageContext";
 import style from "./TabMenuStyle";
 import BurnTab from "../BurnTab/BurnTab";
-import ExclusiveContentTab from "../ExclusiveContentTab/ExclusiveContentTab";
 import LocationTab from "../LocationTab/LocationTab";
+import ARTab from "../ARTab/ARTab";
+import ExclusiveContentTab from "../ExclusiveContentTab/ExclusiveContentTab";
 
-export default function TabMenu({onChange, showLocation, showAR}) {
+export default function TabMenu({item, files}) {
   const {
     exclusiveContent,
     artworkLocation,
@@ -14,23 +15,16 @@ export default function TabMenu({onChange, showLocation, showAR}) {
     mainTab,
   } = useTranslation();
   const MENU = [
-    {id: 0, label: mainTab},
-    {id: 1, label: exclusiveContent},
-  ];
-  if (showLocation) {
-    MENU.push({id: 2, label: artworkLocation});
-  }
-  if (showAR) {
-    MENU.push({id: 3, label: augmentedReality});
-  }
+    {id: 0, label: mainTab, tab: BurnTab},
+    {id: 1, label: exclusiveContent, tab: ExclusiveContentTab},
+    {id: 2, label: artworkLocation, tab: LocationTab},
+    {id: 3, label: augmentedReality, tab: ARTab},
+  ].filter((e) => e.tab.visible === undefined || e.tab.visible({item, files}));
 
   const [selected, setSelected] = useState(MENU[0]);
+  const ActiveTab = selected.tab;
 
-  useEffect(() => {
-    onChange(selected);
-  }, [selected]);
-
-  return (
+  return (<>
     <View style={style.container}>
       {MENU.map(element => (
         <TouchableOpacity onPress={() => setSelected(element)} key={element.id}>
@@ -41,5 +35,6 @@ export default function TabMenu({onChange, showLocation, showAR}) {
         </TouchableOpacity>
       ))}
     </View>
-  );
+    <ActiveTab item={item} files={files} />
+  </>);
 }
