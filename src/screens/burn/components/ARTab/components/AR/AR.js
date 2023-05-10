@@ -7,7 +7,10 @@ import {
   Vector3,
   SceneLoader,
   TransformNode,
+  MeshBuilder,
   PointerEventTypes,
+  PointerDragBehavior,
+  StandardMaterial,
   WebXRTrackingState,
 } from '@babylonjs/core';
 import '@babylonjs/loaders';
@@ -25,6 +28,45 @@ const AR = (props) => {
   function makeNonPickable(node) {
     node.isPickable = false;
     node.getChildMeshes().forEach((m) => { m.isPickable = false; });
+  }
+
+  function syncBoxToBoundingVectors(box, { min, max }) {
+    box.setAbsolutePosition(new Vector3(
+      (min.x + max.x) / 2,
+      (min.y + max.y) / 2,
+      (min.z + max.z) / 2,
+    ));
+  }
+
+  function createBoundingBox(mesh) {
+    const { min, max } = mesh.getHierarchyBoundingVectors();
+    const width = max.x - min.x;
+    const height = max.y - min.y;
+    const depth =  max.z - min.z;
+    console.log(width, height, depth);
+    const box = MeshBuilder.CreateBox(
+      "box",
+      { width, height, depth },
+      mesh.getScene(),
+    );
+    box.material = new StandardMaterial("mat", mesh.getScene());
+    box.material.alpha = 0;
+    box.parent = mesh.parent;
+    const pointerDragBehavior = new PointerDragBehavior({});
+    box.addBehavior(pointerDragBehavior);
+    pointerDragBehavior.onDragStartObservable.add((event) => {
+      box.material.alpha = props.dragBoxAlpha ?? 0;
+    });
+    pointerDragBehavior.onDragObservable.add((event) => {
+      mesh.setAbsolutePosition(event.delta.add(mesh.getAbsolutePosition()));
+    });
+    pointerDragBehavior.onDragEndObservable.add((event) => {
+      box.material.alpha = 0;
+      syncBoxToBoundingVectors(box, mesh.getHierarchyBoundingVectors());
+    });
+
+    syncBoxToBoundingVectors(box, { min, max });
+    return { box, height };
   }
 
   useEffect(() => {
@@ -64,88 +106,71 @@ const AR = (props) => {
           scene.createDefaultLight(true);
           const rootNode = new TransformNode('Root Container', scene);
           setRootNode(rootNode);
-    
-          let currentMesh;
-          let startingPoint;
-          let pinch = {};
-          let rotate;
-          scene.onPointerObservable.add((ptrInfo) => {
-            let msg = '';
-            const { pointerId, x, y } = ptrInfo.event;
-            switch (ptrInfo.type) {
-			        case PointerEventTypes.POINTERDOWN:
-                msg += `PTR DWN${pointerId}`;
-				        if (pointerId === 0) {
-                  pinch = { x0: x, y0: y };
-                  if (ptrInfo.pickInfo.hit) {
-                    const { pickedMesh, pickedPoint } = ptrInfo.pickInfo;
-                    currentMesh = pickedMesh;
-                    startingPoint = pickedPoint;
-                    msg += ` ${pickedMesh.name} @ ${startingPoint}`;
-                  } else {
-                    rotate = x;
-                  }
-                } else if (pointerId === 1) {
-                  pinch.start = Math.sqrt((pinch.x0 - x) ** 2 + (pinch.y0 - y) ** 2);
-                  pinch.x1 = x;
-                  pinch.y1 = y;
-                  pinch.originScaling = rootNode.scaling;
-                  currentMesh = undefined;
-                  startingPoint = undefined;
-                } else {
-                  pinch = {};
-                }
-				        break;
-			        case PointerEventTypes.POINTERUP:
-                msg += `PTR UP${pointerId}`;
-                currentMesh = undefined;
-                startingPoint = undefined;
-                pinch = {};
-                rotate = undefined;
-				        break;
-			        case PointerEventTypes.POINTERMOVE:
-                msg += `PTR MV${pointerId} ${x} ${y}`;
-                if (pointerId === 0) {
-                  pinch.x0 = x;
-                  pinch.y0 = y;
-                } else if (pointerId === 1) {
-                  pinch.x1 = x;
-                  pinch.y1 = y;
-                }
-                if (currentMesh) {
-                  const { hit, pickedPoint } = ptrInfo.pickInfo;
-                  if (hit) {
-                    const mv = pickedPoint.subtract(startingPoint);
-                    msg += ` => ${pickedPoint} - ${startingPoint} = ${mv}`;
-                    rootNode.position.addInPlace(mv);
-                    startingPoint = pickedPoint;
-                  } else {
-                    currentMesh = undefined;
-                    startingPoint = undefined;
-                  }
-                } else if (pinch.start) {
-                  const currentPinch = Math.sqrt((pinch.x0 - pinch.x1) ** 2 + (pinch.y0 - pinch.y1) ** 2);
-                  const pinchRatio = currentPinch / pinch.start;
-                  const newScale = pinch.originScaling.scale(pinchRatio);
-                  msg += ` pinchRatio: ${pinchRatio}, originScaling: ${pinch.originScaling}`;
-                  rootNode.scaling = newScale;
-                } else if (rotate) {
-                  rootNode.rotate(Vector3.Down(), (x - rotate) * 0.005);
-                  rotate = x;
-                }
-				        break;
-            }
-            console.debug(msg);
-          });
-    
+   
           const cameraRay = scene.activeCamera.getForwardRay(1);
-          rootNode.position = cameraRay.origin.add(cameraRay.direction.scale(cameraRay.length));
           console.debug(`importing AR file ${props.uri}`);
           SceneLoader.ImportMeshAsync('', props.uri).then((result) => {
             const mesh = result.meshes[0];
             mesh.parent = rootNode;
             makeNonPickable(mesh);
-            rootNode.scaling.scaleInPlace(0.4);
+            const { box } = createBoundingBox(mesh);
+            rootNode.rotate(Vector3.Down(), Math.PI);
+            rootNode.position = cameraRay.origin.add(cameraRay.direction.scale(cameraRay.length)).add(Vector3.Down());
+
+            let pinch = {};
+            let rotate;
+            scene.onPointerObservable.add((ptrInfo) => {
+              let msg = '';
+              const { pointerId, x, y } = ptrInfo.event;
+              switch (ptrInfo.type) {
+   	            case PointerEventTypes.POINTERDOWN:
+                  msg += `PTR DWN${pointerId}`;
+                  if (pointerId === 0) {
+                    pinch = { x0: x, y0: y };
+                    if (!ptrInfo.pickInfo.hit) {
+                      rotate = x;
+                    }
+                  } else if (pointerId === 1) {
+                    pinch.start = Math.sqrt((pinch.x0 - x) ** 2 + (pinch.y0 - y) ** 2);
+                    pinch.x1 = x;
+                    pinch.y1 = y;
+                    pinch.originScaling = rootNode.scaling;
+                  } else {
+                    pinch = {};
+                  }
+                  break;
+                case PointerEventTypes.POINTERUP:
+                  msg += `PTR UP${pointerId}`;
+                  pinch = {};
+                  rotate = undefined;
+                  break;
+                case PointerEventTypes.POINTERMOVE:
+                  msg += `PTR MV${pointerId} ${x} ${y}`;
+                  if (pointerId === 0) {
+                    pinch.x0 = x;
+                    pinch.y0 = y;
+                  } else if (pointerId === 1) {
+                    pinch.x1 = x;
+                    pinch.y1 = y;
+                  }
+                  if (pinch.start) {
+                    const currentPinch = Math.sqrt((pinch.x0 - pinch.x1) ** 2 + (pinch.y0 - pinch.y1) ** 2);
+                    const pinchRatio = currentPinch / pinch.start;
+                    const newScale = pinch.originScaling.scale(pinchRatio);
+                    msg += ` pinchRatio: ${pinchRatio}, originScaling: ${pinch.originScaling}`;
+                    rootNode.scaling = newScale;
+                  } else if (rotate) {
+                    mesh.rotate(Vector3.Down(), (x - rotate) * 0.005);
+                    syncBoxToBoundingVectors(
+                      box,
+                      mesh.getHierarchyBoundingVectors(),
+                    );
+                    rotate = x;
+                  }
+                  break;
+              }
+              console.debug(msg);
+            });
             setMeshLoaded(true);
           });
         });
