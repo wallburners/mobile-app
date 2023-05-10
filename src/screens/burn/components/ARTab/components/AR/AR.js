@@ -21,10 +21,14 @@ const AR = (props) => {
   const [scene, setScene] = useState();
   const [xrSession, setXrSession] = useState();
 
+  function makeNonPickable(node) {
+    node.isPickable = false;
+    node.getChildMeshes().forEach((m) => { m.isPickable = false; });
+  }
+
   useEffect(() => {
     console.log(`use effect: ${engine}`);
     if (engine) {
-      console.log('ith engine');
       const scene = new Scene(engine);
       setScene(scene);
 
@@ -37,7 +41,11 @@ const AR = (props) => {
         },
       }).then((xr) => {
         console.debug('pre enterXR');
-        xr.baseExperience.enterXRAsync('immersive-ar', 'unbounded', xr.renderTarget).then((session) => {
+        xr.baseExperience.enterXRAsync(
+          'immersive-ar',
+          'unbounded',
+          xr.renderTarget,
+        ).then((session) => {
           console.debug('pre setXrSession');
           setXrSession(session);
           session.onXRSessionEnded.add(() => {
@@ -46,8 +54,8 @@ const AR = (props) => {
           })
 
           setTrackingState(xr.baseExperience.camera.trackingState);
-          xr.baseExperience.camera.onTrackingStateChanged.add((newTrackingState) => {
-            setTrackingState(newTrackingState);
+          xr.baseExperience.camera.onTrackingStateChanged.add((newTrkState) => {
+            setTrackingState(newTrkState);
           });
 
           scene.createDefaultCamera(true);
@@ -129,14 +137,13 @@ const AR = (props) => {
             console.debug(msg);
           });
     
-          const transformContainer = new TransformNode('Transform Container', scene);
-          transformContainer.parent = rootNode;
           const cameraRay = scene.activeCamera.getForwardRay(1);
           rootNode.position = cameraRay.origin.add(cameraRay.direction.scale(cameraRay.length));
           console.debug(`importing AR file ${props.uri}`);
           SceneLoader.ImportMeshAsync('', props.uri).then((result) => {
             const mesh = result.meshes[0];
-            mesh.parent = transformContainer;
+            mesh.parent = rootNode;
+            makeNonPickable(mesh);
             rootNode.scaling.scaleInPlace(0.2);
           });
         });
