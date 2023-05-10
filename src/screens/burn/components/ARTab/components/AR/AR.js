@@ -20,6 +20,7 @@ const AR = (props) => {
   const [rootNode, setRootNode] = useState();
   const [scene, setScene] = useState();
   const [xrSession, setXrSession] = useState();
+  const [meshLoaded, setMeshLoaded] = useState(false);
 
   function makeNonPickable(node) {
     node.isPickable = false;
@@ -144,7 +145,8 @@ const AR = (props) => {
             const mesh = result.meshes[0];
             mesh.parent = rootNode;
             makeNonPickable(mesh);
-            rootNode.scaling.scaleInPlace(0.2);
+            rootNode.scaling.scaleInPlace(0.4);
+            setMeshLoaded(true);
           });
         });
       });
@@ -157,7 +159,7 @@ const AR = (props) => {
       <View style={props.style}>
         <View style={{flex: 1}}>
           <EngineView camera={camera} displayFrameRate={false} antiAliasing={2}/>
-          { trackingState !== WebXRTrackingState.TRACKING &&
+          { trackingState !== WebXRTrackingState.TRACKING && !meshLoaded &&
             <View style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'center'}}>
               <Loader size="large" />
             </View>
