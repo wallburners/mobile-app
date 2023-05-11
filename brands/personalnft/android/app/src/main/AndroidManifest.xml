@@ -11,6 +11,8 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <!-- Define ACCESS_COARSE_LOCATION if you will use enableHighAccuracy=false  -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-feature android:name="android.hardware.camera.ar"
+                  android:value="required" />
 
 
 
@@ -41,8 +43,6 @@
         </intent-filter>
       </activity>
       <meta-data android:name="com.google.ar.core" android:value="required" />
-      <uses-feature android:name="android.hardware.camera.ar"
-                    android:value="required" />
       <meta-data android:name="com.google.android.geo.API_KEY"
                  android:value="AIzaSyAn25miI0V6kobrEr1nRvcphLQpPKbAAq4"/>
     </application>
