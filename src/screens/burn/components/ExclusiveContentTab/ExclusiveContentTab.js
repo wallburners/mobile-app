@@ -55,7 +55,7 @@ const ExclusiveContentTab = ({ files }) => {
 };
 
 ExclusiveContentTab.visible = ({ files }) => {
-  files.filter((f) => ['image', 'img', 'certificate', 'video'].includes(f.type)).length > 0;
+  return files.filter((f) => ['image', 'img', 'certificate', 'video'].includes(f.type)).length > 0;
 };
 
 export default ExclusiveContentTab;
