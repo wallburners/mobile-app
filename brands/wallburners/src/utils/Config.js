@@ -1,5 +1,5 @@
 export default {
-  domain: 'int.wallburners.art',
+  domain: 'wallburners.art',
   brand: 'wallburners',
   confirmDownload: false,
   langs: ['en', 'fr'],
