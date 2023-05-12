@@ -19,7 +19,7 @@ export default function DeeplinkScreen({ route, navigation }) {
 
   DeviceInfo.getDeviceName().then(deviceName => {
     BurnService.burnHost(signednonce, deviceName).then(() => {
-      navigation.navigate("Home");
+      navigation.reset({ index: 0, routes: [{ name: "Home" }]});
     });
   });
 
