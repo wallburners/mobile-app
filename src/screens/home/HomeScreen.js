@@ -72,7 +72,6 @@ export default function HomeScreen({ route }) {
 
   function renderList() {
     if (!loading && burns.length) {
-      console.log(burns.length);
       return (
         <FlatList
           refreshControl={
