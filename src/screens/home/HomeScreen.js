@@ -72,14 +72,13 @@ export default function HomeScreen({ route }) {
 
   function renderList() {
     if (!loading && burns.length) {
+      console.log(burns.length);
       return (
         <FlatList
           refreshControl={
             <RefreshControl refreshing={loading} onRefresh={onRefresh} />
           }
-          fadingEdgeLength={140}
-          contentContainerStyle={{ flex: 1 }}
-          style={{ flex: 1 }}
+          onEndReached={(p) => console.log('end', p)}
           data={burns}
           keyExtractor={item => `${item.editionId}-${item.rank}`}
           renderItem={data => <BurnItem data={data} />}
