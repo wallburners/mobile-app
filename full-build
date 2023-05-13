@@ -27,6 +27,6 @@ elif [ "$PLATFORM" == ios ]; then
              -exportOptionsPlist ./exportOptions.plist
   xcrun altool --validate-app -f build/generated/ios/$BRAND.ipa -t ios \
         --apiKey 9A867TKJVN --apiIssuer 110990ba-c3a7-49ba-b417-62624192448e
-  xcrun altool --upload-app -f build/generated/ios/$BRAND.ipa -t ios
+  xcrun altool --upload-app -f build/generated/ios/$BRAND.ipa -t ios \
         --apiKey 9A867TKJVN --apiIssuer 110990ba-c3a7-49ba-b417-62624192448e
 fi
