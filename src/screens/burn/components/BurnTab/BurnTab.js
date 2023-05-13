@@ -66,7 +66,10 @@ const BurnTab = ({ item, files }) => {
             source={{ html: item.burnInfo.description }}
             tagsStyles={{
               body: { color: theme.fontColor },
-              a: { color: theme.selectedTabColor }
+              a: {
+                color: theme.selectedTabColor,
+                textDecorationColor: theme.selectedTabColor,
+              }
             }}
           />
         </View>
