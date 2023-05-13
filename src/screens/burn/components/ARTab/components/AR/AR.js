@@ -15,6 +15,7 @@ import {
 } from '@babylonjs/core';
 import '@babylonjs/loaders';
 import Loader from '../../../../../../components/Loader/Loader';
+import { theme } from '../../../../../../utils/theme';
 
 const AR = (props) => {
   const engine = useEngine();
@@ -171,7 +172,11 @@ const AR = (props) => {
               }
               console.debug(msg);
             });
-            setMeshLoaded(true);
+            scene.onReadyObservable.addOnce(() => {
+              scene.onAfterRenderObservable.addOnce(() => {
+                setMeshLoaded(true);
+              });
+            });
           });
         });
       });
@@ -186,7 +191,7 @@ const AR = (props) => {
           <EngineView camera={camera} displayFrameRate={false} antiAliasing={2}/>
           { trackingState !== WebXRTrackingState.TRACKING && !meshLoaded &&
             <View style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'center'}}>
-              <Loader size="large" />
+              <Loader size="large" color={theme.selectedTabColor} />
             </View>
           }
         </View>
