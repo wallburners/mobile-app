@@ -132,8 +132,8 @@ def reactNativeArchitectures() {
 def appIdArray = [
   'wallburners': 'art.wallburners.view',
   'personalnft': 'io.personalnft.view',
-  '99cameras': 'club.ninetyninecameras.view'
-  'moonspace': 'io.moonspace.view',
+  '99cameras': 'club.ninetyninecameras.view',
+  'moonspace': 'io.moonspace.view'
 ];
 
 android {
