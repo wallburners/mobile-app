@@ -23,6 +23,14 @@ if [ "$platform" = "ios" ]; then
     provprefix=99cams
     urlscheme=ninetyninecameras
     ;;
+  moonspace)
+    provprefix=moonspace
+    urlscheme=moonspace
+    ;;
+  *)
+    provprefix=$BRAND
+    urlscheme=$BRAND
+    ;;
   esac
   sed -e 's/PRODUCT_BUNDLE_IDENTIFIER =.*$/PRODUCT_BUNDLE_IDENTIFIER = '$appId';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
   sed -e 's/PROVISIONING_PROFILE_SPECIFIER =.*$/PROVISIONING_PROFILE_SPECIFIER = '$provprefix'provisionprofile;/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
