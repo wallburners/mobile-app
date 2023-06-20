@@ -145,8 +145,8 @@ android {
         applicationId appIdArray[System.getenv('BRAND')]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 48
-        versionName "1.4.0"
+        versionCode 49
+        versionName "1.4.1"
         missingDimensionStrategy 'react-native-camera', 'general'
 
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
