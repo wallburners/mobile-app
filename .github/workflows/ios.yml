@@ -13,10 +13,7 @@ jobs:
       uses: actions/setup-node@v1
       with:
         node-version: 17.x
-    - run: yarn
+    - run: prep-ci
     - run: xcode-select -p
-    - run: pod install
-      working-directory: ios
-      name: Install pod dependencies
     - name: React native build
-      run: "./run ios"
+      run: "./full-build ios wallburners"
