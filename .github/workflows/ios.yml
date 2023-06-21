@@ -17,7 +17,7 @@ jobs:
       env:
         BUILD_CERTIFICATE_PASSWORD : ${{ secrets.BUILD_CERTIFICATE_PASSWORD }}
         BUILD_CERTIFICATE_BASE64 : ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
-        WB_PROVISION_PROFILE : ${{ secrets.WB_PROVISION_PROFILE  }}
+        WB_PROVISION_PROFILE_BASE64 : ${{ secrets.WB_PROVISION_PROFILE_BASE64  }}
         AUTHKEY_9A867TKJVN_P8 : ${{ secrets.AUTHKEY_9A867TKJVN_P8  }}
     - run: xcode-select -p
     - name: React native build
