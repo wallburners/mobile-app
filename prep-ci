@@ -1,4 +1,5 @@
 #!/bin/sh
+set -x
 
 # Set provisioning profiles
 mkdir -p Library/MobileDevice/Provisioning\ Profiles
