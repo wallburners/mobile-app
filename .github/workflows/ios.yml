@@ -22,8 +22,3 @@ jobs:
     - run: xcode-select -p
     - name: Full build for Wallburners on iOS
       run: "./full-build ios wallburners"
-    - name: Setup upterm session
-      uses: lhotari/action-upterm@v1
-      with:
-        ## limits ssh access and adds the ssh public key for the user which triggered the workflow
-        limit-access-to-actor: true
