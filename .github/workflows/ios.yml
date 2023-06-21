@@ -13,7 +13,7 @@ jobs:
       uses: actions/setup-node@v1
       with:
         node-version: 17.x
-    - run: prep-ci
+    - run: ./prep-ci
     - run: xcode-select -p
     - name: React native build
       run: "./full-build ios wallburners"
