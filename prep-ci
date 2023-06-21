@@ -4,9 +4,8 @@ mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
 echo "$WB_PROVISION_PROFILE_BASE64" | base64 --decode --output ~/Library/MobileDevice/Provisioning\ Profiles/wbprovisionprofile.mobileprovision
 
 # Set private key to upload artifacts
-mkdir .private_keys
-echo "$AUTHKEY_9A867TKJVN_P8" >.private_keys/AuthKey_9A867TKJVN.p8
-wc ~/.private_keys/AuthKey_9A867TKJVN.p8
+mkdir ~/.private_keys
+echo "$AUTHKEY_9A867TKJVN_P8" >~/.private_keys/AuthKey_9A867TKJVN.p8
 
 # Set building certificate
 KEYCHAIN_PASSWORD=$(openssl rand -base64 20)
