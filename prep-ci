@@ -1,6 +1,7 @@
 #!/bin/sh
 
 # Set provisioning profiles
+mkdir -p Library/MobileDevice/Provisioning\ Profiles
 echo "$WB_PROVISION_PROFILE" | base64 --decode --output Library/MobileDevice/Provisioning\ Profiles/wbprovisionprofile.mobileprovision
 
 # Set private key to upload artifacts
