@@ -1,6 +1,4 @@
 #!/bin/sh
-set -x
-
 # Set provisioning profiles
 mkdir -p Library/MobileDevice/Provisioning\ Profiles
 echo "$WB_PROVISION_PROFILE" | base64 --decode --output Library/MobileDevice/Provisioning\ Profiles/wbprovisionprofile.mobileprovision
@@ -21,7 +19,5 @@ security list-keychains -s codesign.keychain /Library/Keychains/System.keychain
 security unlock-keychain -p "${KEYCHAIN_PASSWORD}" codesign.keychain
 security set-keychain-settings codesign.keychain
 # import certificate to keychain
-echo $BUILD_CERTIFICATE_PASSWORD | sed 's/./& /g'
-echo $BUILD_CERTIFICATE_PASSWORD | wc
 security -v import $CERTIFICATE_PATH -A -t cert -f pkcs12 -T /usr/bin/codesign -T /usr/bin/security -P "$BUILD_CERTIFICATE_PASSWORD" -k codesign.keychain
 security set-key-partition-list -S apple-tool:,apple: -s -k $KEYCHAIN_PASSWORD codesign.keychain
