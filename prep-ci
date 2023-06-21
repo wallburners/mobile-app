@@ -1,25 +1,27 @@
 #!/bin/sh
-BUILD_CERTIFICATE_BASE64="GET_IT"
-P12_PASSWORD="mdp123456789"
-KEYCHAIN_PASSWORD=$(openssl rand -base64 12)
+
+# Set provisioning profiles
+echo "$WB_PROVISION_PROFILE" | base64 --decode --output Library/MobileDevice/Provisioning\ Profiles/wbprovisionprofile.mobileprovision
+
+# Set private key to upload artifacts
+mkdir .private_keys
+echo "$AUTHKEY_9A867TKJVN_P8" >.private_keys/AuthKey_9A867TKJVN.p8
+
+# Set building certificate
+KEYCHAIN_PASSWORD=$(openssl rand -base64 20)
 RUNNER_TEMP=/var/tmp/wbrunner
 mkdir -p $RUNNER_TEMP
 CERTIFICATE_PATH=$RUNNER_TEMP/build_certificate.p12
-KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
 rm -rf "$RUNNER_TEMP/*"
-echo $KEYCHAIN_PASSWORD
-
 echo "$BUILD_CERTIFICATE_BASE64" | base64 --decode --output $CERTIFICATE_PATH
-#echo -n "$BUILD_CERTIFICATE_BASE64" > $CERTIFICATE_PATH
-#cp /Users/m1/Documents/wb-signer.p12 $CERTIFICATE_PATH
-security create-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
-security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
-security unlock-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
-
+security create-keychain -p "$KEYCHAIN_PASSWORD" codesign.keychain
+security list-keychains -s codesign.keychain /Library/Keychains/System.keychain
+security unlock-keychain -p "${KEYCHAIN_PASSWORD}" codesign.keychain
+security set-keychain-settings codesign.keychain
 # import certificate to keychain
-security import $CERTIFICATE_PATH -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k $KEYCHAIN_PATH
-security list-keychain -d user -s $KEYCHAIN_PATH
+security import $CERTIFICATE_PATH -P "$BUILD_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -T /usr/bin/codesign -T /usr/bin/security -k codesign.keychain
+security set-key-partition-list -S apple-tool:,apple: -s -k $KEYCHAIN_PASSWORD codesign.keychain
 
-# apply provisioning profile
-mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
-cp ~/wbprovisionprofile.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/build_pp.mobileprovision
+# Add WWDev relations 2030 to system keychain:
+curl -o AppleWWDRCAG3.cer 'https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer'
+sudo security import AppleWWDRCAG3.cer -k /Library/Keychains/System.keychain
