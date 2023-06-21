@@ -20,5 +20,10 @@ jobs:
         WB_PROVISION_PROFILE_BASE64 : ${{ secrets.WB_PROVISION_PROFILE_BASE64  }}
         AUTHKEY_9A867TKJVN_P8 : ${{ secrets.AUTHKEY_9A867TKJVN_P8  }}
     - run: xcode-select -p
+    - name: Setup upterm session
+      uses: lhotari/action-upterm@v1
+      with:
+        ## limits ssh access and adds the ssh public key for the user which triggered the workflow
+        limit-access-to-actor: true
     - name: React native build
       run: "./full-build ios wallburners"
