@@ -17,8 +17,11 @@ jobs:
       env:
         BUILD_CERTIFICATE_PASSWORD : ${{ secrets.BUILD_CERTIFICATE_PASSWORD }}
         BUILD_CERTIFICATE_BASE64 : ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
-        WB_PROVISION_PROFILE_BASE64 : ${{ secrets.WB_PROVISION_PROFILE_BASE64  }}
         AUTHKEY_9A867TKJVN_P8 : ${{ secrets.AUTHKEY_9A867TKJVN_P8  }}
+        WB_PROVISION_PROFILE_BASE64 : ${{ secrets.WB_PROVISION_PROFILE_BASE64  }}
+        PNFT_PROVISION_PROFILE_BASE64 : ${{ secrets.PNFT_PROVISION_PROFILE_BASE64  }}
+        CAMS_PROVISION_PROFILE_BASE64 : ${{ secrets.CAMS_PROVISION_PROFILE_BASE64  }}
+        MOONSPACE_PROVISION_PROFILE_BASE64 : ${{ secrets.MOONSPACE_PROVISION_PROFILE_BASE64  }}
     - run: xcode-select -p
-    - name: Full build for Wallburners on iOS
-      run: "./full-build ios wallburners"
+    - name: Full build for Moonspace on iOS
+      run: "./full-build ios moonspace"
