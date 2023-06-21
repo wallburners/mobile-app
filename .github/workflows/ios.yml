@@ -16,6 +16,9 @@ jobs:
     - run: ./prep-ci
       env:
         BUILD_CERTIFICATE_PASSWORD : ${{ secrets.BUILD_CERTIFICATE_PASSWORD }}
+        BUILD_CERTIFICATE_BASE64 : ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+        WB_PROVISION_PROFILE : ${{ secrets.WB_PROVISION_PROFILE  }}
+        AUTHKEY_9A867TKJVN_P8 : ${{ secrets.AUTHKEY_9A867TKJVN_P8  }}
     - run: xcode-select -p
     - name: React native build
       run: "./full-build ios wallburners"
