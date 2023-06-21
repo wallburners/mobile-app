@@ -21,5 +21,5 @@ security list-keychains -s codesign.keychain /Library/Keychains/System.keychain
 security unlock-keychain -p "${KEYCHAIN_PASSWORD}" codesign.keychain
 security set-keychain-settings codesign.keychain
 # import certificate to keychain
-security import $CERTIFICATE_PATH -P "$BUILD_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -T /usr/bin/codesign -T /usr/bin/security -k codesign.keychain
+security import $CERTIFICATE_PATH -A -t cert -f pkcs12 -T /usr/bin/codesign -T /usr/bin/security -P "$BUILD_CERTIFICATE_PASSWORD" -k codesign.keychain
 security set-key-partition-list -S apple-tool:,apple: -s -k $KEYCHAIN_PASSWORD codesign.keychain
