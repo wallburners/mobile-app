@@ -18,3 +18,5 @@ To test on int/pp, change domain in file brands/$BRAND/src/utils/Config.js
 
 To open a transfer link, do:
 adb shell am start -a "android.intent.action.VIEW" -d 'moonspace://Merci...'
+or
+xcrun simctl openurl booted 'moonspace://Merci...'
