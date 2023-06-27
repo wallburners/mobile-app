@@ -1,6 +1,19 @@
-LOCAL: eval `ssh-agent`
+As long as Scaleway does not have Ventura images:
+* Connect with VNC
+* Install Nomachine on mac (this includes authorizations in System preferences sur as screen recording)
+* Upgrade to Ventura
+* Upgrade XCode
+
+* LOCAL: eval `ssh-agent`
 LOCAL: ssh-add ~/.ssh/id_ed25519
 LOCAL: ssh -A m1@XXX.XXX.XXX.XXX
+mkdir ~/.private_keys
+mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+LOCAL: scp wb-signer.p12 m1@XX.XX.XX.XX:.
+LOCAL: scp *.mobileprovision 'm1@XX.XXX.XXX.XX:Library/MobileDevice/Provisioning\ Profiles/'
+LOCAL: scp AuthKey_9A867TKJVN.p8 m1@XX.XXX.XXX.XX:./.private_keys
+
+OR just source prep-mac XX.XX.XX.XX
 
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 # As dictated by previous step:
@@ -13,14 +26,8 @@ sudo installer -pkg node.pkg -target /
 brew install cocoapods
 echo 'export NODE_OPTIONS=--openssl-legacy-provider' >>~/.zprofile
 echo 'export LANG=en_US.UTF-8' >>~/.zprofile
-mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
-mkdir ~/.private_keys
-
 # logout/login to get profiles updates
 
-LOCAL: scp wb-signer.p12 m1@XX.XX.XX.XX:.
-LOCAL: scp *.mobileprovision 'm1@XX.XXX.XXX.XX:Library/MobileDevice/Provisioning\ Profiles/'
-LOCAL: scp AuthKey_9A867TKJVN.p8 m1@XX.XXX.XXX.XX:./.private_keys
 
 KEYCHAIN_PASSWORD=`openssl rand -base64 20`
 security create-keychain -p "${KEYCHAIN_PASSWORD}" codesign.keychain
@@ -60,3 +67,6 @@ https://stackoverflow.com/questions/48911289/warning-unable-to-build-chain-to-se
 
 Open URL on simulator:
 xcrun simctl openurl booted <url>
+
+After upgrading XCode, it might help to do this if you get a "SDK iphoneos cannot be located" during pod install:
+sudo xcode-select --switch /Applications/Xcode.app
