@@ -21,3 +21,6 @@ adb shell am start -a "android.intent.action.VIEW" -d 'moonspace://Merci...'
 or
 xcrun simctl openurl booted 'moonspace://Please...'
 CAREFUL with accents in French, they will give you some Invalid URL.
+
+To see JS+KeyVault logs on android:
+`adb logcat *:S ReactNative:V ReactNativeJS:V KeyVault:V`
