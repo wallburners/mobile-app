@@ -1,8 +1,10 @@
 import { AppState, NativeModules, useState } from "react-native";
+
+import RNFS from "react-native-fs";
+
 import storageService from "./StorageService";
 import API from "../utils/API";
 import Routes from "../utils/Routes";
-import RNFS from "react-native-fs";
 
 const CERT_FILE_NAME = "1-01_authent.pdf";
 
@@ -53,17 +55,31 @@ class BurnService {
     }
   }
 
+  async getServerChallenge() {
+    try {
+      const srvNonceReq = await API.put(Routes.burnHost, {
+        signednonce: 'invalid',
+        publickey: '0x0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789',
+      });
+    } catch (err) {
+      const res = err.response?.headers['www-authenticate'].split(',')[1].slice(11, -1);
+      console.log(`Challenge from server: ${res}`);
+      return res;
+    }
+  }
+
   async burnHost(signednonce, deviceName) {
-    const token = await new Promise(resolve => {
-      NativeModules.KeyVault.getHostToken(resolve);
+    const srvCh = await this.getServerChallenge();
+    const bearerTkn = await new Promise(resolve => {
+      NativeModules.KeyVault.getToken(srvCh, resolve);
     });
-    console.log(`AppToken: ${token}, signedNonce: ${signednonce}`);
+    console.log(`Token: ${bearerTkn}`);
     await new Promise((resolve, reject) => {
       NativeModules.KeyVault.generatePrivateKey((privRep, pubKey) => {
         API.put(
             Routes.burnHost,
             { publickey: `0x04${pubKey}`, signednonce, devicename: deviceName },
-            { headers: { Authorization: `Bearer wbr=${token}` } },
+            { headers: { Authorization: `Bearer ${bearerTkn}` } },
         ).then((r) => {
           const work = r.data;
           console.debug(
@@ -89,6 +105,7 @@ class BurnService {
         }).catch((err) => {
           console.debug('Burn host request NOK');
           console.debug(err);
+          console.debug(err.request);
           console.debug(err.response.data);
           reject(new Error(err.response.data[0].message));
         });
