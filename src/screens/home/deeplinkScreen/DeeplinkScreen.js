@@ -16,10 +16,20 @@ export default function DeeplinkScreen({ route, navigation }) {
   const signednonce = decodeURIComponent(route.params.path);
   console.debug(`Opening with ${signednonce}`);
   const [deviceName, setDeviceName] = useState(null);
+  const [errMsg, setErrMsg] = useState();
 
   DeviceInfo.getDeviceName().then(deviceName => {
+    console.debug(`Device is ${deviceName}`);
     BurnService.burnHost(signednonce, deviceName).then(() => {
       navigation.reset({ index: 0, routes: [{ name: "Home" }]});
+    }, (err) => {
+      console.error(err);
+      console.error(err.stack);
+      if (err.message) {
+        setErrMsg(err.message);
+      } else {
+        setErrMsg('Unexpected error on bunrHost.');
+      }
     });
   });
 
@@ -28,6 +38,7 @@ export default function DeeplinkScreen({ route, navigation }) {
   return (
     <View style={style.container}>
       <Text>Just a moment please</Text>
+      { errMsg && <Text style={{color:"red"}}>{errMsg}</Text> }
     </View>
   );
 }
