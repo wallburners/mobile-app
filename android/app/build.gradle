@@ -264,6 +264,9 @@ android {
 }
 
 dependencies {
+    // play integrity API
+    implementation 'com.google.android.play:integrity:1.1.0'
+
     // webp support
     implementation 'com.facebook.fresco:webpsupport:2.5.0'
     implementation 'com.facebook.fresco:animated-webp:2.5.0'

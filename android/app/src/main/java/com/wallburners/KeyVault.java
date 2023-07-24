@@ -1,5 +1,6 @@
 package com.wallburners;
 
+import android.content.Context;
 import android.os.Build;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
@@ -10,6 +11,14 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
+
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityManager;
+import com.google.android.play.core.integrity.IntegrityManagerFactory;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import com.google.android.play.core.integrity.IntegrityTokenRequest;
 
 import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.ReactApplicationContext;
@@ -61,27 +70,9 @@ import javax.crypto.spec.SecretKeySpec;
 public class KeyVault extends ReactContextBaseJavaModule {
 
     private static final String TAG = "KeyVault";
-    private final byte[] s;
 
     KeyVault(ReactApplicationContext context) {
         super(context);
-        s = new byte[32];
-        int[] idx = {
-          210, 668, 321, 69, 928, 161, 169, 845, 106, 463, 164, 524, 874, 181,
-          166, 249, 409, 377, 409, 231, 458, 377, 196, 450, 510, 12, 377, 341,
-          52, 265, 254, 42
-        };
-        final InputStream is = this.getReactApplicationContext().getResources()
-                .openRawResource(R.drawable.src_img_scanner);
-        byte[] scanner = new byte[2048];
-        try {
-          is.read(scanner);
-        } catch (IOException e) {
-          Log.e(TAG, "Problem reading scanner", e);
-        }
-        for (int i = 0; i < 32; i++) {
-          s[i] = scanner[idx[i]];
-        }
     }
 
     @NonNull
@@ -185,21 +176,29 @@ public class KeyVault extends ReactContextBaseJavaModule {
     }
 
     @ReactMethod
-    public void getHostToken(@NonNull Callback cb)
-        throws NoSuchAlgorithmException, BadPaddingException,
-               InvalidAlgorithmParameterException, NoSuchPaddingException,
-               InvalidKeyException, IllegalBlockSizeException, IOException {
-        Log.i(TAG, "Generating host token");
-        byte[] iv = new byte[16];
-        new SecureRandom().nextBytes(iv);
-        SecretKey key = new SecretKeySpec(s, 0, 32, "AES");
-        String data = Long.toString(System.currentTimeMillis() / 1000);
-        Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
-        cipher.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(iv));
-        byte[] ciphered = cipher.doFinal(data.getBytes());
-        byte[] token = Arrays.copyOf(iv, iv.length + ciphered.length);
-        System.arraycopy(ciphered, 0, token, iv.length, ciphered.length);
-        cb.invoke(Base64.encodeToString(token, Base64.NO_WRAP));
+    public void getToken(@NonNull String nonce, @NonNull Callback cb)
+        throws IOException {
+        Log.d(TAG, "Generating integrity token with nonce:" + nonce);
+        final Context ctx =
+          this.getReactApplicationContext().getApplicationContext();
+        IntegrityManager integrityManager = IntegrityManagerFactory.create(ctx);
+
+        Task<IntegrityTokenResponse> task =
+          integrityManager
+            .requestIntegrityToken(
+                IntegrityTokenRequest.builder().setNonce(nonce).build());
+        task.addOnSuccessListener(new OnSuccessListener<IntegrityTokenResponse>() {
+            @Override
+            public void onSuccess(IntegrityTokenResponse itr) {
+                cb.invoke("android." + ctx.getPackageName() + "=" + itr.token());
+            }
+        }).addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(@NonNull Exception e) {
+                Log.e(TAG, "Integrity token failed.", e);
+                cb.invoke();
+            }
+        });
     }
 
     private static final String ANDROID_KEYSTORE = "AndroidKeyStore";

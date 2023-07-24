@@ -15,7 +15,8 @@ RCT_EXTERN_METHOD(
     cb:(RCTResponseSenderBlock)cb
 )
 RCT_EXTERN_METHOD(
-    getHostToken:(RCTResponseSenderBlock)callback
+    getToken:(NSString *)challenge
+    callback:(RCTResponseSenderBlock)callback
 )
 
 @end
