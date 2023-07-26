@@ -70,8 +70,14 @@ class BurnService {
 
   async burnHost(signednonce, deviceName) {
     const srvCh = await this.getServerChallenge();
-    const bearerTkn = await new Promise(resolve => {
-      NativeModules.KeyVault.getToken(srvCh, resolve);
+    const bearerTkn = await new Promise((resolve, reject) => {
+      NativeModules.KeyVault.getToken(srvCh, (errMsg, val) => {
+        if (val) {
+          resolve(val);
+        } else {
+          reject(new Error(errMsg));
+        }
+      });
     });
     console.log(`Token: ${bearerTkn}`);
     await new Promise((resolve, reject) => {

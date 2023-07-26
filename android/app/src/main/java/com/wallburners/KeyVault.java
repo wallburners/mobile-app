@@ -176,8 +176,7 @@ public class KeyVault extends ReactContextBaseJavaModule {
     }
 
     @ReactMethod
-    public void getToken(@NonNull String nonce, @NonNull Callback cb)
-        throws IOException {
+    public void getToken(@NonNull String nonce, @NonNull Callback cb) {
         Log.d(TAG, "Generating integrity token with nonce:" + nonce);
         final Context ctx =
           this.getReactApplicationContext().getApplicationContext();
@@ -190,13 +189,15 @@ public class KeyVault extends ReactContextBaseJavaModule {
         task.addOnSuccessListener(new OnSuccessListener<IntegrityTokenResponse>() {
             @Override
             public void onSuccess(IntegrityTokenResponse itr) {
-                cb.invoke("android." + ctx.getPackageName() + "=" + itr.token());
+                final String res = "android." + ctx.getPackageName()
+                                   + "=" + itr.token();
+                cb.invoke(null, res);
             }
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
                 Log.e(TAG, "Integrity token failed.", e);
-                cb.invoke();
+                cb.invoke(e.getMessage, null);
             }
         });
     }
