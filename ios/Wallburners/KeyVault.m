@@ -16,7 +16,7 @@ RCT_EXTERN_METHOD(
 )
 RCT_EXTERN_METHOD(
     getToken:(NSString *)challenge
-    regen:(BOOLEAN)regen
+    regen:(BOOL)regen
     callback:(RCTResponseSenderBlock)callback
 )
 
