@@ -197,7 +197,7 @@ public class KeyVault extends ReactContextBaseJavaModule {
             @Override
             public void onFailure(@NonNull Exception e) {
                 Log.e(TAG, "Integrity token failed.", e);
-                cb.invoke(e.getMessage, null);
+                cb.invoke(e.getMessage(), null);
             }
         });
     }
