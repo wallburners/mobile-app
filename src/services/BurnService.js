@@ -8,6 +8,43 @@ import Routes from "../utils/Routes";
 
 const CERT_FILE_NAME = "1-01_authent.pdf";
 
+async function getServerChallenge() {
+  try {
+    const srvNonceReq = await API.put(Routes.burnHost, {
+      signednonce: 'invalid',
+      publickey: '0x0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789',
+    });
+  } catch (err) {
+    console.debug(
+      `www-authenticate hdr ${err?.response?.headers['www-authenticate']}`,
+    );
+    const res = err.response?.headers['www-authenticate'].split(',')[1].slice(11, -1);
+    console.log(`Challenge from server: ${res}`);
+    return res;
+  }
+}
+
+async function getToken(srvCh, regen = false) {
+  return new Promise((resolve, reject) => {
+    NativeModules.KeyVault.getToken(srvCh, regen, (errMsg, val) => {
+      if (val) {
+        console.log(`Token: ${val}`);
+        resolve(val);
+      } else {
+        reject(new Error(errMsg));
+      }
+    });
+  });
+}
+
+async function generatePrivateKey() {
+  return new Promise((resolve, reject) => {
+    NativeModules.KeyVault.generatePrivateKey((privRep, pubKey) => {
+      resolve({ privRep, pubKey })
+    });
+  });
+}
+
 class BurnService {
   getDirName({ editionId, rank }) {
     const dirName = `${RNFS.CachesDirectoryPath}/${editionId}/${rank}`;
@@ -55,71 +92,56 @@ class BurnService {
     }
   }
 
-  async getServerChallenge() {
-    try {
-      const srvNonceReq = await API.put(Routes.burnHost, {
-        signednonce: 'invalid',
-        publickey: '0x0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789',
-      });
-    } catch (err) {
-      console.debug(
-        `www-authenticate hdr ${err?.response?.headers['www-authenticate']}`,
-      );
-      const res = err.response?.headers['www-authenticate'].split(',')[1].slice(11, -1);
-      console.log(`Challenge from server: ${res}`);
-      return res;
-    }
-  }
-
   async burnHost(signednonce, deviceName) {
-    const srvCh = await this.getServerChallenge();
-    const bearerTkn = await new Promise((resolve, reject) => {
-      NativeModules.KeyVault.getToken(srvCh, (errMsg, val) => {
-        if (val) {
-          resolve(val);
-        } else {
-          reject(new Error(errMsg));
-        }
-      });
-    });
-    console.log(`Token: ${bearerTkn}`);
-    await new Promise((resolve, reject) => {
-      NativeModules.KeyVault.generatePrivateKey((privRep, pubKey) => {
-        API.put(
+    const srvCh = await getServerChallenge();
+    let bearerTkn = await getToken(srvCh);
+    const { privRep, pubKey } = await generatePrivateKey();
+    let r;
+    try {
+      r = await API.put(
+        Routes.burnHost,
+        { publickey: `0x04${pubKey}`, signednonce, devicename: deviceName },
+        { headers: { Authorization: `Bearer ${bearerTkn}` } },
+      );
+    } catch (err) {
+      console.debug('Burn host request NOK');
+      console.debug(err);
+      if (err.response.status === 401 && err.response.data[0].regenKey) {
+        console.info('Server asked to renew attestation key - retry');
+        bearerTkn = await getToken(srvCh, true);
+        try {
+          r = await API.put(
             Routes.burnHost,
             { publickey: `0x04${pubKey}`, signednonce, devicename: deviceName },
             { headers: { Authorization: `Bearer ${bearerTkn}` } },
-        ).then((r) => {
-          const work = r.data;
-          console.debug(
-            `Burn host request OK: ${r.status}. Data: ${JSON.stringify(work)}`,
           );
-          const burn = {
-            burnInfo: work,
-            burnId: work.editions[0].burns[0].id,
-            editionId: work.editions[0].id,
-            rank: work.editions[0].burns[0].rank,
-            pubKey,
-            privRep,
-          };
-          this.removeFiles(burn).then(() => {
-            storageService.addBurn(burn).then(() => {
-              console.log(`Info stored for ${burn.editionId}/${burn.rank}.`);
-              resolve();
-            }).catch((e) => {
-              console.warn(`Problem adding burn: ${e.stack}`);
-              resolve();
-            });
-          });
-        }).catch((err) => {
-          console.debug('Burn host request NOK');
+        } catch (err) {
+          console.warn('Burn host retry still NOK');
           console.debug(err);
           console.debug(err.request);
           console.debug(err.response.data);
-          reject(new Error(err.response.data[0].message));
-        });
-      });
-    });
+          throw new Error(err.response.data[0].message);
+        }
+      } else {
+        console.debug(err.request);
+        console.warn(err.response.data);
+        throw new Error(err.response.data[0].message);
+      }
+    }
+    const work = r.data;
+    console.debug(
+      `Burn host request OK: ${r.status}. Data: ${JSON.stringify(work)}`,
+    );
+    const burn = {
+      burnInfo: work,
+      burnId: work.editions[0].burns[0].id,
+      editionId: work.editions[0].id,
+      rank: work.editions[0].burns[0].rank,
+      pubKey,
+      privRep,
+    };
+    await this.removeFiles(burn);
+    await storageService.addBurn(burn);
   }
 
   async burnContent({ editionId, rank, pubKey }) {

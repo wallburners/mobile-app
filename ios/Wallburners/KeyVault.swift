@@ -35,7 +35,7 @@ class KeyVault: NSObject {
   }
  
   @objc func getToken(
-    _ challenge: String, callback:@escaping RCTResponseSenderBlock
+    _ challenge: String, regen: Bool, callback:@escaping RCTResponseSenderBlock
   ) -> Void {
     if #available(iOS 14.0, *) {
       let service = DCAppAttestService.shared
@@ -48,16 +48,26 @@ class KeyVault: NSObject {
           var keyId: String
           var existingKey = false
           var attestation: Data?
-          do {
-            keyId = try String(contentsOf: keyFile)
-            existingKey = true
-          } catch {
+          if regen {
             do {
               keyId = try await service.generateKey()
               try keyId.write(to: keyFile, atomically: true, encoding: .utf8)
             } catch {
-              callback(["Unable to gen AppAttest key: \(error)", nil]);
+              callback(["Unable to regen AppAttest key: \(error)", nil]);
               return
+            }
+          } else {
+            do {
+              keyId = try String(contentsOf: keyFile)
+              existingKey = true
+            } catch {
+              do {
+                keyId = try await service.generateKey()
+                try keyId.write(to: keyFile, atomically: true, encoding: .utf8)
+              } catch {
+                callback(["Unable to gen AppAttest key: \(error)", nil]);
+                return
+              }
             }
           }
           let hash = SHA256.hash(data: Data(challenge.utf8)).data
@@ -81,7 +91,7 @@ class KeyVault: NSObject {
           print("attest: ", attest)
           let bundleId = Bundle.main.bundleIdentifier ?? "NO_BUNDLE"
           let res = "ios." + bundleId + "=" + challenge
-                    + (existingKey ? ".o." : ".n.") + attest
+                    + (existingKey ? "." + keyId + "." : ".n.") + attest
           callback([nil, res])
         }
       } else {

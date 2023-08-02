@@ -176,7 +176,9 @@ public class KeyVault extends ReactContextBaseJavaModule {
     }
 
     @ReactMethod
-    public void getToken(@NonNull String nonce, @NonNull Callback cb) {
+    public void getToken(@NonNull String nonce,
+                         @NonNull Boolean regen, // Never used in Android.
+                         @NonNull Callback cb) {
         Log.d(TAG, "Generating integrity token with nonce:" + nonce);
         final Context ctx =
           this.getReactApplicationContext().getApplicationContext();
