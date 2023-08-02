@@ -62,6 +62,9 @@ class BurnService {
         publickey: '0x0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789',
       });
     } catch (err) {
+      console.debug(
+        `www-authenticate hdr ${err?.response?.headers['www-authenticate']}`,
+      );
       const res = err.response?.headers['www-authenticate'].split(',')[1].slice(11, -1);
       console.log(`Challenge from server: ${res}`);
       return res;
