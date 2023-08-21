@@ -4,9 +4,6 @@ import android.content.Context;
 import android.os.Build;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
-import android.util.Base64;
-import android.util.Base64InputStream;
-import android.util.Base64OutputStream;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -176,9 +173,14 @@ public class KeyVault extends ReactContextBaseJavaModule {
     }
 
     @ReactMethod
-    public void getToken(@NonNull String nonce,
+    public void getToken(@NonNull String srvChallenge,
+                         @NonNull String hostPubKeyHex,
                          @NonNull Boolean regen, // Never used in Android.
                          @NonNull Callback cb) {
+        // This MUST be base64 URLSAFE compatible. And it is, but if you
+        // try to add a '.' as separator it is not anymore and everything
+        // falls apart.
+        final String nonce = srvChallenge + hostPubKeyHex;
         Log.d(TAG, "Generating integrity token with nonce:" + nonce);
         final Context ctx =
           this.getReactApplicationContext().getApplicationContext();

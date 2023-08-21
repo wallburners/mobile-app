@@ -35,7 +35,8 @@ class KeyVault: NSObject {
   }
  
   @objc func getToken(
-    _ challenge: String, regen: Bool, callback:@escaping RCTResponseSenderBlock
+    _ challenge: String, hostPubKeyHex: String, regen: Bool,
+    callback:@escaping RCTResponseSenderBlock
   ) -> Void {
     if #available(iOS 14.0, *) {
       let service = DCAppAttestService.shared
@@ -70,7 +71,9 @@ class KeyVault: NSObject {
               }
             }
           }
-          let hash = SHA256.hash(data: Data(challenge.utf8)).data
+          let hash = SHA256.hash(
+            data: Data(challenge.utf8) + Data(hostPubKeyHex.utf8)
+          ).data
           do {
             if existingKey {
               attestation = try await service.generateAssertion(

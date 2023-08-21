@@ -24,9 +24,9 @@ async function getServerChallenge() {
   }
 }
 
-async function getToken(srvCh, regen = false) {
+async function getToken(srvCh, pubKeyHex, regen = false) {
   return new Promise((resolve, reject) => {
-    NativeModules.KeyVault.getToken(srvCh, regen, (errMsg, val) => {
+    NativeModules.KeyVault.getToken(srvCh, pubKeyHex, regen, (errMsg, val) => {
       if (val) {
         console.log(`Token: ${val}`);
         resolve(val);
@@ -94,8 +94,8 @@ class BurnService {
 
   async burnHost(signednonce, deviceName) {
     const srvCh = await getServerChallenge();
-    let bearerTkn = await getToken(srvCh);
     const { privRep, pubKey } = await generatePrivateKey();
+    let bearerTkn = await getToken(srvCh, pubKey);
     let r;
     try {
       r = await API.put(
@@ -108,7 +108,7 @@ class BurnService {
       console.debug(err);
       if (err.response.status === 401 && err.response.data[0].regenKey) {
         console.info('Server asked to renew attestation key - retry');
-        bearerTkn = await getToken(srvCh, true);
+        bearerTkn = await getToken(srvCh, pubKey, true);
         try {
           r = await API.put(
             Routes.burnHost,

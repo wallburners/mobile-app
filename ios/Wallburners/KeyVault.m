@@ -16,6 +16,7 @@ RCT_EXTERN_METHOD(
 )
 RCT_EXTERN_METHOD(
     getToken:(NSString *)challenge
+    hostPubKeyHex:(NSString *)hostPubKeyHex
     regen:(BOOL)regen
     callback:(RCTResponseSenderBlock)callback
 )
