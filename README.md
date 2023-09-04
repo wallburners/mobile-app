@@ -24,3 +24,6 @@ CAREFUL with accents in French, they will give you some Invalid URL.
 
 To see JS+KeyVault logs on android:
 `adb logcat *:S ReactNative:V ReactNativeJS:V KeyVault:V`
+
+Version information must be changed in ios/RnDiffApp.xcodeproj/project.pbxproj
+and android/app/build.gradle
