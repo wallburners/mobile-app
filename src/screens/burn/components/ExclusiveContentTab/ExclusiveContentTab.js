@@ -10,16 +10,20 @@ const ExclusiveContentTab = ({ files }) => {
   const onEnd = () => {
     setTake(take + 2);
   };
-  const filesWithoutFirstIndex = useMemo(() => {
-    return files[0].type === "image" // API<2.14
-      ? files.slice(1, take) : files;
+  const filesToShow = useMemo(() => {
+    const pdf = files.find((f) => f.type === "certificate");
+    if (pdf) {
+      return [pdf, ...files.filter((f) => f.type !== "certificate")];
+    } else {
+      return files;
+    }
   }, [files, take]);
 
   function renderFiles() {
-    if (filesWithoutFirstIndex.length) {
+    if (filesToShow.length) {
       return (
         <FlatList
-          data={filesWithoutFirstIndex}
+          data={filesToShow}
           renderItem={data => renderFileByType(data.item)}
           onEndReached={onEnd}
           onEndReachedThreshold={0.2}
@@ -30,7 +34,7 @@ const ExclusiveContentTab = ({ files }) => {
 
   function renderFileByType(file) {
     console.debug(`Render of ${file.type} file`);
-    if (file.type === "image" || file.type === "img") {
+    if (file.type === "img") {
       return (
         <ImageWithLightbox
           path={`file://${file.path}`}

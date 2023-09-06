@@ -5,7 +5,7 @@ export default {
   exclusiveContent: "EXCLUSIVE CONTENT",
   artworkLocation: "LOCATION",
   augmentedReality: "AR",
-  downloadCertificate: "Download authenticity certificate",
+  downloadCertificate: "Authenticity certificate",
   scanQRCode: "Scan a QR code to add an artwork",
   myBurns: "My collection",
   noBurnYet: "No artwork to display, scan a QR code to add one",

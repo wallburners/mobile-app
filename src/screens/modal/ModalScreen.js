@@ -11,6 +11,7 @@ import style from "./ModalScreenStyle";
 import { theme } from "../../utils/theme";
 import ImageZoom from "react-native-image-pan-zoom";
 import Video from "react-native-video";
+import Pdf from "react-native-pdf";
 import Orientation from "react-native-orientation-locker";
 
 export default function ModalScreen({ route, navigation }) {
@@ -40,6 +41,14 @@ export default function ModalScreen({ route, navigation }) {
                  repeat={true}
                  style={style.video}
           />
+        ) : type === 'pdf' ? (
+          <Pdf source={{uri: url}}
+               style={{
+                 width: dimension.width,
+                 height: dimension.height,
+                 flex: 1,
+               }}
+          />
         ) : (
           <ImageZoom
             style={{flex: 1}}
@@ -56,7 +65,7 @@ export default function ModalScreen({ route, navigation }) {
               }}
             />
           </ImageZoom>
-        )}
+        ) }
       </View>
     </SafeAreaView>
   );

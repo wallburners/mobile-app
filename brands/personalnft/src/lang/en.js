@@ -5,7 +5,7 @@ export default {
   exclusiveContent: "EXCLUSIVE CONTENT",
   artworkLocation: "LOCATION",
   augmentedReality: "AR",
-  downloadCertificate: "Download certificate",
+  downloadCertificate: "View certificate",
   scanQRCode: "Scan a QR code to add a personal NFT",
   myBurns: "My collection",
   noBurnYet: "No personal NFT to display, scan a QR code to add one",
