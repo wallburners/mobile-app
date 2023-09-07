@@ -2,6 +2,7 @@
 #import "Orientation.h"
 
 #import <React/RCTBundleURLProvider.h>
+#import <React/RCTLinkingManager.h>
 
 #import <GoogleMaps/GoogleMaps.h>
 
