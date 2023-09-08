@@ -1,6 +1,6 @@
 As long as Scaleway does not have Ventura images:
 * Connect with VNC
-* Install Nomachine on mac (this includes authorizations in System preferences sur as screen recording)
+* Install Nomachine on mac (this includes authorizations in System preferences such as Accessibility and screen recording)
 * Upgrade to Ventura
 * Upgrade XCode
 
@@ -45,6 +45,7 @@ sudo security import AppleWWDRCAG3.cer -k /Library/Keychains/System.keychain
 git clone git@github.com:wallburners/mobile-app.git
 cd mobile-app
 npx yarn install
+./prep-brand ios
 cd ios
 # SDK iphoneos not located ? see below
 pod install
