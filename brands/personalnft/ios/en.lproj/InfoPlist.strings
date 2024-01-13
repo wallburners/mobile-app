@@ -5,7 +5,7 @@
   Created by Antoine Bonavita on May 22nd, 2022.
   
 */
-NSCameraUsageDescription = "The camera is used to read QR codes to access your Personal NFTs.";
-NSLocationWhenInUseUsageDescription = "Your location is used to provide direction and distance to any Personal NFT hosted in this device.";
-CFBundleDisplayName = "Personal NFT";
+NSCameraUsageDescription = "The camera is used to read QR codes to access your packages.";
+NSLocationWhenInUseUsageDescription = "Your location is used to provide direction and distance to any package hosted in this device.";
+CFBundleDisplayName = "Ownlee";
 

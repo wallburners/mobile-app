@@ -1,9 +1,8 @@
-console.log('Theme from brand personalnft');
+console.log('Theme from brand ownlee/personalnft');
 const theme = {
-  fontColor: "#000000",
-  selectedTabColor: "#000000",
-  backgroundColor: "#FFFFFF",
-  mainImageBorder: false,
-  statusBarStyle: "dark-content",
+  fontColor: "#FFF",
+  selectedTabColor: "#FFFFFF",
+  backgroundColor: "#121212",
+  mainImageBorder: true,
 };
 export { theme };
