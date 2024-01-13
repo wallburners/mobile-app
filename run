@@ -16,7 +16,7 @@ if [ "$platform" = "android" ]; then
   options="--appId $appId --mode release"
 fi
 if [ "$platform" = "ios" ]; then
-  options="--configuration Release"
+  options="--mode Release"
 fi
 
 npx react-native run-$platform $options
