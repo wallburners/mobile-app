@@ -18,7 +18,7 @@ static void protectWithTextField(UIView *view) {
   secureTF.userInteractionEnabled = false;
   [view sendSubviewToBack:secureTF];
   [view.layer.superlayer addSublayer:secureTF.layer];
-  [secureTF.layer.sublayers.firstObject addSublayer:view.layer];
+  [secureTF.layer.sublayers.lastObject addSublayer:view.layer];
   
   [secureTF.topAnchor constraintEqualToAnchor:view.topAnchor constant:0].active = true;
   [secureTF.bottomAnchor constraintEqualToAnchor:view.bottomAnchor
