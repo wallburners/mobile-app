@@ -72,3 +72,29 @@ As long as Scaleway does not have Ventura images:
 
 After installing XCode, it might help to do this if you get a "SDK iphoneos cannot be located" during pod install:
 sudo xcode-select --switch /Applications/Xcode.app
+
+Generate new provisioning profiles on iOS (e.g. because the distribution
+certificate expired)
+* On a Mac, go to Keychain Access (in Applications/Utils through Finder)
+  * Make sure you don't have a private key selected (especially one already
+  used for distribution).
+  * Menu Keychain Access>Certificate Assistant>Request a Certificate From a
+  Certificate Authority
+  * Fill the form and generate the certSigningRequest file. This also created
+  a private/public key pair in the "login" Keychain with the name specified
+  in the form.
+* Go to developper.apple.com/account:
+  * Create a new certificate for Apple Distribution.
+  * Provide certSigningRequest
+  * Download distribution.cer file
+  * Create a provisioning profile with this certificate
+  * Download the provisionprofile.mobileprovision file. It is the one to use
+    for your app and uploaded by the prep-mac script in deployment/dev
+    (e.g pnftprovisionprofile.mobileprovision).
+* Install distribution.cer on the aforementioned Mac (double-click on it):
+  * The private key now has a certificate associated to it in the keychain.
+  * Right-click on it and export it. You must define a password for the p12
+  file that is mentioned in this README as CERT_PASSWORD
+  * When exporting the p12 file, you will be requested for a password, it is
+  the password of the user doing the operation on the Mac.
+  * The resulting p12 file is the wb-signer.p12 one used by the prep-mac script
