@@ -68,7 +68,7 @@ As long as Scaleway does not have Ventura images:
   cd ios
   # SDK iphoneos not located ? see below
   pod install
-  cd .. && full-build ios wallburners
+  cd .. && full-build ios BRAND
 
 After installing XCode, it might help to do this if you get a "SDK iphoneos cannot be located" during pod install:
 sudo xcode-select --switch /Applications/Xcode.app
