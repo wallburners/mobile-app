@@ -9,3 +9,16 @@ Interesting links:
 https://github.com/Apple-Actions/import-codesign-certs
 https://developer.apple.com/forums/thread/666107
 https://stackoverflow.com/questions/48911289/warning-unable-to-build-chain-to-self-signed-root-for-signer-warning-in-xcode
+https://docs.github.com/en/actions/deployment/deploying-xcode-applications/installing-an-apple-certificate-on-macos-runners-for-xcode-development
+
+In case of complaints that entitlement files are missing, go to project
+settings>BuildSettings>Signing>Code Signing Entitlements and remove the paths
+from the Debug and Release settings.
+
+There are two exclusive options to sign code:
+* Automatic signing: you must login on the build machine with your Apple ID.
+  => NOT VIABLE FOR CI.
+  https://www.testdevlab.com/blog/xcode-provisioning-profile-automation-for-ci
+* Manual signing: certificates and provisioning profiles are provided manually.
+  https://docs.github.com/en/actions/deployment/deploying-xcode-applications/installing-an-apple-certificate-on-macos-runners-for-xcode-development
+
