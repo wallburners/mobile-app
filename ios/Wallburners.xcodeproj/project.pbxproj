@@ -525,7 +525,7 @@
 				CODE_SIGN_ENTITLEMENTS = Wallburners/WallburnersDebug.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 61;
+				CURRENT_PROJECT_VERSION = 62;
 				DEVELOPMENT_TEAM = WD89548SXV;
 				ENABLE_BITCODE = YES;
 				INFOPLIST_FILE = Wallburners/Info.plist;
@@ -533,7 +533,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.3;
+				MARKETING_VERSION = 1.4.4;
 				NODE_OPTIONS = "--openssl-legacy-provider";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -561,7 +561,7 @@
 				CODE_SIGN_ENTITLEMENTS = Wallburners/Wallburners.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 61;
+				CURRENT_PROJECT_VERSION = 62;
 				DEVELOPMENT_TEAM = WD89548SXV;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Wallburners/Info.plist;
@@ -569,7 +569,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.3;
+				MARKETING_VERSION = 1.4.4;
 				NODE_OPTIONS = "--openssl-legacy-provider";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
