@@ -98,3 +98,13 @@ certificate expired)
   * When exporting the p12 file, you will be requested for a password, it is
   the password of the user doing the operation on the Mac.
   * The resulting p12 file is the wb-signer.p12 one used by the prep-mac script
+
+To make screenshots (tested on Android but should work on iOS):
+* Change config to point to int. and include the proper value for
+  tokenIfNotGenerated (ask js-api if you don't know what is the value
+  accepted by int to bypass AppAttest/PlayIntegrity checks).
+* Run the app in the emulator
+* Generate a QR code on int
+* Take the d parameter of the URL of the QR code
+* Use it in a link sent to the device (adb shell am start... see above for
+  details).
