@@ -5,6 +5,7 @@ import RNFS from "react-native-fs";
 import storageService from "./StorageService";
 import API from "../utils/API";
 import Routes from "../utils/Routes";
+import Config from "../utils/Config";
 
 const CERT_FILE_NAME = "1-01_authent.pdf";
 
@@ -31,6 +32,9 @@ async function getToken(srvCh, pubKeyHex, regen = false) {
         console.log(`Token: ${val}`);
         resolve(val);
       } else {
+        if (Config.tokenIfNotGenerated) {
+          resolve(Config.tokenIfNotGenerated);
+        }
         reject(new Error(errMsg));
       }
     });
