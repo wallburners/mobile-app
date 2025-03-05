@@ -2,7 +2,6 @@ import { AppState, SafeAreaView, StatusBar } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React, { useEffect } from "react";
-import type { Node } from "react";
 import Orientation from "react-native-orientation-locker";
 import Logo from "./components/Logo";
 import burnScreen from "./screens/burn/BurnScreen";
@@ -42,7 +41,7 @@ BackgroundTimer.runBackgroundTimer(async () => {
   }
 }, 2 * 60 * 1000); // 2 min
 
-const App: () => Node = () => {
+function App(): React.JSX.Element {
   const appState = useAppState();
 
   useEffect(() => {
@@ -73,7 +72,7 @@ const App: () => Node = () => {
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.backgroundColor }}>
       <StatusBar
         backgroundColor={theme.backgroundColor}
-        barStyle={theme.statusBarStyle ?? 'light-content'}
+        barStyle='light-content'
       />
       <NavigationContainer linking={linking}>
         <Stack.Navigator

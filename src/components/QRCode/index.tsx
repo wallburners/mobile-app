@@ -7,12 +7,10 @@ import {
   Text,
 } from "react-native";
 import {
-  useCameraDevices,
-  useFrameProcessor,
+  useCameraDevice,
+  useCodeScanner,
   Camera,
 } from 'react-native-vision-camera';
-import { runOnJS } from 'react-native-reanimated';
-import { scanBarcodes, BarcodeFormat } from 'vision-camera-code-scanner';
 import DeviceInfo from "react-native-device-info";
 
 import Loader from '../../components/Loader/Loader';
@@ -26,7 +24,7 @@ function QRCode({ navigation }) {
   const dimension = useWindowDimensions();
   const { scanQRCode } = useTranslation();
   const [hasPermission, setHasPermission] = React.useState(false);
-  const { back: camera } = useCameraDevices();
+  const camera = useCameraDevice('back');
   let deviceName;
   let locked = false;
 
@@ -68,7 +66,7 @@ function QRCode({ navigation }) {
   useEffect(() => {
     (async () => {
       const status = await Camera.requestCameraPermission();
-      setHasPermission(status === 'authorized');
+      setHasPermission(status === 'granted');
     })();
     return (() => { locked = false; });
   }, []);
@@ -99,18 +97,10 @@ function QRCode({ navigation }) {
     })();
   }
 
-  const frameProcessor = useFrameProcessor((frame) => {
-    'worklet';
-    const code = scanBarcodes(
-      frame,
-      [BarcodeFormat.QR_CODE],
-      { checkInverted: true },
-    );
-    const data = code[0]?.content?.data;
-    if (data) {
-      runOnJS(onBarCode)(data);
-    }
-  }, []);
+  const codeScanner = useCodeScanner({
+    codeTypes: ['qr'],
+    onCodeScanned: ([code]) => onBarCode(code.value),
+  });
 
   return ( camera != null && hasPermission && (
     <SafeAreaView>
@@ -119,8 +109,7 @@ function QRCode({ navigation }) {
           style={styles.camera}
           device={camera}
           isActive={!processing}
-          frameProcessor={frameProcessor}
-          frameProcessorFps={5}
+          codeScanner={codeScanner}
         />
         <View style={styles.frame} />
         <View style={styles.msgContainer}>

@@ -1,5 +1,5 @@
 #!/bin/sh
-BRAND=${BRAND:-wallburners}
+export BRAND=${BRAND:-wallburners}
 if [ $# -ne 1 ]; then
   echo "Need platform argument (ios or android)"
   exit 1
@@ -13,10 +13,7 @@ if [ -z brand2appIdMap ]; then
 fi
 appId=`echo "$brand2appIdMap" | sed "s/^.*: *'//;s/'.*$//"`
 if [ "$platform" = "android" ]; then
-  options="--appId $appId --mode release"
-fi
-if [ "$platform" = "ios" ]; then
-  options="--mode Release"
+  options="--appId $appId"
 fi
 
 npx react-native run-$platform $options

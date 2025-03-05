@@ -28,13 +28,12 @@ async function getServerChallenge() {
 async function getToken(srvCh, pubKeyHex, regen = false) {
   return new Promise((resolve, reject) => {
     NativeModules.KeyVault.getToken(srvCh, pubKeyHex, regen, (errMsg, val) => {
-      if (val) {
+      if (Config.tokenIfNotGenerated) {
+        resolve(Config.tokenIfNotGenerated);
+      } else if (val) {
         console.log(`Token: ${val}`);
         resolve(val);
       } else {
-        if (Config.tokenIfNotGenerated) {
-          resolve(Config.tokenIfNotGenerated);
-        }
         reject(new Error(errMsg));
       }
     });

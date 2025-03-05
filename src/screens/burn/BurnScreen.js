@@ -153,14 +153,18 @@ export default function BurnScreen() {
     if (pageState === STATES.LOADING) {
       return (
         <View style={style.loadingContainer}>
-          <LottieView source={locked} autoPlay={true} loop={true}
-                      resizeMode="cover" />
-          <View style={{
-            width: '100%',
-            height: '100%',
-            flexDirection: 'column-reverse',
-            alignItems: 'center',
-          }}>
+          <LottieView source={locked} autoPlay loop
+                      resizeMode="cover"
+                      style={{width: "100%", height: "100%"}} />
+          <View
+            style={{
+              position: 'absolute',
+              bottom: 0,
+              width: '100%',
+              alignItems: 'center',
+              paddingBottom: 20,
+            }}
+          >
             <Text style={style.loader}>{loaderText}</Text>
           </View>
         </View>
@@ -174,7 +178,8 @@ export default function BurnScreen() {
         <SafeAreaView style={{ backgroundColor: theme.backgroundColor, flex: 1 }}>
           { pageState === STATES.UNLOCKING && (
             <View style={style.loadingContainer}>
-              <LottieView source={unlocking} autoPlay={true} loop={false}
+              <LottieView source={unlocking} autoPlay loop={false}
+                          style={{width: "100%", height: "100%"}}
                           resizeMode="cover"
                           onAnimationFinish={ () => {
                             setPageState(STATES.FINISHED);
