@@ -1863,53 +1863,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babylonjs/core@npm:7.51.0":
-  version: 7.51.0
-  resolution: "@babylonjs/core@npm:7.51.0"
-  checksum: 98bf2b9612caf183784a1329f3091ecdb164c25ea9ce3b66f6008f079b2330fd28040987334998bd686ced04aa6af65d9823d2a5de692417effc22431e42c464
-  languageName: node
-  linkType: hard
-
-"@babylonjs/loaders@npm:7.51.0":
-  version: 7.51.0
-  resolution: "@babylonjs/loaders@npm:7.51.0"
-  peerDependencies:
-    "@babylonjs/core": ^7.0.0
-    babylonjs-gltf2interface: ^7.0.0
-  checksum: 27981f98efba93ea94585fc987f59b90e54b7dbcca0a90dda930fa773cca40dc1e9229d59823e9f048cdf29be07c4c99aaa0330363fff6fa5dedb755d74b36f0
-  languageName: node
-  linkType: hard
-
-"@babylonjs/react-native-iosandroid-0-71@npm:^1.6.3":
-  version: 1.8.6
-  resolution: "@babylonjs/react-native-iosandroid-0-71@npm:1.8.6"
-  dependencies:
-    base-64: ^0.1.0
-    semver: ^7.3.2
-  peerDependencies:
-    "@babylonjs/react-native": 1.8.6
-    react: ">=16.13.1"
-    react-native: ">=0.71.0"
-    react-native-permissions: ^3.0.0
-  checksum: 8a496286f3645fcdf26d324bcd5f6404740ee86bfd0471674e02e37d3196815dde6c61b59f6cbcfba34e5632b3f916758c8506146af925b3ad5eebecf3702380
-  languageName: node
-  linkType: hard
-
-"@babylonjs/react-native@npm:^1.6.3":
-  version: 1.8.6
-  resolution: "@babylonjs/react-native@npm:1.8.6"
-  dependencies:
-    base-64: ^0.1.0
-    semver: ^7.3.2
-  peerDependencies:
-    "@babylonjs/core": ">=5.53.1"
-    react: ">=16.13.1"
-    react-native: ">=0.63.1"
-    react-native-permissions: ^3.0.0
-  checksum: 162752f6a50c0549a5839c2b6e0ddc744d2e69469da3c19c1f0e0afa307dc0d0b1d8fdb145d608d22d6040b68b80abc031eae434153a6e6102b56c756cc1b027
-  languageName: node
-  linkType: hard
-
 "@bcoe/v8-coverage@npm:^0.2.3":
   version: 0.2.3
   resolution: "@bcoe/v8-coverage@npm:0.2.3"
@@ -3525,10 +3478,6 @@ __metadata:
     "@babel/core": ^7.25.2
     "@babel/preset-env": ^7.25.3
     "@babel/runtime": ^7.25.0
-    "@babylonjs/core": 7.51.0
-    "@babylonjs/loaders": 7.51.0
-    "@babylonjs/react-native": ^1.6.3
-    "@babylonjs/react-native-iosandroid-0-71": ^1.6.3
     "@react-native-async-storage/async-storage": ^2.1.1
     "@react-native-community/cli": 15.0.1
     "@react-native-community/cli-platform-android": 15.0.1
@@ -9546,7 +9495,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"semver@npm:^7.3.2, semver@npm:^7.3.5":
+"semver@npm:^7.3.5":
   version: 7.7.1
   resolution: "semver@npm:7.7.1"
   bin:
