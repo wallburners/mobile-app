@@ -5,6 +5,7 @@ export default {
   exclusiveContent: "EXCLUSIVE CONTENT",
   artworkLocation: "LOCATION",
   augmentedReality: "AR",
+  epub: "BOOK",
   downloadCertificate: "View certificate",
   scanQRCode: "Scan a QR code to add a package",
   myBurns: "My packages",

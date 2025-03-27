@@ -5,15 +5,13 @@ const style = StyleSheet.create({
   container: {
     display: "flex",
     flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-around",
-    padding: 10,
     backgroundColor: theme.backgroundColor,
   },
   text: {
     fontFamily: "Bebas neue",
     color: theme.fontColor,
     fontSize: 18,
+    padding: 10,
   },
   selected: {
     color: theme.selectedTabColor,
