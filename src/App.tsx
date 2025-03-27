@@ -14,6 +14,7 @@ import useAppState from "./hooks/useAppState";
 import burnService from "./services/BurnService";
 import linking from "./components/Linking/linking";
 import { theme } from "./utils/theme";
+import { LanguageContextProvider } from "./context/LanguageContext";
 import BackgroundTimer from 'react-native-background-timer';
 
 const Stack = createNativeStackNavigator();
@@ -69,6 +70,7 @@ function App(): React.JSX.Element {
   };
 
   return (
+    <LanguageContextProvider>
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.backgroundColor }}>
       <StatusBar
         backgroundColor={theme.backgroundColor}
@@ -110,6 +112,7 @@ function App(): React.JSX.Element {
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaView>
+    </LanguageContextProvider>
   );
 }
 

@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect, useContext, ReactNode } from "react";
 import * as RNLocalize from 'react-native-localize';
 import en from "../lang/en.js"
 import fr from "../lang/fr.js"
-import App from '../App'
 import Config from '../utils/Config'
 
 type LanguageContextType = {
@@ -18,7 +17,11 @@ const languageObj = {
     'fr' : fr,
 }
 
-export const LanguageContextProvider: React.FC = ({children}) => {
+interface LanguageContextProviderProps {
+    children: ReactNode;
+}
+
+export const LanguageContextProvider: React.FC<LanguageContextProviderProps> = ({ children }) => {
     const [selectedLanguage, setSelectedLanguage] = useState('en')
 
     useEffect(() => {
@@ -33,7 +36,7 @@ export const LanguageContextProvider: React.FC = ({children}) => {
     };
     return(
         <LanguageContext.Provider value={value}>
-            <App/>
+            {children}
         </LanguageContext.Provider>
     );
 };
