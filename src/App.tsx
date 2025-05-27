@@ -14,7 +14,9 @@ import useAppState from "./hooks/useAppState";
 import burnService from "./services/BurnService";
 import linking from "./components/Linking/linking";
 import { theme } from "./utils/theme";
+import { LanguageContextProvider } from "./context/LanguageContext";
 import BackgroundTimer from 'react-native-background-timer';
+import { ReaderProvider } from '@epubjs-react-native/core';
 
 const Stack = createNativeStackNavigator();
 
@@ -69,47 +71,51 @@ function App(): React.JSX.Element {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.backgroundColor }}>
-      <StatusBar
-        backgroundColor={theme.backgroundColor}
-        barStyle='light-content'
-      />
-      <NavigationContainer linking={linking}>
-        <Stack.Navigator
-          initialRouteName="Home"
-          screenOptions={{ headerShown: true }}
-        >
-          <Stack.Screen
-            name="Home"
-            component={homeScreen}
-            options={commonOptions}
+    <LanguageContextProvider>
+      <ReaderProvider>
+        <SafeAreaView style={{ flex: 1, backgroundColor: theme.backgroundColor }}>
+          <StatusBar
+            backgroundColor={theme.backgroundColor}
+            barStyle='light-content'
           />
-          <Stack.Screen
-            name="Deeplink"
-            component={deeplinkScreen}
-            options={commonOptions}
-          />
-          <Stack.Screen
-            name="Burn"
-            component={burnScreen}
-            options={({ route }) => ({
-              ...commonOptions,
-              headerTitleAlign: "center",
-            })}
-          />
-          <Stack.Screen
-            name="QR"
-            component={qrScreen}
-            options={commonOptions}
-          />
-          <Stack.Screen
-            name="Modal"
-            component={modalScreen}
-            options={{ headerShown: false }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </SafeAreaView>
+          <NavigationContainer linking={linking}>
+            <Stack.Navigator
+              initialRouteName="Home"
+              screenOptions={{ headerShown: true }}
+            >
+              <Stack.Screen
+                name="Home"
+                component={homeScreen}
+                options={commonOptions}
+              />
+              <Stack.Screen
+                name="Deeplink"
+                component={deeplinkScreen}
+                options={commonOptions}
+              />
+              <Stack.Screen
+                name="Burn"
+                component={burnScreen}
+                options={({ route }) => ({
+                  ...commonOptions,
+                  headerTitleAlign: "center",
+                })}
+              />
+              <Stack.Screen
+                name="QR"
+                component={qrScreen}
+                options={commonOptions}
+              />
+              <Stack.Screen
+                name="Modal"
+                component={modalScreen}
+                options={{ headerShown: false }}
+              />
+            </Stack.Navigator>
+          </NavigationContainer>
+        </SafeAreaView>
+      </ReaderProvider>
+    </LanguageContextProvider>
   );
 }
 

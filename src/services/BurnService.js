@@ -1,6 +1,6 @@
 import { AppState, NativeModules, useState } from "react-native";
 
-import RNFS from "react-native-fs";
+import RNFS from "@dr.pogodin/react-native-fs";
 
 import storageService from "./StorageService";
 import API from "../utils/API";

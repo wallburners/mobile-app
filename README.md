@@ -25,14 +25,13 @@ CAREFUL with accents in French, they will give you some Invalid URL.
 To see JS+KeyVault logs on android:
 `adb logcat *:S ReactNative:V ReactNativeJS:V KeyVault:V`
 
-Version information must be changed in ios/RnDiffApp.xcodeproj/project.pbxproj
+Version information must be changed in ios/Wallburners.xcodeproj/project.pbxproj
 and android/app/build.gradle
 
 Installing a Scaleway Mac for build/dev:
-As long as Scaleway does not have Ventura images:
 * Connect with VNC
-* Install Nomachine on mac (this includes authorizations in System preferences such as Accessibility and screen recording)
-* Install XCode. Run it at least once to agree to licence and install SDKs
+* Optional: install Nomachine on mac (this includes authorizations in System preferences such as Accessibility and screen recording)
+* Run Xcode at least once to agree to licence and install SDKs. If not prompted, you can add platforms in Settings>Components
 * cd deployment/dev; source prep-mac XX.XX.XX.XX
 * On the Mac:
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -40,7 +39,7 @@ As long as Scaleway does not have Ventura images:
   echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
   eval "$(/opt/homebrew/bin/brew shellenv)"
   
-  curl -o node.pkg 'https://nodejs.org/dist/v18.8.0/node-v18.8.0.pkg'
+  curl -o node.pkg 'https://nodejs.org/dist/v22.14.0/node-v22.14.0.pkg'
   sudo installer -pkg node.pkg -target /
   
   brew install cocoapods
@@ -53,7 +52,7 @@ As long as Scaleway does not have Ventura images:
   security list-keychains -s codesign.keychain /Library/Keychains/System.keychain
   security unlock-keychain -p "${KEYCHAIN_PASSWORD}" codesign.keychain
   security set-keychain-settings codesign.keychain
-  read CERT_PASSWORD
+  read -p CERT_PASSWORD
   security import ~/wb-signer.p12 -A -t cert -f pkcs12 -T /usr/bin/codesign -T /usr/bin/security -P $CERT_PASSWORD -k codesign.keychain
   security set-key-partition-list -S apple-tool:,apple: -s -k $KEYCHAIN_PASSWORD codesign.keychain
   
@@ -63,6 +62,7 @@ As long as Scaleway does not have Ventura images:
   
   git clone git@github.com:wallburners/mobile-app.git
   cd mobile-app
+  sudo corepack enable
   npx yarn install
   ./prep-brand ios
   cd ios
@@ -73,16 +73,24 @@ As long as Scaleway does not have Ventura images:
 After installing XCode, it might help to do this if you get a "SDK iphoneos cannot be located" during pod install:
 sudo xcode-select --switch /Applications/Xcode.app
 
+You might run into issues running the app on the simulator because
+of Babylon React Native (it will complain about "Building for iOS-simulator but linking...for iOS"). This is because you are on an
+ARM arch and the project does not provide ARM binaries for the
+simulator. The workaround is to use one of the Rosetta simulators
+(e.g. Product>Destination>iPhone 16 (Rossetta)).
+Also check what architectures are enabled in the Build configuration.
+
 Generate new provisioning profiles on iOS (e.g. because the distribution
 certificate expired)
-* On a Mac, go to Keychain Access (in Applications/Utils through Finder)
+* On a Mac, go to Keychain Access (in /System/Library/CoreServices/Applications through Finder>Go To Folder)
+  * Create a login keychain if it does not exist
   * Make sure you don't have a private key selected (especially one already
   used for distribution).
   * Menu Keychain Access>Certificate Assistant>Request a Certificate From a
   Certificate Authority
   * Fill the form and generate the certSigningRequest file. This also created
   a private/public key pair in the "login" Keychain with the name specified
-  in the form.
+  in the form. If it did not, it will when importing the certificate.
 * Go to developper.apple.com/account:
   * Create a new certificate for Apple Distribution.
   * Provide certSigningRequest

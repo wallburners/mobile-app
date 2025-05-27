@@ -3,6 +3,11 @@ import CryptoKit
 import CommonCrypto
 import DeviceCheck
 
+#if targetEnvironment(simulator)
+let TARGET_OS_SIMULATOR=1
+#else
+let TARGET_OS_SIMULATOR=0
+#endif
 extension Data {
   var hexString: String {
     return map { String(format: "%02hhx", $0) }.joined()
@@ -199,7 +204,7 @@ class KeyVault: NSObject {
     let privKeyData = Data(hex: privRep)!
     let pubKey = try! P256.KeyAgreement.PublicKey(rawRepresentation: pubKeyData)
     if (SecureEnclave.isAvailable && TARGET_OS_SIMULATOR != 1) {
-    let privKey = try! SecureEnclave.P256.KeyAgreement.PrivateKey(dataRepresentation: privKeyData)
+      let privKey = try! SecureEnclave.P256.KeyAgreement.PrivateKey(dataRepresentation: privKeyData)
       let sharedSecret = try! privKey.sharedSecretFromKeyAgreement(with: pubKey)
       return sharedSecret
     } else {
