@@ -31,7 +31,6 @@
     "react-native-blob-util": "^0.21.2",
     "react-native-compass-heading": "^2.0.1",
     "react-native-device-info": "^14.0.4",
-    "react-native-fs": "^2.20.0",
     "react-native-gesture-handler": "^2.24.0",
     "react-native-get-location": "^5.0.0",
     "react-native-image-pan-zoom": "^2.1.12",
