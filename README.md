@@ -51,7 +51,7 @@ Installing a Scaleway Mac for build/dev:
   security create-keychain -p "${KEYCHAIN_PASSWORD}" codesign.keychain
   security list-keychains -s codesign.keychain /Library/Keychains/System.keychain
   security unlock-keychain -p "${KEYCHAIN_PASSWORD}" codesign.keychain
-  security set-keychain-settings codesign.keychain
+  security set-keychain-settings -t 3600 -l codesign.keychain
   read -s CERT_PASSWORD
   security import ~/wb-signer.p12 -A -t cert -f pkcs12 -T /usr/bin/codesign -T /usr/bin/security -P $CERT_PASSWORD -k codesign.keychain
   security set-key-partition-list -S apple-tool:,apple: -s -k $KEYCHAIN_PASSWORD codesign.keychain
