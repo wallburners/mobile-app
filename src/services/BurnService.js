@@ -184,8 +184,8 @@ class BurnService {
     try {
       const dirName = this.getDirName(burn).crypted;
       const [fileName] = exclusiveContent.url.split("/").slice(-1);
-      let exists = await exists(`${dirName}/${fileName}`);
-      if (!exists) {
+      let fileExists = await exists(`${dirName}/${fileName}`);
+      if (!fileExists) {
         await mkdir(dirName);
         await downloadFile({
           fromUrl: exclusiveContent.url,
