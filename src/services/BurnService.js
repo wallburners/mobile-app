@@ -247,8 +247,8 @@ class BurnService {
   }
 
   async remove(dirName) {
-    let exists = await exists(dirName);
-    if (exists) {
+    let dirExists = await exists(dirName);
+    if (dirExists) {
       console.log(`Removing ${dirName}`);
       await unlink(dirName);
     }
