@@ -1,6 +1,15 @@
 import { AppState, NativeModules, useState } from "react-native";
 
-import RNFS from "@dr.pogodin/react-native-fs";
+import {
+  CachesDirectoryPath,
+  exists,
+  stat,
+  unlink,
+  mkdir,
+  readDir,
+  moveFile,
+  downloadFile,
+} from "@dr.pogodin/react-native-fs";
 
 import storageService from "./StorageService";
 import API from "../utils/API";
@@ -50,7 +59,7 @@ async function generatePrivateKey() {
 
 class BurnService {
   getDirName({ editionId, rank }) {
-    const dirName = `${RNFS.CachesDirectoryPath}/${editionId}/${rank}`;
+    const dirName = `${CachesDirectoryPath}/${editionId}/${rank}`;
     return {
       crypted: dirName,
       decrypted: dirName + "/decrypted",
@@ -59,32 +68,32 @@ class BurnService {
 
   async moveAll(srcFile, dstFile) {
     console.debug(`Move ${srcFile} -> ${dstFile}`);
-    const dstExists = await RNFS.exists(dstFile);
-    const srcDir = (await RNFS.stat(srcFile)).isDirectory();
+    const dstExists = await exists(dstFile);
+    const srcDir = (await stat(srcFile)).isDirectory();
     if (srcDir) {
       if (dstExists) {
-        await RNFS.unlink(dstFile);
+        await unlink(dstFile);
       }
-      await RNFS.mkdir(dstFile);
-      let fileList = await RNFS.readDir(srcFile);
+      await mkdir(dstFile);
+      let fileList = await readDir(srcFile);
       for (let i = 0; i < fileList.length; i++) {
         const file = fileList[i];
         await this.moveAll(file.path, dstFile + "/" + file.name);
       }
-      await RNFS.unlink(srcFile);
+      await unlink(srcFile);
     } else {
-      await RNFS.moveFile(srcFile, dstFile);
+      await moveFile(srcFile, dstFile);
     }
   }
 
   async migrateIfNeeded({ editionId, rank, burnId }) {
-    let oldDirName = `${RNFS.CachesDirectoryPath}R/${burnId}`;
-    let old = await RNFS.exists(oldDirName);
+    let oldDirName = `${CachesDirectoryPath}R/${burnId}`;
+    let old = await exists(oldDirName);
     if (!old) {
-      oldDirName = `${RNFS.CachesDirectoryPath}/${burnId}`;
-      old = await RNFS.exists(oldDirName);
+      oldDirName = `${CachesDirectoryPath}/${burnId}`;
+      old = await exists(oldDirName);
     }
-    const dirName = `${RNFS.CachesDirectoryPath}/${editionId}/${rank}`;
+    const dirName = `${CachesDirectoryPath}/${editionId}/${rank}`;
     if (old) {
       console.log(`File migration: ${oldDirName} -> ${dirName}`);
       try {
@@ -163,7 +172,7 @@ class BurnService {
     const res = [];
     for (let i = 0; i < exclusiveContents.length; i++) {
       const [fileName] = exclusiveContents[i].url.split("/").slice(-1);
-      const fileExists = await RNFS.exists(`${dirName}/${fileName}`);
+      const fileExists = await exists(`${dirName}/${fileName}`);
       if (!fileExists) {
         res.push(exclusiveContents[i]);
       }
@@ -175,10 +184,10 @@ class BurnService {
     try {
       const dirName = this.getDirName(burn).crypted;
       const [fileName] = exclusiveContent.url.split("/").slice(-1);
-      let exists = await RNFS.exists(`${dirName}/${fileName}`);
-      if (!exists) {
-        await RNFS.mkdir(dirName);
-        await RNFS.downloadFile({
+      let fileExists = await exists(`${dirName}/${fileName}`);
+      if (!fileExists) {
+        await mkdir(dirName);
+        await downloadFile({
           fromUrl: exclusiveContent.url,
           toFile: `${dirName}/${fileName}`,
         }).promise;
@@ -199,7 +208,7 @@ class BurnService {
       path: decryptedFilePath,
     };
 
-    let decryptedFileExists = await RNFS.exists(decryptedFilePath);
+    let decryptedFileExists = await exists(decryptedFilePath);
     if (decryptedFileExists) {
       return fileObject;
     }
@@ -210,7 +219,7 @@ class BurnService {
     console.log(`App in state ${AppState.currentState}`);
     console.log(`Decrypting ${dirName.crypted}/${fileName}`);
 
-    await RNFS.mkdir(dirName.decrypted);
+    await mkdir(dirName.decrypted);
     await new Promise(resolve => {
       NativeModules.KeyVault.decipherOnDisk(
         `${dirName.crypted}/${fileName}`,
@@ -238,10 +247,10 @@ class BurnService {
   }
 
   async remove(dirName) {
-    let exists = await RNFS.exists(dirName);
-    if (exists) {
+    let dirExists = await exists(dirName);
+    if (dirExists) {
       console.log(`Removing ${dirName}`);
-      await RNFS.unlink(dirName);
+      await unlink(dirName);
     }
   }
 }
