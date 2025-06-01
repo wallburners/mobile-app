@@ -17,6 +17,7 @@ import { theme } from "./utils/theme";
 import { LanguageContextProvider } from "./context/LanguageContext";
 import BackgroundTimer from 'react-native-background-timer';
 import { ReaderProvider } from '@epubjs-react-native/core';
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const Stack = createNativeStackNavigator();
 
@@ -72,6 +73,7 @@ function App(): React.JSX.Element {
 
   return (
     <LanguageContextProvider>
+    <GestureHandlerRootView>
       <ReaderProvider>
         <SafeAreaView style={{ flex: 1, backgroundColor: theme.backgroundColor }}>
           <StatusBar
@@ -114,8 +116,8 @@ function App(): React.JSX.Element {
             </Stack.Navigator>
           </NavigationContainer>
         </SafeAreaView>
-      </ReaderProvider>
-    </LanguageContextProvider>
+    </ReaderProvider>
+    </GestureHandlerRootView></LanguageContextProvider>
   );
 }
 
