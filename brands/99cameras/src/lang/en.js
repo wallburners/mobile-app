@@ -1,11 +1,13 @@
 export default {
   hello: "Hello",
   close: "Close",
-  mainTab: "HOME",
-  exclusiveContent: "EXCLUSIVE CONTENT",
-  artworkLocation: "LOCATION",
-  augmentedReality: "AR",
-  epub: "BOOK",
+  tabs: {
+    main: "ARTWORK",
+    exclusiveContent: "EXCLUSIVE CONTENT",
+    artworkLocation: "LOCATION",
+    augmentedReality: "AR",
+    epub: "BOOK",
+  },
   downloadCertificate: "Authenticity certificate",
   scanQRCode: "Scan a QR code to add a collectible",
   myBurns: "My collection",
@@ -29,4 +31,8 @@ export default {
   loadError: "Cannot load content",
   refetch: "Try again",
   backToHome: "Back",
+  epub: {
+    bookmarkThisPage: "Bookmark this page",
+    page: "Page",
+  },
 };

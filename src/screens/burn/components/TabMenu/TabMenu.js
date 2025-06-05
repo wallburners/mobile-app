@@ -13,11 +13,11 @@ export default function TabMenu({item, files}) {
     exclusiveContent,
     artworkLocation,
     augmentedReality,
-    mainTab,
+    main,
     epub,
-  } = useTranslation();
+  } = useTranslation().tabs;
   const MENU = [
-    {id: 0, label: mainTab, tab: BurnTab},
+    {id: 0, label: main, tab: BurnTab},
     {id: 1, label: exclusiveContent, tab: ExclusiveContentTab},
     {id: 2, label: artworkLocation, tab: LocationTab},
     {id: 3, label: augmentedReality, tab: ARTab},

@@ -1,11 +1,13 @@
 export default {
   hello: "Salut",
   close: "Fermer",
-  mainTab: "COVER",
-  exclusiveContent: "CONTENU EXCLUSIF",
-  artworkLocation: "EMPLACEMENT",
-  augmentedReality: "AR",
-  epub: "LIVRE",
+  tabs: {
+    main: "OEUVRE",
+    exclusiveContent: "CONTENU EXCLUSIF",
+    artworkLocation: "EMPLACEMENT",
+    augmentedReality: "AR",
+    epub: "LIVRE",
+  },
   downloadCertificate: "Voir le certificat",
   scanQRCode: "Scanner un QR code pour ajouter du contenu",
   myBurns: "Mes contenus",
@@ -28,4 +30,8 @@ export default {
   loadError: "Impossible de charger le contenu",
   refetch: "Réessayer",
   backToHome: "Retour à l'accueil",
+  epub: {
+    bookmarkThisPage: "Ajouter un signet",
+    page: "Page"
+  },
 };

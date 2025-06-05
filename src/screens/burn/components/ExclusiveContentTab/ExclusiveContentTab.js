@@ -49,6 +49,8 @@ const ExclusiveContentTab = ({ files }) => {
       console.debug(`${file.path} (model3d) not shown in exclusive tab`);
     } else if (file.type === "default-img") {
       console.debug(`${file.path} (default-img) not shown in exclusive tab`);
+    } else if (file.type === "epub") {
+      console.debug(`${file.path} (epub) not shown in exclusive tab`);
     } else {
       console.warn(`Do not know how to show: ${JSON.stringify(file)}`);
     }

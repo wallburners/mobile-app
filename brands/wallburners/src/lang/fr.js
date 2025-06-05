@@ -1,11 +1,13 @@
 export default {
   hello: "Salut",
   close: "Fermer",
-  mainTab: "BURN",
-  exclusiveContent: "CONTENU EXCLUSIF",
-  artworkLocation: "EMPLACEMENT DE L'OEUVRE",
-  augmentedReality: "AR",
-  epub: "LIVRE",
+  tabs: {
+    main: "BURN",
+    exclusiveContent: "CONTENU EXCLUSIF",
+    artworkLocation: "EMPLACEMENT",
+    augmentedReality: "AR",
+    epub: "LIVRE",
+  },
   downloadCertificate: "Voir le certificat d'authenticité",
   scanQRCode: "Scanner un QR code pour ajouter une oeuvre",
   myBurns: "Ma collection",
@@ -28,4 +30,8 @@ export default {
   loadError: "Impossible de charger le contenu",
   refetch: "Réessayer",
   backToHome: "Retour à l'accueil",
+  epub: {
+    bookmarkThisPage: "Ajouter un signet",
+    page: "Page"
+  },
 };

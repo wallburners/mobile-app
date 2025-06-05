@@ -28,4 +28,8 @@ export default {
   loadError: "Impossible de charger le contenu",
   refetch: "Réessayer",
   backToHome: "Retour à l'accueil",
+  book: {
+    bookmarkThisPage: "Ajouter un signet",
+    page: "Page",
+  },
 };
