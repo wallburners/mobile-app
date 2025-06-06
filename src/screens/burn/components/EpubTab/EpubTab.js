@@ -23,7 +23,6 @@ const EpubTab = ({ files }) => {
   const [isFullScreen, setFullScreen] = useState(false);
   const [visibleMenu, setVisibleMenu] = useState(false);
   const [showBookmarkList, setShowBookmarkList] = useState(false);
-  const [showThemeSwitcher, setShowThemeSwitcher] = useState(false);
   const [bookmarks, setBookmarks] = useState([]);
   const visibleMenuTimeout = useRef(null);
   const navigation = useNavigation();
@@ -57,7 +56,6 @@ const EpubTab = ({ files }) => {
       visibleMenuTimeout.current = setTimeout(() => { setVisibleMenu(false); }, 2000);
     } else {
       setShowBookmarkList(false);
-      setShowThemeSwitcher(false);
       if (visibleMenuTimeout.current) {
         clearMenuTimeout();
       }
@@ -120,7 +118,6 @@ const EpubTab = ({ files }) => {
   };
 
   const renderMenu = () => {
-    console.log('ABO', THEMES)
     return (
       <View style={{ position: 'absolute', top: 5, left: 5, zIndex: 1000 }}>
         <View style={{
