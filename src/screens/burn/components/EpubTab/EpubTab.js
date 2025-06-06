@@ -1,21 +1,29 @@
 import { useState, useEffect, useRef, use } from "react";
-import { Pressable, TouchableWithoutFeedback, View } from "react-native";
-import { Reader, useReader } from '@epubjs-react-native/core';
+import { View } from "react-native";
+import {
+  Gesture,
+  GestureDetector,
+  GestureHandlerRootView
+} from "react-native-gesture-handler";
+import { Reader, Themes, useReader } from '@epubjs-react-native/core';
 import { useFileSystem } from '@epubjs-react-native/file-system';
 import { useNavigation } from "@react-navigation/native";
 
 import Button from '../../../../components/Button/Button';
 import storageService from '../../../../services/StorageService';
-import { theme } from '../../../../utils/theme.js';
+import { theme as appTheme } from '../../../../utils/theme.js';
 import { useTranslation } from "../../../../context/LanguageContext";
 
 import style from './EpubStyle';
+
+const THEMES = Object.values(Themes);
 
 const EpubTab = ({ files }) => {
   const ePubFile = files.find((f) => f.type === 'epub');
   const [isFullScreen, setFullScreen] = useState(false);
   const [visibleMenu, setVisibleMenu] = useState(false);
   const [showBookmarkList, setShowBookmarkList] = useState(false);
+  const [showThemeSwitcher, setShowThemeSwitcher] = useState(false);
   const [bookmarks, setBookmarks] = useState([]);
   const visibleMenuTimeout = useRef(null);
   const navigation = useNavigation();
@@ -24,6 +32,8 @@ const EpubTab = ({ files }) => {
   const {
     getCurrentLocation,
     goToLocation,
+    theme,
+    changeTheme,
   } = useReader();
   const translation = useTranslation();
 
@@ -33,6 +43,7 @@ const EpubTab = ({ files }) => {
     });
     storageService.getCurrentPage(ePubFile.path).then((location) => {
       if (location) {
+        console.log('Last known location:', location);
         setInitialLocation(location);
         goToLocation(location.start.cfi);
       }
@@ -46,6 +57,7 @@ const EpubTab = ({ files }) => {
       visibleMenuTimeout.current = setTimeout(() => { setVisibleMenu(false); }, 2000);
     } else {
       setShowBookmarkList(false);
+      setShowThemeSwitcher(false);
       if (visibleMenuTimeout.current) {
         clearMenuTimeout();
       }
@@ -67,7 +79,7 @@ const EpubTab = ({ files }) => {
       visibleMenuTimeout.current = null;
     }
   }
-  
+
   const toggleFullscreen = () => {
     setFullScreen((old) => !old);
   };
@@ -76,8 +88,6 @@ const EpubTab = ({ files }) => {
   };
   const deleteBookmark = async () => {
     const bookmark = pageBookmark();
-    console.debug('Bookmark to remove:', bookmark);
-    console.debug('... from ', bookmarks);
     if (!bookmark) {
       console.error('Trying to remove bookmark that does not exist');
       return;
@@ -85,9 +95,7 @@ const EpubTab = ({ files }) => {
     setBookmarks(await storageService.removeBookmark(ePubFile.path, bookmark));
   }
   const newBookmark = async () => {
-    console.log('Adding new bookmark ...');
     let location = getCurrentLocation();
-    console.log('... at location:', location);
     setBookmarks(await storageService.addBookmark(ePubFile.path, location));
   }
   const handleMainTap = () => {
@@ -103,66 +111,98 @@ const EpubTab = ({ files }) => {
       }, 300);
     }
   }
+  const switchTheme = () => {
+    const index = Object.values(THEMES).indexOf(theme);
+    const nextTheme =
+      Object.values(THEMES)[(index + 1) % Object.values(THEMES).length];
+
+    changeTheme(nextTheme);
+  };
+
+  const renderMenu = () => {
+    console.log('ABO', THEMES)
+    return (
+      <View style={{ position: 'absolute', top: 5, left: 5, zIndex: 1000 }}>
+        <View style={{
+          backgroundColor: appTheme.backgroundColor,
+          borderRadius: 20,
+          alignSelf: 'flex-start',
+          flexDirection: 'row',
+        }}>
+          <Button
+            onPress={() => {
+              setShowBookmarkList(!showBookmarkList);
+              clearMenuTimeout();
+            }}
+            source={require('../../../../img/bookmark.png')}
+            imgStyle={{ width: 24, height: 24 }}
+            buttonStyle= {{ borderWidth: 0 }} />
+          <Button
+            onPress={() => {
+              switchTheme();
+              setShowBookmarkList(false);
+              clearMenuTimeout();
+            }}
+            source={require('../../../../img/switch-theme.png')}
+            imgStyle={{ width: 24, height: 24 }} 
+            buttonStyle= {{ borderWidth: 0 }} />
+        </View>
+        <View style={{ backgroundColor: appTheme.backgroundColor }}>
+          {showBookmarkList && pageBookmark() === undefined && (
+            <Button
+              onPress={() => {
+                newBookmark();
+                setVisibleMenu(false);
+              }}
+              label={translation.epub.bookmarkThisPage} />
+          )}
+          {showBookmarkList && (
+            bookmarks.map((bookmark, index) => (
+              <Button
+                onPress={() => {
+                  goToLocation(bookmark.start.cfi);
+                }}
+                key={index}
+                label={`${translation.epub.page} ${bookmark.start.location}`} />
+            ))
+          )}
+        </View>
+      </View>
+    )
+  }
 
   return (
-      <View style={[{ flex: 1 }, isFullScreen && style.fullscreen]}>
-        {pageBookmark() !== undefined && (
-          <View style={{ position: 'absolute', top: 0, right: 5, zIndex: 1000 }}>
-            <Button onPress={deleteBookmark}
-                    source={require('../../../../img/bookmark.png')}
-                    imgStyle={{width: 36, height:36}}
-                    buttonStyle={{borderWidth: 0}} />
-          </View>
-        )}
-        {visibleMenu && (
-          <View style={{ position: 'absolute', top: 5, left: 5, zIndex: 1000}}>
-            <View style={{ backgroundColor: theme.backgroundColor, borderRadius: 5, alignSelf: 'flex-start' }}>
-              <Button
-                onPress={ () => {
-                  setShowBookmarkList(true);
-                  clearMenuTimeout();
-                }}
-                source={require('../../../../img/bookmark.png')}
-                imgStyle={{ width: 24, height: 24 }} />
-            </View>
-            <View style={{ backgroundColor: theme.backgroundColor, borderRadius: 5 }}>
-              {showBookmarkList && pageBookmark() === undefined && (
-                <Button
-                  onPress={ () => {
-                    newBookmark();
-                    setVisibleMenu(false);
-                  }}
-                  label={translation.epub.bookmarkThisPage} />
-              )}
-              {showBookmarkList && (
-                bookmarks.map((bookmark, index) => (
-                  <Button
-                    onPress={() => {
-                      goToLocation(bookmark.start.cfi);
-                    }}
-                    key={index}
-                    label={`${translation.epub.page} ${bookmark.start.location}`}
-                    style={ style.bookmarkMenuItem } />
-                ))
-              )}
-            </View>
-          </View>
-        )}
-        <Reader
-          src={`file://${ePubFile.path}`}
-          fileSystem={useFileSystem}
-          onReady={() => {
-            console.log('Reader ready. Go to: ', initialLocation);
-            goToLocation(initialLocation.start.cfi);
-          }}
-          onSingleTap={toggleMenu}
-          onDoubleTap={toggleFullscreen}
-          onLocationChange={async () => {
-            setVisibleMenu(false);
-            await storageService.setCurrentPage(ePubFile.path, getCurrentLocation());
-          }}
-        />
-      </View>
+    <View style={[{ flex: 1 }, isFullScreen && style.fullscreen]}>
+      {pageBookmark() !== undefined && (
+        <View style={{ position: 'absolute', top: 0, right: 5, zIndex: 1000 }}>
+          <Button onPress={deleteBookmark}
+            source={require('../../../../img/bookmark.png')}
+            imgStyle={{ width: 36, height: 36 }}
+            buttonStyle={{ borderWidth: 0 }} />
+        </View>
+      )}
+      {visibleMenu && renderMenu()}
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <GestureDetector gesture={Gesture.Tap().onStart(handleMainTap)}>
+          <Reader
+            src={`file://${ePubFile.path}`}
+            fileSystem={useFileSystem}
+            onReady={() => {
+              console.log('Reader ready. Go to: ', initialLocation);
+              if (initialLocation) {
+                goToLocation(initialLocation.start.cfi);
+              }
+            }}
+            onSingleTap={toggleMenu}
+            onDoubleTap={toggleFullscreen}
+            onLocationChange={async () => {
+              setVisibleMenu(false);
+              await storageService.setCurrentPage(ePubFile.path, getCurrentLocation());
+            }}
+          />
+        </GestureDetector>
+      </GestureHandlerRootView>
+    </View>
   );
 };
 
