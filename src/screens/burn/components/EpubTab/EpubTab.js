@@ -110,7 +110,10 @@ const EpubTab = ({ files }) => {
     }
   }
   const switchTheme = () => {
-    const index = Object.values(THEMES).indexOf(theme);
+    const index = Object.values(THEMES).findIndex((t) =>
+      t?.body?.background === theme?.body?.background
+      && t?.p?.color === theme?.p?.color
+    );
     const nextTheme =
       Object.values(THEMES)[(index + 1) % Object.values(THEMES).length];
 
