@@ -1,13 +1,14 @@
 import { useState, useEffect, useRef, use } from "react";
 import { View } from "react-native";
-import {
-  Gesture,
-  GestureDetector,
-  GestureHandlerRootView
-} from "react-native-gesture-handler";
-import { Reader, Themes, useReader } from '@epubjs-react-native/core';
+import { Reader, Themes, useReader } from '@antoine-wbr/epubjs-react-native-core';
 import { useFileSystem } from '@epubjs-react-native/file-system';
 import { useNavigation } from "@react-navigation/native";
+import {
+  CachesDirectoryPath,
+  DocumentDirectoryPath,
+  copyFile,
+  unlink
+} from "@dr.pogodin/react-native-fs";
 
 import Button from '../../../../components/Button/Button';
 import storageService from '../../../../services/StorageService';
@@ -35,8 +36,14 @@ const EpubTab = ({ files }) => {
     changeTheme,
   } = useReader();
   const translation = useTranslation();
+  const fileName = ePubFile.path.substring(
+    ePubFile.path.lastIndexOf("/") + 1,
+  );
+  const fileToShow = `${DocumentDirectoryPath}/${fileName}`;
 
   useEffect(() => {
+    console.debug(`Copying ${ePubFile.path} to ${fileToShow}`);
+    copyFile(ePubFile.path, fileToShow);
     storageService.getBookmarks(ePubFile.path).then((loadedBookmarks) => {
       setBookmarks(loadedBookmarks);
     });
@@ -47,6 +54,10 @@ const EpubTab = ({ files }) => {
         goToLocation(location.start.cfi);
       }
     });
+    return () => {
+      console.debug(`Removing ${fileToShow}`);
+      unlink(fileToShow);
+    }
   }, []);
   useEffect(() => {
     navigation.setOptions({ headerShown: !isFullScreen });
@@ -171,6 +182,7 @@ const EpubTab = ({ files }) => {
     )
   }
 
+
   return (
     <View style={[{ flex: 1 }, isFullScreen && style.fullscreen]}>
       {pageBookmark() !== undefined && (
@@ -182,10 +194,8 @@ const EpubTab = ({ files }) => {
         </View>
       )}
       {visibleMenu && renderMenu()}
-      <GestureHandlerRootView style={{ flex: 1 }}>
-        <GestureDetector gesture={Gesture.Tap().onStart(handleMainTap)}>
           <Reader
-            src={`file://${ePubFile.path}`}
+            src={`${fileToShow}`}
             fileSystem={useFileSystem}
             onReady={() => {
               console.log('Reader ready. Go to: ', initialLocation);
@@ -193,15 +203,17 @@ const EpubTab = ({ files }) => {
                 goToLocation(initialLocation.start.cfi);
               }
             }}
-            onSingleTap={toggleMenu}
-            onDoubleTap={toggleFullscreen}
-            onLocationChange={async () => {
+            onSingleTap={handleMainTap}
+            onLocationChange={() => {
               setVisibleMenu(false);
-              await storageService.setCurrentPage(ePubFile.path, getCurrentLocation());
+              (async () => {
+                await storageService.setCurrentPage(
+                  ePubFile.path,
+                  getCurrentLocation(),
+                );
+              })();
             }}
           />
-        </GestureDetector>
-      </GestureHandlerRootView>
     </View>
   );
 };
