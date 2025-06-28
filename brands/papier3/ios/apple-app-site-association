@@ -1,0 +1,11 @@
+{
+  "applinks": {
+      "apps": [],
+      "details": [
+           {
+             "appIDs": [ "WD89548SXV.io.personalnft.view" ],
+             "paths": [ "/transfer/*" ]
+           }
+       ]
+   }
+}

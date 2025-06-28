@@ -15,6 +15,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@antoine-wbr/epubjs-react-native-core@npm:^1.4.11":
+  version: 1.4.11
+  resolution: "@antoine-wbr/epubjs-react-native-core@npm:1.4.11"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+    react-native-gesture-handler: "*"
+    react-native-webview: "*"
+  checksum: ebdb351c600df5cf600a11695aa595b58a320cc82048a228efa95d0ab2b4077304ca8f84ac75c4acca02f6b16aae19071257fe26872df53d909278d2859fab0e
+  languageName: node
+  linkType: hard
+
 "@babel/code-frame@npm:^7.0.0, @babel/code-frame@npm:^7.12.13, @babel/code-frame@npm:^7.24.7, @babel/code-frame@npm:^7.27.1":
   version: 7.27.1
   resolution: "@babel/code-frame@npm:7.27.1"
@@ -1539,18 +1551,6 @@ __metadata:
   dependencies:
     "@types/hammerjs": ^2.0.36
   checksum: 8945137cec5837edd70af3f2e0ea621543eb0aa3b667e6269ec6485350f4d120c2434b37c7c30b1cf42a65275dd61c1f24626749c616696d3956ac0c008c4766
-  languageName: node
-  linkType: hard
-
-"@epubjs-react-native/core@npm:^1.4.7":
-  version: 1.4.7
-  resolution: "@epubjs-react-native/core@npm:1.4.7"
-  peerDependencies:
-    react: "*"
-    react-native: "*"
-    react-native-gesture-handler: "*"
-    react-native-webview: "*"
-  checksum: aa58244b15ef6b69a10760b289314f29cf252fffec5d6d662e7d3524abc27443df5eaaa6feed3324fcfbc55981135f89b25f84d9bcdd8d2a34c2875cdb59545f
   languageName: node
   linkType: hard
 
@@ -3114,6 +3114,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "Wallburners@workspace:."
   dependencies:
+    "@antoine-wbr/epubjs-react-native-core": ^1.4.11
     "@babel/core": ^7.25.2
     "@babel/preset-env": ^7.25.3
     "@babel/runtime": ^7.25.0
@@ -3122,7 +3123,6 @@ __metadata:
     "@babylonjs/react-native": ^1.6.3
     "@babylonjs/react-native-iosandroid-0-71": ^1.6.3
     "@dr.pogodin/react-native-fs": ^2.32.1
-    "@epubjs-react-native/core": ^1.4.7
     "@epubjs-react-native/file-system": ^1.1.4
     "@react-native-async-storage/async-storage": ^2.1.1
     "@react-native-community/cli": 15.0.1

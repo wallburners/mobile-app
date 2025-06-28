@@ -137,6 +137,7 @@ const EpubTab = ({ files }) => {
         <View style={{
           backgroundColor: appTheme.backgroundColor,
           borderRadius: 20,
+          borderWidth: 2,
           alignSelf: 'flex-start',
           flexDirection: 'row',
         }}>
@@ -147,7 +148,7 @@ const EpubTab = ({ files }) => {
             }}
             source={require('../../../../img/bookmark.png')}
             imgStyle={{ width: 24, height: 24 }}
-            buttonStyle= {{ borderWidth: 0 }} />
+            buttonStyle= {{ borderWidth: 0, borderRightWidth: 1 }} />
           <Button
             onPress={() => {
               switchTheme();

@@ -27,6 +27,10 @@ if [ "$platform" = "ios" ]; then
     provprefix=moonspace
     urlscheme=moonspace
     ;;
+  papier3)
+    provprefix=papier3
+    urlscheme=papiertrois
+    ;;
   *)
     provprefix=$BRAND
     urlscheme=$BRAND

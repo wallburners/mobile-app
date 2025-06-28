@@ -5,6 +5,7 @@ echo "$WB_PROVISION_PROFILE_BASE64" | base64 --decode --output ~/Library/MobileD
 echo "$PNFT_PROVISION_PROFILE_BASE64" | base64 --decode --output ~/Library/MobileDevice/Provisioning\ Profiles/pnftprovisionprofile.mobileprovision
 echo "$CAMS_PROVISION_PROFILE_BASE64" | base64 --decode --output ~/Library/MobileDevice/Provisioning\ Profiles/99camsprovisionprofile.mobileprovision
 echo "$MOONSPACE_PROVISION_PROFILE_BASE64" | base64 --decode --output ~/Library/MobileDevice/Provisioning\ Profiles/moonspaceprovisionprofile.mobileprovision
+echo "$PAPIIER3_PROVISION_PROFILE_BASE64" | base64 --decode --output ~/Library/MobileDevice/Provisioning\ Profiles/papier3paceprovisionprofile.mobileprovision
 
 # Set private key to upload artifacts
 mkdir ~/.private_keys
