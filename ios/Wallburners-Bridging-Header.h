@@ -1,1 +1,1 @@
-#import <React/RCTBridgeModule.h>
+#import <React-RCTAppDelegate/RCTDefaultReactNativeFactoryDelegate.h>

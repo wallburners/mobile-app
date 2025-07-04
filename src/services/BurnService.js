@@ -15,6 +15,7 @@ import storageService from "./StorageService";
 import API from "../utils/API";
 import Routes from "../utils/Routes";
 import Config from "../utils/Config";
+import NativeKeyVault from '../specs/NativeKeyVault';
 
 const CERT_FILE_NAME = "1-01_authent.pdf";
 
@@ -35,26 +36,23 @@ async function getServerChallenge() {
 }
 
 async function getToken(srvCh, pubKeyHex, regen = false) {
-  return new Promise((resolve, reject) => {
-    NativeModules.KeyVault.getToken(srvCh, pubKeyHex, regen, (errMsg, val) => {
-      if (Config.tokenIfNotGenerated) {
-        resolve(Config.tokenIfNotGenerated);
-      } else if (val) {
-        console.log(`Token: ${val}`);
-        resolve(val);
-      } else {
-        reject(new Error(errMsg));
-      }
-    });
-  });
+  const val = await NativeKeyVault.getToken(srvCh, pubKeyHex, regen);
+  console.log(`Token from native: ${val}`);
+  if (Config.tokenIfNotGenerated) {
+    console.log(`Returning configured token`);
+    return Config.tokenIfNotGenerated;
+  }
+  if (val) {
+    return val;
+  }
+  throw new Error('Native code generated null token');
 }
 
 async function generatePrivateKey() {
-  return new Promise((resolve, reject) => {
-    NativeModules.KeyVault.generatePrivateKey((privRep, pubKey) => {
-      resolve({ privRep, pubKey })
-    });
-  });
+  console.debug('Calling native generatePrivateKey');
+  const res = await NativeKeyVault.generatePrivateKey();
+  console.debug('generatePrivateKey result:', res);
+  return res;
 }
 
 class BurnService {
@@ -220,16 +218,13 @@ class BurnService {
     console.log(`Decrypting ${dirName.crypted}/${fileName}`);
 
     await mkdir(dirName.decrypted);
-    await new Promise(resolve => {
-      NativeModules.KeyVault.decipherOnDisk(
-        `${dirName.crypted}/${fileName}`,
-        wbPubKey,
-        privRep,
-        iv,
-        decryptedFilePath,
-        () => resolve(),
-      );
-    });
+    await NativeKeyVault.decipherOnDisk(
+      `${dirName.crypted}/${fileName}`,
+      wbPubKey,
+      privRep,
+      iv,
+      decryptedFilePath,
+    );
     let time = Date.now() - start;
     console.log(`${fileName} decrypted in ${time}ms`);
     return fileObject;

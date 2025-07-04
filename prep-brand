@@ -1,6 +1,6 @@
 #!/bin/sh
 BRAND=${BRAND:-wallburners}
-platform=$1
+platform=${1:-android}
 cp -R brands/${BRAND}/* .
 brand2appIdMap=`grep \'$BRAND\': android/app/build.gradle`
 if [ -z brand2appIdMap ]; then
@@ -36,8 +36,10 @@ if [ "$platform" = "ios" ]; then
     urlscheme=$BRAND
     ;;
   esac
+  sed -e 's/import ".*-Swift.h"/import "'$BRAND'-Swift.h"/' -i '' ios/NativeKeyVault/RCTNativeKeyVault.mm
   sed -e 's/PRODUCT_BUNDLE_IDENTIFIER =.*$/PRODUCT_BUNDLE_IDENTIFIER = '$appId';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
   sed -e 's/PROVISIONING_PROFILE_SPECIFIER =.*$/PROVISIONING_PROFILE_SPECIFIER = '$provprefix'provisionprofile;/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
   sed -e 's/PRODUCT_NAME = [^"].*$/PRODUCT_NAME = '$BRAND';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
   /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 '"$urlscheme" ios/Wallburners/Info.plist
 fi
+echo Done preparing $platform for $BRAND

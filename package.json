@@ -9,6 +9,19 @@
     "test": "jest",
     "lint": "eslint ."
   },
+  "codegenConfig": {
+    "name": "NativeKeyVaultSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/specs",
+    "android": {
+      "javaPackageName": "com.wallburners"
+    },
+    "ios": {
+      "modulesProvider": {
+        "NativeKeyVault": "RCTNativeKeyVault"
+      }
+    }
+  },
   "dependencies": {
     "@antoine-wbr/epubjs-react-native-core": "^1.4.11",
     "@babylonjs/core": "7.51.0",
@@ -24,9 +37,9 @@
     "@turf/rhumb-bearing": "^7.2.0",
     "@types/react-native-background-timer": "^2.0.2",
     "axios": "^1.8.1",
-    "lottie-react-native": "^7.2.2",
-    "react": "19.0.0",
-    "react-native": "0.78.0",
+    "lottie-react-native": "^7.2.3",
+    "react": "19.1.0",
+    "react-native": "0.80.1",
     "react-native-background-timer": "^2.4.1",
     "react-native-blob-util": "^0.21.2",
     "react-native-compass-heading": "^2.0.1",
@@ -51,16 +64,16 @@
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.3",
     "@babel/runtime": "^7.25.0",
-    "@react-native-community/cli": "15.0.1",
-    "@react-native-community/cli-platform-android": "15.0.1",
-    "@react-native-community/cli-platform-ios": "15.0.1",
-    "@react-native/babel-preset": "0.78.0",
-    "@react-native/eslint-config": "0.78.0",
-    "@react-native/metro-config": "0.78.0",
-    "@react-native/typescript-config": "0.78.0",
+    "@react-native-community/cli": "19.0.0",
+    "@react-native-community/cli-platform-android": "19.0.0",
+    "@react-native-community/cli-platform-ios": "19.0.0",
+    "@react-native/babel-preset": "0.80.1",
+    "@react-native/eslint-config": "0.80.1",
+    "@react-native/metro-config": "0.80.1",
+    "@react-native/typescript-config": "0.80.1",
     "@types/jest": "^29.5.13",
-    "@types/react": "^19.0.0",
-    "@types/react-test-renderer": "^19.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-test-renderer": "^19.1.0",
     "babel-jest": "^29.6.3",
     "babel-plugin-transform-inline-environment-variables": "^0.4.4",
     "eslint": "^8.19.0",

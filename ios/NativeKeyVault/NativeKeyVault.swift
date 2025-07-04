@@ -2,6 +2,7 @@ import Foundation
 import CryptoKit
 import CommonCrypto
 import DeviceCheck
+import React
 
 #if targetEnvironment(simulator)
 let TARGET_OS_SIMULATOR=1
@@ -33,15 +34,15 @@ extension Digest {
   var data: Data { Data(bytes) }
 }
 
-@objc(KeyVault)
-class KeyVault: NSObject {
+@objc public class NativeKeyVault: NSObject {
   @objc static func requiresMainQueueSetup() -> Bool {
     return false
   }
  
-  @objc func getToken(
+  @objc public func getToken(
     _ challenge: String, hostPubKeyHex: String, regen: Bool,
-    callback:@escaping RCTResponseSenderBlock
+    resolve: @escaping RCTPromiseResolveBlock,
+    reject: @escaping RCTPromiseRejectBlock
   ) -> Void {
     if #available(iOS 14.0, *) {
       let service = DCAppAttestService.shared
@@ -59,7 +60,9 @@ class KeyVault: NSObject {
               keyId = try await service.generateKey()
               try keyId.write(to: keyFile, atomically: true, encoding: .utf8)
             } catch {
-              callback(["Unable to regen AppAttest key: \(error)", nil]);
+              reject(
+                "regen_attest", "Unable to regen AppAttest key: \(error)", error
+              );
               return
             }
           } else {
@@ -71,7 +74,11 @@ class KeyVault: NSObject {
                 keyId = try await service.generateKey()
                 try keyId.write(to: keyFile, atomically: true, encoding: .utf8)
               } catch {
-                callback(["Unable to gen AppAttest key: \(error)", nil]);
+                reject(
+                  "gen_attest_key",
+                  "Unable to gen AppAttest key: \(error)",
+                  error
+                );
                 return
               }
             }
@@ -92,7 +99,11 @@ class KeyVault: NSObject {
               )
             }
           } catch {
-            callback(["Unable to gen attestation k=\(keyId) e=\(existingKey) h=\(hash): \(error)", nil])
+            reject(
+              "gen_attest",
+              "Unable to gen attestation k=\(keyId) e=\(existingKey) h=\(hash): \(error)",
+              error
+            )
             return
           }
           let attest = attestation?.base64EncodedString() ?? "NO_ATTEST"
@@ -100,19 +111,21 @@ class KeyVault: NSObject {
           let bundleId = Bundle.main.bundleIdentifier ?? "NO_BUNDLE"
           let res = "ios." + bundleId + "=" + challenge
                     + (existingKey ? "." + keyId + "." : ".n.") + attest
-          callback([nil, res])
+          resolve(res)
         }
       } else {
-        callback(["App Attest not supported", nil]);
+        reject("no_attest", "App Attest not supported", nil);
       }
     } else {
-      callback(["iOS 14 or more needed", nil]);
+      reject("bad_version", "iOS 14 or more needed", nil);
     }
   }
 
-  @objc func decipherOnDisk(
+  @objc public func decipherOnDisk(
     _ encryptedFileName: String, pubRep: String, privRep: String, ivHex: String,
-    decryptedFileName: String, cb: RCTResponseSenderBlock
+    decryptedFileName: String,
+    resolve: @escaping RCTPromiseResolveBlock,
+    reject: @escaping RCTPromiseRejectBlock
   ) -> Void {
     let iv = Data(hex: ivHex)!
     var resultCount = 0
@@ -148,7 +161,7 @@ class KeyVault: NSObject {
       }
       if res != kCCSuccess {
         print("Unable to create Cryptor: ", res)
-        cb(["Unable to create Cryptor"])
+        reject("new_cryptor", "Unable to create Cryptor", nil)
         return
       }
       let outBufSize = max(CCCryptorGetOutputLength(cryptor.pointee, bufSize,
@@ -166,7 +179,7 @@ class KeyVault: NSObject {
         if read < 0 {
           //Stream error occured
           print("Problem reading file %d", read)
-          cb(["Problem reading file"])
+          reject("read_file", "Problem reading file", nil)
           return
         } else if read == 0 {
           //EOF
@@ -175,7 +188,7 @@ class KeyVault: NSObject {
           }
           if res != kCCSuccess {
             print("Problem on final decipher :", res)
-            cb(["Problem on final decrypt"])
+            reject("decrypt", "Problem on final decrypt", nil)
             return
           }
           outstream.write(outbuffer, maxLength: crypted)
@@ -187,14 +200,14 @@ class KeyVault: NSObject {
         }
         if res != kCCSuccess {
           print("Problem on cryptor update :", res)
-          cb(["Problem on decrypt"])
+          reject("cryptor_update", "Problem on decrypt", nil)
           return
         }
         outstream.write(outbuffer, maxLength: crypted)
       }
-      cb([])
+      resolve(NSNull())
     } else {
-      cb(["Invalid iOS version 13.0 minimum"])
+      reject("ios_version", "Invalid iOS version 13.0 minimum", nil)
     }
   }
 
@@ -214,23 +227,25 @@ class KeyVault: NSObject {
     }
   }
 
-  @objc func generatePrivateKey(
-    _ callback: RCTResponseSenderBlock
+  @objc public func generatePrivateKey(
+    _ resolve: @escaping RCTPromiseResolveBlock,
+    reject: @escaping RCTPromiseRejectBlock
   ) -> Void {
+    print("Reached swift generatePrivateKey")
     if #available(iOS 13.0, *) {
       if (SecureEnclave.isAvailable && TARGET_OS_SIMULATOR != 1) {
         let privKey = try! SecureEnclave.P256.KeyAgreement.PrivateKey()
         let privRep = privKey.dataRepresentation.hexString
         let pubKey = privKey.publicKey.rawRepresentation.hexString
-        callback([privRep, pubKey])
+        resolve(["privRep": privRep, "pubKey": pubKey])
       } else {
         let privKey = try P256.KeyAgreement.PrivateKey()
         let privRep = privKey.rawRepresentation.hexString
         let pubKey = privKey.publicKey.rawRepresentation.hexString
-        callback([privRep, pubKey])
+        resolve(["privRep": privRep, "pubKey": pubKey])
       }
     } else {
-      callback([NSNull()])
+      reject("ios_version", "iOS 13 minimum to generate Priv Key", nil)
     };
   }
 }

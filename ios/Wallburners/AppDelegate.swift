@@ -6,7 +6,11 @@ import ReactAppDependencyProvider
 import GoogleMaps
 
 @main
-class AppDelegate: RCTAppDelegate {
+class AppDelegate: UIResponder, UIApplicationDelegate {
+  var window: UIWindow?
+  var reactNativeDelegate: ReactNativeDelegate?
+  var reactNativeFactory: RCTReactNativeFactory?
+
   static func protectWithTextField(view: UIView) {
       // UITextField to protect against screenshots. See
       // https://github.com/devCracker/ScreenGuard-iOS
@@ -27,24 +31,36 @@ class AppDelegate: RCTAppDelegate {
       secureTF.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: 0).isActive = true
   }
 
-  override func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+  func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil
+  ) -> Bool {
     GMSServices.provideAPIKey("AIzaSyAn25miI0V6kobrEr1nRvcphLQpPKbAAq4")
-    self.moduleName="Wallburners";
-    self.dependencyProvider = RCTAppDependencyProvider()
+    let delegate = ReactNativeDelegate()
+    let factory = RCTReactNativeFactory(delegate: delegate)
+    delegate.dependencyProvider = RCTAppDependencyProvider()
  
-    // You can add your custom initial props in the dictionary below.
-    // They will be passed down to the ViewController used by React Native.
-    self.initialProps = [:]
-    let res = super.application(application, didFinishLaunchingWithOptions: launchOptions)
+    reactNativeDelegate = delegate
+    reactNativeFactory = factory
+ 
+    window = UIWindow(frame: UIScreen.main.bounds)
+ 
+    factory.startReactNative(
+      withModuleName: "Wallburners",
+      in: window,
+      launchOptions: launchOptions
+    )
 
     // Trying to protect rootView this way fails (app crashes right away)
     // because there is a cycle in layers
-    for v in self.window.rootViewController?.view.subviews ?? [] {
+    for v in self.window?.rootViewController?.view.subviews ?? [] {
       AppDelegate.protectWithTextField(view: v);
     }
-    return res
+    return true
   }
+}
  
+class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
   override func sourceURL(for bridge: RCTBridge) -> URL? {
     self.bundleURL()
   }

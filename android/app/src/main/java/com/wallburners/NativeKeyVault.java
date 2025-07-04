@@ -17,10 +17,11 @@ import com.google.android.play.core.integrity.IntegrityManagerFactory;
 import com.google.android.play.core.integrity.IntegrityTokenResponse;
 import com.google.android.play.core.integrity.IntegrityTokenRequest;
 
-import com.facebook.react.bridge.Callback;
+import com.facebook.react.bridge.Promise;
+import com.facebook.react.bridge.WritableNativeMap;
+import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
-import com.facebook.react.bridge.ReactMethod;
 
 import java.io.IOException;
 import java.io.StringWriter;
@@ -64,18 +65,18 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-public class KeyVault extends ReactContextBaseJavaModule {
+public class NativeKeyVault extends NativeKeyVaultSpec {
 
-    private static final String TAG = "KeyVault";
+    public static final String NAME = "NativeKeyVault";
 
-    KeyVault(ReactApplicationContext context) {
+    NativeKeyVault(ReactApplicationContext context) {
         super(context);
     }
 
     @NonNull
     @Override
     public String getName() {
-        return "KeyVault";
+        return NAME;
     }
 
     private static String formatHex(byte[] data) {
@@ -172,11 +173,11 @@ public class KeyVault extends ReactContextBaseJavaModule {
         return (ECPublicKey) keyFactory.generatePublic(ecPublicKeySpec);
     }
 
-    @ReactMethod
+    @Override
     public void getToken(@NonNull String srvChallenge,
                          @NonNull String hostPubKeyHex,
                          @NonNull Boolean regen, // Never used in Android.
-                         @NonNull Callback cb) {
+                         @NonNull Promise promise) {
         // This MUST be base64 URLSAFE compatible. And it is, but if you
         // try to add a '.' as separator it is not anymore and everything
         // falls apart.
@@ -195,22 +196,26 @@ public class KeyVault extends ReactContextBaseJavaModule {
             public void onSuccess(IntegrityTokenResponse itr) {
                 final String res = "android." + ctx.getPackageName()
                                    + "=" + itr.token();
-                cb.invoke(null, res);
+                promise.resolve(res);
             }
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
                 Log.e(TAG, "Integrity token failed.", e);
-                cb.invoke(e.getMessage(), null);
+                promise.reject("intgrity_token", e.getMessage());
             }
         });
     }
 
     private static final String ANDROID_KEYSTORE = "AndroidKeyStore";
     @RequiresApi(api = Build.VERSION_CODES.M)
-    @ReactMethod
-    public void generatePrivateKey(Callback cb) throws InvalidAlgorithmParameterException,
-            NoSuchAlgorithmException, NoSuchProviderException, IllegalBlockSizeException, BadPaddingException, InvalidKeyException, KeyStoreException, CertificateException, IOException, UnrecoverableEntryException, NoSuchPaddingException {
+    @Override
+    public void generatePrivateKey(Promise promise) throws IOException,
+            InvalidAlgorithmParameterException,
+            NoSuchAlgorithmException, NoSuchProviderException,
+            IllegalBlockSizeException, BadPaddingException,
+            InvalidKeyException, KeyStoreException, CertificateException,
+            UnrecoverableEntryException, NoSuchPaddingException {
         Log.d(TAG, "Generating private key");
         final String keyEntry = "wbk" + Long.toString(System.currentTimeMillis());
         KeyPair keyPair;
@@ -250,18 +255,21 @@ public class KeyVault extends ReactContextBaseJavaModule {
         String publicKeyHex = formatHex(toUncompressedPoint((ECPublicKey) keyPair.getPublic()));
         Log.d(TAG, "Public: " + publicKeyHex);
         String privateKeyHex = formatHex(keyPair.getPrivate().getEncoded());
-        cb.invoke(privRep, publicKeyHex);
+        WritableNativeMap res = new WritableNativeMap();
+        res.putString("privRep", privRep);
+        res.putString("pubKey", publicKeyHex);
+        promise.resolve(res);
     }
 
-    @ReactMethod
+    @Override
     public void decipherOnDisk(String encryptedFileName,
                                String pubRep, String privRep, String ivHex,
                                String decryptedFileName,
-                               Callback cb) throws Exception {
+                               Promise promise) throws Exception {
       final InputStream eis = new FileInputStream(encryptedFileName);
       final OutputStream cos = new FileOutputStream(decryptedFileName);
       decipher(eis, pubRep, privRep, ivHex, cos);
-      cb.invoke();
+      promise.resolve();
     }
 
     private void decipher(InputStream encryptedStream,
