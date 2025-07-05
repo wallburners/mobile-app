@@ -89,7 +89,7 @@ android {
         applicationId appIdArray[System.getenv('BRAND')]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 64
+        versionCode 68
         versionName "1.5.0"
         missingDimensionStrategy 'react-native-camera', 'general'
     }
