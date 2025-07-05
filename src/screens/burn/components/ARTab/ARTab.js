@@ -1,12 +1,11 @@
 import React, { useMemo, useState } from "react";
 import { FlatList, View, Text } from "react-native";
-import AR from "./components/AR/AR";
 
 const ARTab = ({ files }) => {
   const arFile = files.find((f) => f.type === 'model3d');
 
-  return <AR uri={`file://${arFile.path}`} style={{flex: 1}}/>;
+  return <Text>No AR in this version.</Text>;
 };
-ARTab.visible = ({files}) => files.some((f) => f.type === 'model3d');
+ARTab.visible = ({files}) => false;
 
 export default ARTab;
