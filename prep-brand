@@ -38,7 +38,7 @@ if [ "$platform" = "ios" ]; then
   esac
   sed -e 's/import ".*-Swift.h"/import "'$BRAND'-Swift.h"/' -i '' ios/NativeKeyVault/RCTNativeKeyVault.mm
   sed -e 's/PRODUCT_BUNDLE_IDENTIFIER =.*$/PRODUCT_BUNDLE_IDENTIFIER = '$appId';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
-  sed -e 's/PROVISIONING_PROFILE_SPECIFIER =.*$/PROVISIONING_PROFILE_SPECIFIER = '$provprefix'provisionprofile;/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
+  sed -e '/PROVISIONING_PROFILE_SPECIFIER/s/ = .*$/ = '$provprefix'provisionprofile;/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
   sed -e 's/PRODUCT_NAME = [^"].*$/PRODUCT_NAME = '$BRAND';/' -i '' ios/Wallburners.xcodeproj/project.pbxproj
   /usr/libexec/PlistBuddy -c 'Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 '"$urlscheme" ios/Wallburners/Info.plist
 fi
