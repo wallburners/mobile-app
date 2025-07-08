@@ -77,7 +77,6 @@ export default function HomeScreen({ route }) {
           refreshControl={
             <RefreshControl refreshing={loading} onRefresh={onRefresh} />
           }
-          onEndReached={(p) => console.log('end', p)}
           data={burns}
           keyExtractor={item => `${item.editionId}-${item.rank}`}
           renderItem={data => <BurnItem data={data} />}
