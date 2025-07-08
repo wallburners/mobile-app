@@ -93,5 +93,4 @@ ios/en.lproj/InfoPlist.strings
 ios/fr.lproj/InfoPlist.strings
 ios/Wallburners/*.entitlements
 ios/apple-app-site-association
-ios/Wallburners/LaunchScreen.storyboard
 ios/exportOptions.plist
