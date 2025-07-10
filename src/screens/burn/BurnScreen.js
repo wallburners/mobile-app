@@ -30,7 +30,7 @@ const STATES = {
 
 export default function BurnScreen() {
   const { params: item } = useRoute();
-  const { isConnected } = useNetInfo();
+  const { type, isConnected, details } = useNetInfo();
   const translation = useTranslation();
   const navigation = useNavigation();
 
@@ -42,11 +42,11 @@ export default function BurnScreen() {
   const [burnContent, setBurnContent] = useState([]);
 
   useEffect(() => {
-    if (isConnected) {
-      load();
-    }
+    console.debug('NetInfo:', { type, isConnected, details });
     if (isConnected === false) {
       burnService.removeDecryptedFiles(item);
+    } else {
+      load();
     }
   }, [isConnected]);
 
@@ -278,8 +278,10 @@ export default function BurnScreen() {
   }
 
   function render() {
-    if (!isConnected) {
-      return <Text style={style.statusText}>{translation.notConnected}</Text>;
+    if (isConnected === false) {
+      return <Text style={style.statusText}>
+          {translation.notConnected} - {type} - {isConnected} - {details}
+        </Text>;
     }
     return (
       <>
