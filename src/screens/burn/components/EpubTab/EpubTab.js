@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, use } from "react";
-import { View } from "react-native";
+import { StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { Reader, Themes, useReader } from '@antoine-wbr/epubjs-react-native-core';
 import { useFileSystem } from '@epubjs-react-native/file-system';
 import { useNavigation } from "@react-navigation/native";
@@ -15,9 +15,15 @@ import storageService from '../../../../services/StorageService';
 import { theme as appTheme } from '../../../../utils/theme.js';
 import { useTranslation } from "../../../../context/LanguageContext";
 
-import style from './EpubStyle';
-
 const THEMES = Object.values(Themes);
+
+function pagePct(loc) {
+  if (loc) {
+    return `${Math.round(loc.start.percentage * 100)}%`;
+  } else {
+    return "";
+  }
+}
 
 const EpubTab = ({ files }) => {
   const ePubFile = files.find((f) => f.type === 'epub');
@@ -25,10 +31,23 @@ const EpubTab = ({ files }) => {
   const [visibleMenu, setVisibleMenu] = useState(false);
   const [showBookmarkList, setShowBookmarkList] = useState(false);
   const [bookmarks, setBookmarks] = useState([]);
+  const [paginationText, setPaginationText] = useState('0%');
   const visibleMenuTimeout = useRef(null);
   const navigation = useNavigation();
-  const [initialLocation, setInitialLocation] = useState(null);
+  const [savedLocation, setSavedLocation] = useState(null);
   const dblTapTimer = useRef(null);
+  const { height, width } = useWindowDimensions();
+  const style = StyleSheet.create({
+    fullscreen: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: width,
+      height: height - 20,
+      zIndex: 900, // make sure it's above everything else
+      backgroundColor: 'white',
+    },
+  });
   const {
     getCurrentLocation,
     goToLocation,
@@ -36,6 +55,7 @@ const EpubTab = ({ files }) => {
     changeTheme,
   } = useReader();
   const translation = useTranslation();
+
   const fileName = ePubFile.path.substring(
     ePubFile.path.lastIndexOf("/") + 1,
   );
@@ -43,17 +63,18 @@ const EpubTab = ({ files }) => {
 
   useEffect(() => {
     console.debug(`Copying ${ePubFile.path} to ${fileToShow}`);
-    copyFile(ePubFile.path, fileToShow);
     storageService.getBookmarks(ePubFile.path).then((loadedBookmarks) => {
       setBookmarks(loadedBookmarks);
     });
     storageService.getCurrentPage(ePubFile.path).then((location) => {
       if (location) {
-        console.log('Last known location:', location);
-        setInitialLocation(location);
-        goToLocation(location.start.cfi);
+        console.debug('Last known location:', location);
+        setSavedLocation(location);
+      } else {
+        setSavedLocation(undefined);
       }
     });
+    copyFile(ePubFile.path, fileToShow);
     return () => {
       console.debug(`Removing ${fileToShow}`);
       unlink(fileToShow);
@@ -175,7 +196,7 @@ const EpubTab = ({ files }) => {
                   goToLocation(bookmark.start.cfi);
                 }}
                 key={index}
-                label={`${translation.epub.page} ${bookmark.start.location}`} />
+                label={pagePct(bookmark)} />
             ))
           )}
         </View>
@@ -195,26 +216,33 @@ const EpubTab = ({ files }) => {
         </View>
       )}
       {visibleMenu && renderMenu()}
-          <Reader
-            src={`${fileToShow}`}
-            fileSystem={useFileSystem}
-            onReady={() => {
-              console.log('Reader ready. Go to: ', initialLocation);
-              if (initialLocation) {
-                goToLocation(initialLocation.start.cfi);
-              }
-            }}
-            onSingleTap={handleMainTap}
-            onLocationChange={() => {
-              setVisibleMenu(false);
-              (async () => {
-                await storageService.setCurrentPage(
-                  ePubFile.path,
-                  getCurrentLocation(),
-                );
-              })();
-            }}
-          />
+      <Reader
+        src={`${fileToShow}`}
+        fileSystem={useFileSystem}
+        onSingleTap={handleMainTap}
+        onReady={() => {
+          if (savedLocation) {
+            console.debug('Reader ready. Go to: ', savedLocation);
+            goToLocation(savedLocation.start.cfi);
+            setPaginationText(pagePct(savedLocation));
+          }
+        }}
+        onLocationChange={(total, loc) => {
+          setVisibleMenu(false);
+          if (loc && loc.start.percentage > 0) {
+            setPaginationText(pagePct(loc));
+          }
+          (async () => {
+            await storageService.setCurrentPage(
+              ePubFile.path,
+              getCurrentLocation(),
+            );
+          })();
+        }}
+      />
+      <Text style={{ textAlign: 'center' }}>
+        {paginationText}
+      </Text>
     </View>
   );
 };
