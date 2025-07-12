@@ -80,6 +80,10 @@ simulator. The workaround is to use one of the Rosetta simulators
 (e.g. Product>Destination>iPhone 16 (Rossetta)).
 Also check what architectures are enabled in the Build configuration.
 
+Android dev install.
+After following the react-native instructions, please define
+UPLOAD_KEYSTORE_PWD and UPLOAD_KEY_PWD in your ~/.gradle/gradle.properties
+
 Generate new provisioning profiles on iOS (e.g. because the distribution
 certificate expired)
 * On a Mac, go to Keychain Access (in /System/Library/CoreServices/Applications through Finder>Go To Folder)
