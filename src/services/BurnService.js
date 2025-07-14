@@ -36,16 +36,23 @@ async function getServerChallenge() {
 }
 
 async function getToken(srvCh, pubKeyHex, regen = false) {
-  const val = await NativeKeyVault.getToken(srvCh, pubKeyHex, regen);
-  console.log(`Token from native: ${val}`);
-  if (Config.tokenIfNotGenerated) {
-    console.log(`Returning configured token`);
-    return Config.tokenIfNotGenerated;
+  try {
+    const val = await NativeKeyVault.getToken(srvCh, pubKeyHex, regen);
+    console.log(`Token from native: ${val}`);
+    if (val) {
+      return val;
+    } else {
+      throw new Error('Native code generated null token');
+    }
+  } catch (err) {
+    console.error(err);
+    if (Config.tokenIfNotGenerated) {
+      console.log(`Returning configured token`);
+      return Config.tokenIfNotGenerated;
+    } else {
+      throw err;
+    }
   }
-  if (val) {
-    return val;
-  }
-  throw new Error('Native code generated null token');
 }
 
 async function generatePrivateKey() {
