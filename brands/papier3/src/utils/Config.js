@@ -3,5 +3,4 @@ export default {
   brand: 'papier3',
   confirmDownload: true,
   langs: ['fr'],
-  tokenIfNotGenerated: 'sesame for screenshots',
 };
