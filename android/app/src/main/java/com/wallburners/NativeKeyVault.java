@@ -24,6 +24,7 @@ import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 
 import java.io.IOException;
+import java.io.FileNotFoundException;
 import java.io.StringWriter;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -68,6 +69,7 @@ import javax.crypto.spec.SecretKeySpec;
 public class NativeKeyVault extends NativeKeyVaultSpec {
 
     public static final String NAME = "NativeKeyVault";
+    private static final String TAG = NAME;
 
     NativeKeyVault(ReactApplicationContext context) {
         super(context);
@@ -176,7 +178,7 @@ public class NativeKeyVault extends NativeKeyVaultSpec {
     @Override
     public void getToken(@NonNull String srvChallenge,
                          @NonNull String hostPubKeyHex,
-                         @NonNull Boolean regen, // Never used in Android.
+                         boolean regen, // Never used in Android.
                          @NonNull Promise promise) {
         // This MUST be base64 URLSAFE compatible. And it is, but if you
         // try to add a '.' as separator it is not anymore and everything
@@ -210,66 +212,85 @@ public class NativeKeyVault extends NativeKeyVaultSpec {
     private static final String ANDROID_KEYSTORE = "AndroidKeyStore";
     @RequiresApi(api = Build.VERSION_CODES.M)
     @Override
-    public void generatePrivateKey(Promise promise) throws IOException,
-            InvalidAlgorithmParameterException,
-            NoSuchAlgorithmException, NoSuchProviderException,
-            IllegalBlockSizeException, BadPaddingException,
-            InvalidKeyException, KeyStoreException, CertificateException,
-            UnrecoverableEntryException, NoSuchPaddingException {
-        Log.d(TAG, "Generating private key");
-        final String keyEntry = "wbk" + Long.toString(System.currentTimeMillis());
-        KeyPair keyPair;
-        String privRep;
-        //if (Build.VERSION.SDK_INT > Build.VERSION_CODES.S) {
-	if (false) {
-            // Generate key pair directly in keystore
-            KeyPairGenerator kpg = KeyPairGenerator.getInstance(
-                    KeyProperties.KEY_ALGORITHM_EC, ANDROID_KEYSTORE);
-            //kpg.initialize(new KeyGenParameterSpec.Builder(
-            //        keyEntry, KeyProperties.PURPOSE_AGREE_KEY
-            //).setAlgorithmParameterSpec(new ECGenParameterSpec("prime256v1")).build());
-            keyPair = kpg.generateKeyPair();
-            privRep = keyEntry;
-        } else {
-            // Generate keypair in RAM but encrypt the private one with a keystore key.
-            KeyPairGenerator kpg = KeyPairGenerator.getInstance("EC");
-            kpg.initialize(new ECGenParameterSpec("prime256v1"));
-            keyPair = kpg.generateKeyPair();
-            KeyGenerator kg = KeyGenerator.getInstance(
-                    KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE);
-            kg.init(new KeyGenParameterSpec.Builder(
-                    keyEntry, KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT
-            ).setKeySize(256).setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());
-            kg.generateKey(); // Expected to return null
-            KeyStore keyStore = KeyStore.getInstance(ANDROID_KEYSTORE);
-            keyStore.load(null);
-            SecretKey secretKey = ((KeyStore.SecretKeyEntry) keyStore.getEntry(
-                    keyEntry, null
-            )).getSecretKey();
-            final Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-            cipher.init(Cipher.ENCRYPT_MODE, secretKey);
-            byte[] cipheredPrivKey = cipher.doFinal(keyPair.getPrivate().getEncoded());
-            privRep = keyEntry + "-" + formatHex(cipher.getIV()) + "-" + formatHex(cipheredPrivKey);
+    public void generatePrivateKey(Promise promise) {
+        try {
+            Log.d(TAG, "Generating private key");
+            final String keyEntry = "wbk" + Long.toString(
+                System.currentTimeMillis()
+            );
+            KeyPair keyPair;
+            String privRep;
+            //if (Build.VERSION.SDK_INT > Build.VERSION_CODES.S) {
+    	    if (false) {
+                // Generate key pair directly in keystore
+                KeyPairGenerator kpg = KeyPairGenerator.getInstance(
+                        KeyProperties.KEY_ALGORITHM_EC, ANDROID_KEYSTORE);
+                //kpg.initialize(new KeyGenParameterSpec.Builder(
+                //        keyEntry, KeyProperties.PURPOSE_AGREE_KEY
+                //).setAlgorithmParameterSpec(new ECGenParameterSpec("prime256v1")).build());
+                keyPair = kpg.generateKeyPair();
+                privRep = keyEntry;
+            } else {
+                //  Generate keypair in RAM but encrypt the private
+                // one with a keystore key.
+                KeyPairGenerator kpg = KeyPairGenerator.getInstance("EC");
+                kpg.initialize(new ECGenParameterSpec("prime256v1"));
+                keyPair = kpg.generateKeyPair();
+                KeyGenerator kg = KeyGenerator.getInstance(
+                        KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE);
+                KeyGenParameterSpec.Builder bldr = 
+                    new KeyGenParameterSpec.Builder(
+                        keyEntry,
+                        KeyProperties.PURPOSE_ENCRYPT
+                            | KeyProperties.PURPOSE_DECRYPT
+                    );
+                bldr.setKeySize(256)
+                    .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                    .setEncryptionPaddings(
+                        KeyProperties.ENCRYPTION_PADDING_NONE
+                    );
+                kg.init(bldr.build());
+                kg.generateKey(); // Expected to return null
+                KeyStore keyStore = KeyStore.getInstance(ANDROID_KEYSTORE);
+                keyStore.load(null);
+                SecretKey secretKey = (
+                    (KeyStore.SecretKeyEntry) keyStore.getEntry(keyEntry, null)
+                ).getSecretKey();
+                final Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                cipher.init(Cipher.ENCRYPT_MODE, secretKey);
+                byte[] cipheredPrivKey = cipher.doFinal(
+                    keyPair.getPrivate().getEncoded()
+                );
+                privRep = keyEntry + "-" + formatHex(cipher.getIV())
+                    + "-" + formatHex(cipheredPrivKey);
+            }
+            String publicKeyHex = formatHex(
+                toUncompressedPoint((ECPublicKey) keyPair.getPublic())
+            );
+            Log.d(TAG, "Public: " + publicKeyHex);
+            String privateKeyHex = formatHex(keyPair.getPrivate().getEncoded());
+            WritableNativeMap res = new WritableNativeMap();
+            res.putString("privRep", privRep);
+            res.putString("pubKey", publicKeyHex);
+            promise.resolve(res);
+        } catch (Exception e) {
+            promise.reject("privatekey_generation", e);
         }
-        String publicKeyHex = formatHex(toUncompressedPoint((ECPublicKey) keyPair.getPublic()));
-        Log.d(TAG, "Public: " + publicKeyHex);
-        String privateKeyHex = formatHex(keyPair.getPrivate().getEncoded());
-        WritableNativeMap res = new WritableNativeMap();
-        res.putString("privRep", privRep);
-        res.putString("pubKey", publicKeyHex);
-        promise.resolve(res);
     }
 
     @Override
     public void decipherOnDisk(String encryptedFileName,
                                String pubRep, String privRep, String ivHex,
                                String decryptedFileName,
-                               Promise promise) throws Exception {
-      final InputStream eis = new FileInputStream(encryptedFileName);
-      final OutputStream cos = new FileOutputStream(decryptedFileName);
-      decipher(eis, pubRep, privRep, ivHex, cos);
-      promise.resolve();
+                               Promise promise) {
+        try {
+            final InputStream eis = new FileInputStream(encryptedFileName);
+            final OutputStream cos = new FileOutputStream(decryptedFileName);
+            decipher(eis, pubRep, privRep, ivHex, cos);
+            promise.resolve(null);
+        } catch (Exception e) {
+            promise.reject("decipher_on_disk", e);
+        }
     }
 
     private void decipher(InputStream encryptedStream,
@@ -289,15 +310,22 @@ public class NativeKeyVault extends NativeKeyVaultSpec {
             )).getSecretKey();
             byte[] iv = parseHex(priv[1]);
             final Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-            cipher.init(Cipher.DECRYPT_MODE, secretKey, new GCMParameterSpec(128, iv));
+            cipher.init(
+                Cipher.DECRYPT_MODE,
+                secretKey,
+                new GCMParameterSpec(128, iv)
+            );
             byte[] cipheredPrivKey = parseHex(priv[2]);
             byte[] privateKey = cipher.doFinal(cipheredPrivKey);
-            privKey = KeyFactory.getInstance("EC").generatePrivate(new PKCS8EncodedKeySpec(privateKey));
+            privKey = KeyFactory.getInstance("EC").generatePrivate(
+                new PKCS8EncodedKeySpec(privateKey)
+            );
         } else {
             ka = KeyAgreement.getInstance("ECDH", ANDROID_KEYSTORE);
             KeyStore keyStore = KeyStore.getInstance(ANDROID_KEYSTORE);
             keyStore.load(null);
-            KeyStore.PrivateKeyEntry e = (KeyStore.PrivateKeyEntry) keyStore.getEntry(keyEntry, null);
+            KeyStore.PrivateKeyEntry e = (KeyStore.PrivateKeyEntry)
+                keyStore.getEntry(keyEntry, null);
             privKey = e.getPrivateKey();
         }
         ka.init(privKey);
