@@ -23,7 +23,7 @@ xcrun simctl openurl booted 'moonspace://Please...'
 CAREFUL with accents in French, they will give you some Invalid URL.
 
 To see JS+KeyVault logs on android:
-`adb logcat *:S ReactNative:V ReactNativeJS:V KeyVault:V`
+`adb logcat *:S ReactNative:V ReactNativeJS:V NativeKeyVault:V`
 
 Version information must be changed in ios/Wallburners.xcodeproj/project.pbxproj
 and android/app/build.gradle
@@ -83,6 +83,8 @@ Also check what architectures are enabled in the Build configuration.
 Android dev install.
 After following the react-native instructions, please define
 UPLOAD_KEYSTORE_PWD and UPLOAD_KEY_PWD in your ~/.gradle/gradle.properties
+Also, make sure the following keystores are in the android/app folder:
+debug.keystore, upload-key.keystore, wallburners.keystore
 
 Generate new provisioning profiles on iOS (e.g. because the distribution
 certificate expired)
