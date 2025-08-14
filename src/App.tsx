@@ -16,7 +16,7 @@ import linking from "./components/Linking/linking";
 import { theme } from "./utils/theme";
 import { LanguageContextProvider } from "./context/LanguageContext";
 import BackgroundTimer from 'react-native-background-timer';
-import { ReaderProvider } from '@antoine-wbr/epubjs-react-native-core';
+import { ReaderProvider } from '@epubjs-react-native/core';
 
 const Stack = createNativeStackNavigator();
 

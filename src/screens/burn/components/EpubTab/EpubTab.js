@@ -1,6 +1,12 @@
 import { useState, useEffect, useRef, use } from "react";
-import { StyleSheet, Text, View, useWindowDimensions } from "react-native";
-import { Reader, Themes, useReader } from '@antoine-wbr/epubjs-react-native-core';
+import {
+  Linking,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from "react-native";
+import { Reader, Themes, useReader } from '@epubjs-react-native/core';
 import { useFileSystem } from '@epubjs-react-native/file-system';
 import { useNavigation } from "@react-navigation/native";
 import {
@@ -32,6 +38,7 @@ const EpubTab = ({ files }) => {
   const [showBookmarkList, setShowBookmarkList] = useState(false);
   const [bookmarks, setBookmarks] = useState([]);
   const [paginationText, setPaginationText] = useState('0%');
+  const [selectedText, setSelectedText] = useState('');
   const visibleMenuTimeout = useRef(null);
   const navigation = useNavigation();
   const [savedLocation, setSavedLocation] = useState(null);
@@ -53,6 +60,7 @@ const EpubTab = ({ files }) => {
     goToLocation,
     theme,
     changeTheme,
+    removeSelection,
   } = useReader();
   const translation = useTranslation();
 
@@ -85,7 +93,10 @@ const EpubTab = ({ files }) => {
   }, [isFullScreen]);
   useEffect(() => {
     if (visibleMenu) {
-      visibleMenuTimeout.current = setTimeout(() => { setVisibleMenu(false); }, 2000);
+      visibleMenuTimeout.current = setTimeout(
+        () => { setVisibleMenu(false); removeSelection(); },
+        4000,
+      );
     } else {
       setShowBookmarkList(false);
       if (visibleMenuTimeout.current) {
@@ -179,6 +190,15 @@ const EpubTab = ({ files }) => {
             source={require('../../../../img/switch-theme.png')}
             imgStyle={{ width: 24, height: 24 }} 
             buttonStyle= {{ borderWidth: 0 }} />
+          { selectedText && !/\s/.test(selectedText) &&
+            <Button
+              onPress={() => { Linking.openURL(
+                `https://fr.wiktionary.org/wiki/${selectedText}`
+              ); }}
+              source={require('../../../../img/wlogo.png')}
+              imgStyle={{ width: 24, height: 24 }}
+              buttonStyle= {{ borderWidth: 0, borderLeftWidth: 1 }} />
+          }
         </View>
         <View style={{ backgroundColor: appTheme.backgroundColor }}>
           {showBookmarkList && pageBookmark() === undefined && (
@@ -219,7 +239,6 @@ const EpubTab = ({ files }) => {
       <Reader
         src={`${fileToShow}`}
         fileSystem={useFileSystem}
-        onSingleTap={handleMainTap}
         onReady={() => {
           if (savedLocation) {
             console.debug('Reader ready. Go to: ', savedLocation);
@@ -238,6 +257,29 @@ const EpubTab = ({ files }) => {
               getCurrentLocation(),
             );
           })();
+        }}
+        injectedJavascript={`
+          rendition.on('click', (e) => {
+            if (e.target.closest('a') === null) {
+              reactNativeWebview.postMessage(JSON.stringify({
+                type: 'onSingleTap',
+                originalEvent: e,
+              }));
+            }
+          });
+        `}
+        enableSelection={true}
+        onWebViewMessage={(e) => {
+          if (e?.type == 'onSingleTap') {
+            setSelectedText('');
+            handleMainTap();
+          } else {
+            console.log(e);
+          }
+        }}
+        onSelected={(_selectedText, cfiRange) => {
+          setSelectedText(_selectedText);
+          setVisibleMenu(true);
         }}
       />
       <Text style={{ textAlign: 'center' }}>

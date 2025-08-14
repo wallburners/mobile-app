@@ -1973,7 +1973,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-video (6.14.1):
+  - react-native-video (6.16.1):
     - boost
     - DoubleConversion
     - fast_float
@@ -1992,7 +1992,7 @@ PODS:
     - React-hermes
     - React-ImageManager
     - React-jsi
-    - react-native-video/Video (= 6.14.1)
+    - react-native-video/Video (= 6.16.1)
     - React-NativeModulesApple
     - React-RCTFabric
     - React-renderercss
@@ -2003,7 +2003,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-video/Fabric (6.14.1):
+  - react-native-video/Fabric (6.16.1):
     - boost
     - DoubleConversion
     - fast_float
@@ -2032,7 +2032,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-video/Video (6.14.1):
+  - react-native-video/Video (6.16.1):
     - boost
     - DoubleConversion
     - fast_float
@@ -2630,7 +2630,7 @@ PODS:
     - Yoga
   - RNDeviceInfo (14.0.4):
     - React-Core
-  - RNGestureHandler (2.25.0):
+  - RNGestureHandler (2.27.1):
     - boost
     - DoubleConversion
     - fast_float
@@ -3145,7 +3145,7 @@ SPEC CHECKSUMS:
   react-native-pdf: e2ca5f26b33bd581474404a954bc1023a3322cb0
   react-native-render-html: 5afc4751f1a98621b3009432ef84c47019dcb2bd
   react-native-safe-area-context: c98c858bd57e01b4047f957934f0a34b173028fb
-  react-native-video: 012c141fbf527789eeaa625d9d808df2473d24a1
+  react-native-video: ad705a78b4873d4e591e0419e617ce6b294b51f2
   react-native-webview: aa7dfc5e938c357084ec46ffaef574247518ec4a
   React-NativeModulesApple: 983f3483ef0a3446b56d490f09d579fba2442e17
   React-oscompat: 114036cd8f064558c9c1a0c04fc9ae5e1453706a
@@ -3183,7 +3183,7 @@ SPEC CHECKSUMS:
   ReactNativeWebPFormat: b4de869bc14e3b345e8727da3ed4b18559f499e6
   RNCAsyncStorage: 1f04c8d56558e533277beda29187f571cf7eecb2
   RNDeviceInfo: d863506092aef7e7af3a1c350c913d867d795047
-  RNGestureHandler: fabb15d507aebf871bf391ec1cdded706c58688b
+  RNGestureHandler: 5e1a1605659c22098719fc2e8aee453fe728f52e
   RNLocalize: cdfd3dd801b3bfa41204f3872624965b82d38349
   RNPermissions: cfa8ecbf6d62f66da3a23757955d2b8591c9fc16
   RNScreens: ee2abe7e0c548eed14e92742e81ed991165c56aa
