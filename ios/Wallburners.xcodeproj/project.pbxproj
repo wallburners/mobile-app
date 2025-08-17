@@ -13,7 +13,7 @@
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		D1963B4421C1274A36291BAE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
-		E4D28E3CD76D8A6028E82F4D /* libPods-Wallburners.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1741F2540EA15210723A865A /* libPods-Wallburners.a */; };
+		F916B24BA66D9B3B9EA65217 /* libPods-Wallburners.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 633CE8C8BE2C9500CE632288 /* libPods-Wallburners.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -21,14 +21,14 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Wallburners/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Wallburners/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = Wallburners/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		1741F2540EA15210723A865A /* libPods-Wallburners.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Wallburners.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		633CE8C8BE2C9500CE632288 /* libPods-Wallburners.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Wallburners.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		719C4B6D2E1881140076B911 /* NativeKeyVault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeKeyVault.swift; sourceTree = "<group>"; };
 		719C4B6E2E1881140076B911 /* RCTNativeKeyVault.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RCTNativeKeyVault.h; sourceTree = "<group>"; };
 		719C4B6F2E1881140076B911 /* RCTNativeKeyVault.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = RCTNativeKeyVault.mm; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Wallburners/AppDelegate.swift; sourceTree = "<group>"; };
-		7C5F6821442B9AEAA77463AD /* Pods-Wallburners.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Wallburners.release.xcconfig"; path = "Target Support Files/Pods-Wallburners/Pods-Wallburners.release.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Wallburners/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		C93A3E4A67879D2528E1AEB5 /* Pods-Wallburners.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Wallburners.debug.xcconfig"; path = "Target Support Files/Pods-Wallburners/Pods-Wallburners.debug.xcconfig"; sourceTree = "<group>"; };
+		8EEB9BA9F7BDD7E8604228B1 /* Pods-Wallburners.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Wallburners.debug.xcconfig"; path = "Target Support Files/Pods-Wallburners/Pods-Wallburners.debug.xcconfig"; sourceTree = "<group>"; };
+		CE82CAB24E1E972031CE4A31 /* Pods-Wallburners.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Wallburners.release.xcconfig"; path = "Target Support Files/Pods-Wallburners/Pods-Wallburners.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -37,7 +37,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E4D28E3CD76D8A6028E82F4D /* libPods-Wallburners.a in Frameworks */,
+				F916B24BA66D9B3B9EA65217 /* libPods-Wallburners.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -60,7 +60,7 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				1741F2540EA15210723A865A /* libPods-Wallburners.a */,
+				633CE8C8BE2C9500CE632288 /* libPods-Wallburners.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -108,8 +108,8 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				C93A3E4A67879D2528E1AEB5 /* Pods-Wallburners.debug.xcconfig */,
-				7C5F6821442B9AEAA77463AD /* Pods-Wallburners.release.xcconfig */,
+				8EEB9BA9F7BDD7E8604228B1 /* Pods-Wallburners.debug.xcconfig */,
+				CE82CAB24E1E972031CE4A31 /* Pods-Wallburners.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -121,13 +121,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Wallburners" */;
 			buildPhases = (
-				C9A2638B079BD1EE3A0D5C18 /* [CP] Check Pods Manifest.lock */,
+				0A4F8E4AACA706E0F5080741 /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				51CB6440110573842D2992A4 /* [CP] Embed Pods Frameworks */,
-				F02C6F494D88B22892A2CF86 /* [CP] Copy Pods Resources */,
+				D5AFA55F727F306F698BFCE4 /* [CP] Embed Pods Frameworks */,
+				4065567FAEAFDD3EA4E0A7B1 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -199,28 +199,7 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		51CB6440110573842D2992A4 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Wallburners/Pods-Wallburners-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Wallburners/Pods-Wallburners-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Wallburners/Pods-Wallburners-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		C9A2638B079BD1EE3A0D5C18 /* [CP] Check Pods Manifest.lock */ = {
+		0A4F8E4AACA706E0F5080741 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -242,7 +221,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		F02C6F494D88B22892A2CF86 /* [CP] Copy Pods Resources */ = {
+		4065567FAEAFDD3EA4E0A7B1 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -250,17 +229,30 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Wallburners/Pods-Wallburners-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Wallburners/Pods-Wallburners-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
-			outputPaths = (
-			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Wallburners/Pods-Wallburners-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		D5AFA55F727F306F698BFCE4 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Wallburners/Pods-Wallburners-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Wallburners/Pods-Wallburners-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Wallburners/Pods-Wallburners-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -281,14 +273,14 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C93A3E4A67879D2528E1AEB5 /* Pods-Wallburners.debug.xcconfig */;
+			baseConfigurationReference = 8EEB9BA9F7BDD7E8604228B1 /* Pods-Wallburners.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 70;
+				CURRENT_PROJECT_VERSION = 72;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = WD89548SXV;
 				ENABLE_BITCODE = NO;
@@ -320,13 +312,13 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7C5F6821442B9AEAA77463AD /* Pods-Wallburners.release.xcconfig */;
+			baseConfigurationReference = CE82CAB24E1E972031CE4A31 /* Pods-Wallburners.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CURRENT_PROJECT_VERSION = 70;
+				CURRENT_PROJECT_VERSION = 72;
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = WD89548SXV;
 				INFOPLIST_FILE = Wallburners/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -421,7 +413,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -490,7 +485,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
