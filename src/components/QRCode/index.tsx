@@ -54,9 +54,11 @@ function QRCode({ navigation }) {
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",
+      top: 10,
     },
     msgText: {
       color: theme.fontColor,
+      textAlign: "center",
     },
     msgError: {
       color: "red",
@@ -105,13 +107,15 @@ function QRCode({ navigation }) {
   return ( camera != null && hasPermission && (
     <SafeAreaView>
       <View style={styles.sectionContainer}>
-        <Camera
-          style={styles.camera}
-          device={camera}
-          isActive={!processing}
-          codeScanner={codeScanner}
-        />
-        <View style={styles.frame} />
+        <View>
+          <Camera
+            style={styles.camera}
+            device={camera}
+            isActive={!processing}
+            codeScanner={codeScanner}
+          />
+          <View style={styles.frame} />
+        </View>
         <View style={styles.msgContainer}>
           { error !== null && (
             <Text style={styles.msgError}>{ error.message }</Text>

@@ -9,9 +9,15 @@ export default {
     epub: "LIVRE",
   },
   downloadCertificate: "Voir le certificat",
-  scanQRCode: "Scanner un QR code pour ajouter un nftbook",
+  scanQRCode: `Vous avez acheté un livre sur Papier3.be ?
+Scannez le QR code de votre NFTBook pour l’ajouter à votre liseuse.
+
+Il permet de vérifier votre propriété et d’accéder au livre en toute sécurité.`,
   myBurns: "Ma bibliothèque",
-  noBurnYet: "Aucun livre à afficher, scanner un QR code pour en ajouter un",
+  noBurnYet: `Vous avez acheté un livre sur Papier3.be ?
+Scannez le QR code de votre NFTBook pour l’ajouter à votre liseuse.
+
+Il permet de vérifier votre propriété et d’accéder au livre en toute sécurité.`,
   loadingState: {
     fetching: "Vérification des droits",
     download: "Téléchargement du livre chiffré",

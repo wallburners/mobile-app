@@ -17,6 +17,7 @@ const style = StyleSheet.create({
   },
   errorText: {
     color: theme.fontColor,
+    textAlign: "center",
   },
   scannerButtonContainer: {
     alignItems: "center",
