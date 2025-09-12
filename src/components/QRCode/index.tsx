@@ -51,10 +51,10 @@ function QRCode({ navigation }) {
       borderColor: 'white',
     },
     msgContainer: {
+      top: 50,
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",
-      top: 10,
     },
     msgText: {
       color: theme.fontColor,
