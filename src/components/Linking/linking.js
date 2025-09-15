@@ -1,7 +1,7 @@
 import Config from '../../utils/Config';
 
 const linking = {
-  prefixes: [`${Config.brand}://`, `https://xfer.${Config.domain}/transfer/`],
+  prefixes: [`${Config.scheme ?? Config.brand}://`, `https://xfer.${Config.domain}/transfer/`],
   config: {
     screens: {
       Deeplink: {
@@ -10,5 +10,6 @@ const linking = {
     },
   },
 };
+console.debug('Linking config', linking);
 
 export default linking;
