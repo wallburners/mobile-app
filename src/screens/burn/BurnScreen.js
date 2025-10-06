@@ -76,7 +76,7 @@ export default function BurnScreen() {
       }
     } catch (error) {
       console.info(`Problem trying to get burncontent`, error);
-      if (error.response.status === 404) {
+      if (error?.response?.status === 404) {
         try {
           await burnService.removeFiles(item);
         } catch (error) {
@@ -279,9 +279,13 @@ export default function BurnScreen() {
 
   function render() {
     if (isConnected === false) {
-      return <Text style={style.statusText}>
-          {translation.notConnected} - {type} - {isConnected} - {details}
-        </Text>;
+      return (
+          <View style={style.statusContainer}>
+            <Text style={style.statusText}>
+              {translation.notConnected}
+            </Text>
+          </View>
+      );
     }
     return (
       <>

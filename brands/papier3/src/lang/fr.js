@@ -29,7 +29,7 @@ Il permet de vérifier votre propriété et d’accéder au livre en toute sécu
     cancel: 'Annuler'
   },
   noExclusiveContents: "Il n'y a pas de contenu à afficher",
-  notConnected: "Attente de connexion internet ...",
+  notConnected: "Merci de vous connecter à internet pour continuer...",
   noAccessToBurn: "Pas d'accès pour le moment, veuillez réessayer dans 5 secondes",
   exclusiveContentError: "Une erreur est survenue",
   exclusiveContentMoved: "Ce livre a été transféré sur un autre device",
