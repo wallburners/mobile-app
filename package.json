@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@dr.pogodin/react-native-fs": "^2.32.1",
-    "@epubjs-react-native/core": "^1.4.7",
+    "@epubjs-react-native/core": "github:victorsoares96/epubjs-react-native#master",
     "@epubjs-react-native/file-system": "^1.1.4",
     "@react-native-async-storage/async-storage": "^2.1.1",
     "@react-native-community/netinfo": "^11.4.1",

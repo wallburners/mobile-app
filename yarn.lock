@@ -1452,15 +1452,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@epubjs-react-native/core@npm:^1.4.7":
+"@epubjs-react-native/core@github:victorsoares96/epubjs-react-native#master":
   version: 1.4.7
-  resolution: "@epubjs-react-native/core@npm:1.4.7"
+  resolution: "@epubjs-react-native/core@https://github.com/victorsoares96/epubjs-react-native.git#commit=95229411e63934f6aa781c58392260149a1d3583"
   peerDependencies:
     react: "*"
     react-native: "*"
     react-native-gesture-handler: "*"
     react-native-webview: "*"
-  checksum: aa58244b15ef6b69a10760b289314f29cf252fffec5d6d662e7d3524abc27443df5eaaa6feed3324fcfbc55981135f89b25f84d9bcdd8d2a34c2875cdb59545f
+  checksum: db99fbd51d3c15e98b89729fcbabd2eea160b083a3edddb1df01caef3ca30f7b88e2971c89a2351710efaea5ff0b00fb4a7593d83045b7655ec076cb2a9901f4
   languageName: node
   linkType: hard
 
@@ -3030,7 +3030,7 @@ __metadata:
     "@babel/preset-env": ^7.25.3
     "@babel/runtime": ^7.25.0
     "@dr.pogodin/react-native-fs": ^2.32.1
-    "@epubjs-react-native/core": ^1.4.7
+    "@epubjs-react-native/core": "github:victorsoares96/epubjs-react-native#master"
     "@epubjs-react-native/file-system": ^1.1.4
     "@react-native-async-storage/async-storage": ^2.1.1
     "@react-native-community/cli": 19.0.0

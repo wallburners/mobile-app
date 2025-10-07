@@ -57,6 +57,8 @@ const EpubTab = ({ files }) => {
   });
   const {
     getCurrentLocation,
+    goNext,
+    goPrevious,
     goToLocation,
     theme,
     changeTheme,
@@ -281,6 +283,8 @@ const EpubTab = ({ files }) => {
           setSelectedText(_selectedText);
           setVisibleMenu(true);
         }}
+        onSwipeUp={() => { goNext(); }}
+        onSwipeDown={() => { goPrevious(); }}
       />
       <Text style={{ textAlign: 'center' }}>
         {paginationText}
