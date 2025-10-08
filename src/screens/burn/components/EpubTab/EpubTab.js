@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, use } from "react";
 import {
   Linking,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -31,11 +32,17 @@ function pagePct(loc) {
   }
 }
 
+const LIST = {
+  HIDDEN: 0,
+  BOOKMARK: 1,
+  TOC: 2,
+};
+
 const EpubTab = ({ files }) => {
   const ePubFile = files.find((f) => f.type === 'epub');
   const [isFullScreen, setFullScreen] = useState(false);
   const [visibleMenu, setVisibleMenu] = useState(false);
-  const [showBookmarkList, setShowBookmarkList] = useState(false);
+  const [listMode, setListMode] = useState(LIST.HIDDEN);
   const [bookmarks, setBookmarks] = useState([]);
   const [paginationText, setPaginationText] = useState('0%');
   const [selectedText, setSelectedText] = useState('');
@@ -61,6 +68,7 @@ const EpubTab = ({ files }) => {
     goPrevious,
     goToLocation,
     theme,
+    toc,
     changeTheme,
     removeSelection,
   } = useReader();
@@ -100,7 +108,7 @@ const EpubTab = ({ files }) => {
         4000,
       );
     } else {
-      setShowBookmarkList(false);
+      setListMode(LIST.HIDDEN);
       if (visibleMenuTimeout.current) {
         clearMenuTimeout();
       }
@@ -164,6 +172,19 @@ const EpubTab = ({ files }) => {
 
     changeTheme(nextTheme);
   };
+  const toggleList = (newMode) => {
+    if (listMode === newMode) {
+      setListMode(LIST.HIDDEN);
+    } else {
+      setListMode(newMode)
+    }
+  }
+  const toggleBookmark = () => {
+    toggleList(LIST.BOOKMARK);
+  }
+  const toggleToc = () => {
+    toggleList(LIST.TOC);
+  }
 
   const renderMenu = () => {
     return (
@@ -177,7 +198,7 @@ const EpubTab = ({ files }) => {
         }}>
           <Button
             onPress={() => {
-              setShowBookmarkList(!showBookmarkList);
+              toggleBookmark();
               clearMenuTimeout();
             }}
             source={require('../../../../img/bookmark.png')}
@@ -185,8 +206,16 @@ const EpubTab = ({ files }) => {
             buttonStyle= {{ borderWidth: 0, borderRightWidth: 1 }} />
           <Button
             onPress={() => {
+              toggleToc();
+              clearMenuTimeout();
+            }}
+            source={require('../../../../img/toc.png')}
+            imgStyle={{ width: 24, height: 24 }}
+            buttonStyle= {{ borderWidth: 0, borderRightWidth: 1 }} />
+          <Button
+            onPress={() => {
               switchTheme();
-              setShowBookmarkList(false);
+              setListMode(LIST.HIDDEN);
               clearMenuTimeout();
             }}
             source={require('../../../../img/switch-theme.png')}
@@ -202,26 +231,42 @@ const EpubTab = ({ files }) => {
               buttonStyle= {{ borderWidth: 0, borderLeftWidth: 1 }} />
           }
         </View>
-        <View style={{ backgroundColor: appTheme.backgroundColor }}>
-          {showBookmarkList && pageBookmark() === undefined && (
-            <Button
-              onPress={() => {
-                newBookmark();
-                setVisibleMenu(false);
-              }}
-              label={translation.epub.bookmarkThisPage} />
-          )}
-          {showBookmarkList && (
-            bookmarks.map((bookmark, index) => (
+        <ScrollView style={{ maxHeight: '80%' }}>
+          {listMode === LIST.BOOKMARK && pageBookmark() === undefined && (
+            <View style={{ backgroundColor: appTheme.backgroundColor }}>
               <Button
                 onPress={() => {
-                  goToLocation(bookmark.start.cfi);
+                  newBookmark();
+                  setVisibleMenu(false);
                 }}
-                key={index}
-                label={pagePct(bookmark)} />
+                label={translation.epub.bookmarkThisPage} />
+            </View>
+          )}
+          {listMode === LIST.BOOKMARK && (
+            bookmarks.map((bookmark, index) => (
+              <View style={{ backgroundColor: appTheme.backgroundColor }}
+                    key={index}>
+                <Button
+                  onPress={() => {
+                    goToLocation(bookmark.start.cfi);
+                  }}
+                  label={pagePct(bookmark)} />
+              </View>
             ))
           )}
-        </View>
+          {listMode === LIST.TOC && (
+            toc.map((section, index) => (
+              <View style={{ backgroundColor: appTheme.backgroundColor }}
+                    key={index}>
+                <Button
+                  onPress={() => {
+                    goToLocation(section.href);
+                  }}
+                  label={section.label.trim()} />
+              </View>
+            ))
+          )}
+        </ScrollView>
       </View>
     )
   }
@@ -283,8 +328,8 @@ const EpubTab = ({ files }) => {
           setSelectedText(_selectedText);
           setVisibleMenu(true);
         }}
-        onSwipeUp={() => { goNext(); }}
-        onSwipeDown={() => { goPrevious(); }}
+        onSwipeUp={() => { setVisibleMenu(false); goNext(); }}
+        onSwipeDown={() => { setVisibleMenu(false); goPrevious(); }}
       />
       <Text style={{ textAlign: 'center' }}>
         {paginationText}
