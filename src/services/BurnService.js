@@ -39,12 +39,18 @@ async function getToken(srvCh, pubKeyHex, regen = false) {
   try {
     const val = await NativeKeyVault.getToken(srvCh, pubKeyHex, regen);
     console.log(`Token from native: ${val}`);
-    if (val) {
+    //  On iOS, in dev, everything goes smoothly except that the
+    // token is invalid. So, if we have an escape hatch, we use it
+    if (Config.tokenIfNotGenerated) {
+      console.log(`Returning configured token instead of generated one.`);
+      return Config.tokenIfNotGenerated;
+    } else if (val) {
       return val;
     } else {
       throw new Error('Native code generated null token');
     }
   } catch (err) {
+    //  On Android in dev, call to native getToken fails.
     console.error(err);
     if (Config.tokenIfNotGenerated) {
       console.log(`Returning configured token`);
