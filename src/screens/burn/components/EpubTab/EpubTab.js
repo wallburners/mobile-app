@@ -260,7 +260,7 @@ const EpubTab = ({ files }) => {
                     key={index}>
                 <Button
                   onPress={() => {
-                    goToLocation(section.href);
+                    goToLocation(section.href.replace(/^\//, ''));
                   }}
                   label={section.label.trim()} />
               </View>
