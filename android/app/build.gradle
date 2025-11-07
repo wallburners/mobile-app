@@ -136,8 +136,8 @@ dependencies {
     implementation 'com.google.android.play:integrity:1.1.0'
 
     // webp support
-    implementation 'com.facebook.fresco:webpsupport:2.5.0'
-    implementation 'com.facebook.fresco:animated-webp:2.5.0'
+    implementation 'com.facebook.fresco:webpsupport:3.2.0'
+    implementation 'com.facebook.fresco:animated-webp:3.2.0'
 
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")

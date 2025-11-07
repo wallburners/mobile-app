@@ -46,14 +46,14 @@
     "react-native-localize": "^3.4.1",
     "react-native-maps": "^1.23.8",
     "react-native-orientation-locker": "^1.5.0",
-    "react-native-pdf": "^6.7.1",
+    "react-native-pdf": "^7.0.3",
     "react-native-permissions": "^5.2.5",
     "react-native-render-html": "^6.3.4",
     "react-native-safe-area-context": "^5.2.0",
     "react-native-screens": "^4.9.1",
     "react-native-video": "^6.16.1",
-    "react-native-vision-camera": "^4.6.4",
-    "react-native-webp-format": "^1.1.2",
+    "react-native-vision-camera": "^4.7.2",
+    "react-native-webp-format": "^1.2.1",
     "react-native-webview": "^13.13.4"
   },
   "devDependencies": {
