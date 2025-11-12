@@ -3070,7 +3070,7 @@ __metadata:
     react-native-pdf: ^7.0.3
     react-native-permissions: ^5.2.5
     react-native-render-html: ^6.3.4
-    react-native-safe-area-context: ^5.2.0
+    react-native-safe-area-context: ^5.6.2
     react-native-screens: ^4.9.1
     react-native-video: ^6.16.1
     react-native-vision-camera: ^4.7.2
@@ -8395,13 +8395,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-safe-area-context@npm:^5.2.0":
-  version: 5.4.1
-  resolution: "react-native-safe-area-context@npm:5.4.1"
+"react-native-safe-area-context@npm:^5.6.2":
+  version: 5.6.2
+  resolution: "react-native-safe-area-context@npm:5.6.2"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 695e2a46a988725ac7a948e2a0f52fa91dbf6cfd29e7fd8c4b9e511022279cc7530fcec5dc6430415dcb5d137c593c53dd88249d41d1e049a254c32421a12d44
+  checksum: 7b15cdd07df4f3650cf443fb322ee2d51b3ab45c652789cbea4cb48a8e6fd2b66e2be01e9f63e614ceaf28d9d228af681ca8857b2ed8dabe48f23964076d40c3
   languageName: node
   linkType: hard
 
